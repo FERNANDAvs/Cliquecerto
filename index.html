@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clique Certo - Seu negócio sempre on</title>
+<meta name="description" content="Clique Certo: desenvolvimento de sites em São Paulo. Seu negócio sempre on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060A; --surface:#0D1019; --ink:#F2F5FF; --muted:#98A1C0; --line:#1F2438; --accent:#1FA2FF; --pink:#FF2E93; --accent-ink:#05060A; color-scheme:dark;
+  --display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif; --body:'DM Sans','Helvetica Neue',Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--display);font-weight:700;font-size:19px;text-decoration:none}
+nav{display:flex;gap:22px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted);transition:color .15s}
+nav a:hover{color:var(--ink)}
+.hero{padding:96px 0 80px}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,8vw,6rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 28px;max-width:14ch}
+.hero p{font-size:clamp(1.1rem,2.2vw,1.35rem);color:var(--muted);max-width:44ch;margin:0 0 36px}
+.btn{display:inline-block;padding:14px 24px;background:linear-gradient(90deg,var(--accent),var(--pink));color:var(--accent-ink);border-radius:999px;font-weight:500;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:10px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin:0 0 40px}
+#projetos{padding:0;border-top:1px solid var(--line)}
+.spiral{height:calc(var(--n) * 90vh + 100vh)}
+.sticky{position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px);height:calc(100svh - 60px - env(safe-area-inset-top,0px));overflow:hidden;display:flex;flex-direction:column}
+.shead{display:flex;justify-content:space-between;align-items:baseline;padding:20px 24px 0;max-width:1080px;width:100%;margin:0 auto}
+.shead h2{margin:0;font-size:clamp(1.5rem,3.5vw,2.2rem)}
+.shead span{color:var(--muted);font-size:15px}
+.stage{flex:1;min-height:0;position:relative;perspective:1100px;touch-action:pan-y}
+.world{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d}
+.dot{position:absolute;left:0;top:0;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--accent);pointer-events:none}
+.sc{position:absolute;left:0;top:0;width:var(--cw);padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 30px rgba(16,24,40,.16)}
+.sc .th{aspect-ratio:16/10;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.02em}
+.sc .nm{display:block;padding:10px 14px;font-family:var(--display);font-weight:500;font-size:1rem}
+.info{padding:12px 24px 20px;max-width:1080px;width:100%;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:end;min-height:120px}
+.info h3{font-family:var(--display);font-size:1.5rem;letter-spacing:-.02em;margin:0;grid-column:1}
+.info p{margin:0;color:var(--muted);grid-column:1;max-width:56ch;font-size:16px;line-height:1.5}
+.info .tags{grid-column:1;margin:6px 0 0}
+.bar{position:absolute;right:14px;top:12%;bottom:12%;width:3px;background:var(--line);border-radius:3px}
+.bar i{position:absolute;left:0;right:0;top:0;height:0;background:var(--accent);border-radius:3px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 20px;list-style:none}
+.tags li{font-size:14px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about p{margin:0 0 16px;max-width:60ch}
+.skills{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none;align-content:flex-start}
+.skills li{background:var(--surface);border:1px solid var(--line);padding:8px 16px;border-radius:8px;font-size:15px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service{padding:24px 0;border-top:2px solid var(--accent)}
+.service h3{font-family:var(--display);margin:0 0 8px;font-size:1.25rem}
+.service p{margin:0;color:var(--muted);font-size:16px}
+.contact{text-align:left}
+.contact a.mail{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,6vw,3.6rem);letter-spacing:-.03em;text-decoration:none;border-bottom:3px solid var(--accent);word-break:break-word}
+.contact p{color:var(--muted);margin:0 0 24px}
+.social{display:flex;gap:22px;margin-top:36px;flex-wrap:wrap}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body{background:radial-gradient(60vw 45vh at 90% -5%,rgba(255,46,147,.24),transparent 60%),radial-gradient(60vw 55vh at -5% 25%,rgba(31,162,255,.22),transparent 60%),var(--bg);background-attachment:fixed}
+.hero h1{text-shadow:0 0 48px rgba(31,162,255,.4)}
+.btn{box-shadow:0 0 22px rgba(31,162,255,.45),0 0 34px rgba(255,46,147,.3)}
+.btn:hover{box-shadow:0 0 30px rgba(31,162,255,.7),0 0 48px rgba(255,46,147,.5)}
+.btn.ghost{border:1.5px solid var(--accent);color:#fff;background:rgba(31,162,255,.08);text-shadow:0 0 10px rgba(31,162,255,.8);box-shadow:0 0 16px rgba(31,162,255,.55),inset 0 0 12px rgba(31,162,255,.25)}
+.btn.ghost:hover{border-color:var(--pink);background:rgba(255,46,147,.1);text-shadow:0 0 10px rgba(255,46,147,.9);box-shadow:0 0 24px rgba(255,46,147,.7),inset 0 0 14px rgba(255,46,147,.3)}
+.sc{border-color:rgba(31,162,255,.55);box-shadow:0 0 22px rgba(31,162,255,.28),0 0 44px rgba(255,46,147,.16)}
+.dot{box-shadow:0 0 10px var(--accent)}
+.dot:nth-of-type(even){background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.bar i{background:linear-gradient(var(--accent),var(--pink));box-shadow:0 0 10px var(--pink)}
+.service:nth-child(2){border-top-color:var(--pink)}
+.contact a.mail{border-bottom-color:var(--pink);text-shadow:0 0 28px rgba(255,46,147,.45)}
+.skills li:hover,.tags li:hover{border-color:var(--accent);color:var(--ink)}
+.logo{text-shadow:0 0 16px rgba(31,162,255,.6)}
+.ov{position:fixed;z-index:100;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-radius:12px;color:#fff;
+ background:linear-gradient(rgba(5,6,10,.2),rgba(5,6,10,.92)),var(--img,linear-gradient(transparent,transparent)),linear-gradient(135deg,var(--a),var(--b));background-size:auto,cover,auto;background-position:0 0,center,0 0;background-repeat:no-repeat;
+ transition:top .6s cubic-bezier(.2,.8,.2,1),left .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),border-radius .6s}
+.ov[hidden]{display:none}
+.ov.full{overflow:auto;border-radius:0}
+.ovc{opacity:0;transform:translateY(24px);transition:opacity .4s .3s,transform .5s .3s;width:100%;max-width:1000px;margin:0 auto;padding:24px 24px calc(40px + env(safe-area-inset-bottom,0px))}
+.ov.full .ovc{opacity:1;transform:none}
+.ovc h2{font-size:clamp(2.6rem,10vw,7rem);line-height:1;letter-spacing:-.035em;margin:12px 0 20px;text-shadow:0 0 40px rgba(0,0,0,.35)}
+.ovc p{font-size:clamp(1.05rem,2.4vw,1.4rem);max-width:46ch;margin:0 0 28px;color:rgba(255,255,255,.9)}
+.ovc .tags li{border-color:rgba(255,255,255,.5);color:#fff}
+.ovx{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 16px);right:16px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(5,6,10,.45);color:#fff;font-size:28px;line-height:1;cursor:pointer;opacity:0;transition:opacity .3s .35s,background .15s}
+.ov.full .ovx{opacity:1}
+.ovx:hover{background:var(--pink)}
+@media (prefers-reduced-motion:reduce){.ov,.ovc,.ovx{transition:none}}
+.ibtns{grid-column:2;grid-row:1/4;align-self:center;display:flex;gap:10px;flex-wrap:wrap}
+.ibtns .btn.ghost{margin-left:0}
+@media (max-width:760px){
+  .about,.services{grid-template-columns:1fr}
+  nav{gap:14px;font-size:14px}
+  .hero{padding:56px 0 48px}
+  .btn.ghost{margin:10px 0 0}
+}
+@media (max-width:640px){.info{grid-template-columns:1fr}.shead span{display:none}.ibtns{grid-column:1;grid-row:auto;margin-top:8px}.ibtns .btn{margin-top:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio">Clique Certo</a>
+    <nav aria-label="Principal">
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Seu negócio sempre on.</h1>
+      <p>Somos a Clique Certo, desenvolvimento de sites em São Paulo. Transformamos ideias em sites rápidos, bonitos e fáceis de usar.</p>
+      <a class="btn" href="#projetos">Ver projetos</a>
+      <a class="btn ghost" href="#contato">Falar comigo</a>
+    </div>
+  </div>
+
+  <section id="projetos">
+    <div class="spiral" id="spiral" style="--n:6">
+      <div class="sticky" id="sticky">
+        <div class="shead"><h2>Projetos</h2><span id="cnt">Role para subir pela espiral</span></div>
+        <div class="stage" id="stage" aria-label="Espiral de projetos">
+          <div class="world" id="world"></div>
+          <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+        </div>
+        <div class="info" aria-live="polite">
+          <h3 id="iname"></h3><p id="idesc"></p><ul class="tags" id="itags"></ul>
+          <div class="ibtns"><a class="btn" id="ilink" href="#" target="_blank" rel="noopener">Ver site</a><a class="btn ghost" id="ilink2" href="#" target="_blank" rel="noopener">Ver cozinha</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap about">
+      <div>
+        <h2>Sobre mim</h2>
+        <p>Desenvolvo sites e sistemas web do design ao deploy. Gosto de código simples, páginas leves e entregas no prazo.</p>
+        <p>Escreva aqui um parágrafo sobre sua trajetória, o que você curte fazer e o que procura agora.</p>
+      </div>
+      <ul class="skills" aria-label="Tecnologias">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Node.js</li><li>Git</li><li>Figma</li><li>WordPress</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="wrap">
+      <h2>Serviços</h2>
+      <div class="services">
+        <div class="service"><h3>Sites institucionais</h3><p>Seu negócio na internet, com visual profissional e foco em contato.</p></div>
+        <div class="service"><h3>Lojas e catálogos</h3><p>Produtos organizados, pedido por WhatsApp ou pagamento online.</p></div>
+        <div class="service"><h3>Manutenção e melhorias</h3><p>Correção de bugs, velocidade e ajustes em sites que já existem.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="contact">
+    <div class="wrap">
+      <h2>Vamos conversar?</h2>
+      <p>Conte sobre o seu projeto. Respondo em até um dia útil.</p>
+      <a class="mail" href="mailto:contato@cliquecerto.dev.br">contato@cliquecerto.dev.br</a>
+      <div class="social">
+        <a href="#">WhatsApp</a><a href="#">GitHub</a><a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Clique Certo · cliquecerto.dev.br</span><span>São Paulo, Brasil</span></div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt" hidden>
+  <button class="ovx" id="ovx" type="button" aria-label="Fechar projeto">&times;</button>
+  <div class="ovc">
+    <ul class="tags" id="ovtags"></ul>
+    <h2 id="ovt"></h2>
+    <p id="ovd"></p>
+    <div><a class="btn" id="ovlink" href="#" target="_blank" rel="noopener">Ver site</a><a class="btn ghost" id="ovlink2" href="#" target="_blank" rel="noopener">Ver cozinha</a></div>
+  </div>
+</div>
+
+<script>
+(function(){
+var P=[
+{n:'Loja online',a:'#1E6BFF',b:'#00D1FF',t:['HTML','CSS','JS'],d:'Catálogo com carrinho e pedido por WhatsApp para uma loja local.'},
+{n:'Sistema de agendamento',a:'#FF2E93',b:'#B100FF',t:['React','Node.js'],d:'Clientes marcam horário online e o dono vê tudo em um painel.'},
+{n:'Site institucional',a:'#00A6FF',b:'#FF2E93',t:['WordPress','SEO'],d:'Site rápido e bem posicionado no Google para um escritório.'},
+{n:'Landing page',a:'#6A5CFF',b:'#FF2E93',t:['HTML','CSS'],d:'Página de captação de contatos, com foco em conversão.'},
+{n:'Sistema de pedidos - APIs',a:'#FF2E93',b:'#1E6BFF',t:['Node.js','HTML','CSS','Python','PostgreSQL'],d:'API de uma pizzaria com pedidos online e uma página para a cozinha.',l:'https://pizzaria-api-8.onrender.com/',ll:'Fazer pedido',c:'https://pizzaria-api-8.onrender.com/cozinha.html',img:'https://i.imgur.com/G6Ip8Nc.png'},
+{n:'Painel de controle',a:'#00D1FF',b:'#6A5CFF',t:['React','Chart.js'],d:'Gráficos e números do negócio em uma tela só.'}];
+var N=P.length,START=-1.4,STEP=0.9,span=N-1-START;
+var sec=document.getElementById('spiral'),st=document.getElementById('sticky'),stage=document.getElementById('stage'),world=document.getElementById('world'),
+ fill=document.getElementById('fill'),cnt=document.getElementById('cnt');
+var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+var cards=[],dots=[],cur=START,tgt=START,tx=0,ty=0,gx=0,gy=0,act=-1,R=320,YS=140;
+P.forEach(function(p,i){
+  var b=document.createElement('button');b.className='sc';b.type='button';b.setAttribute('aria-label',p.n);
+  b.style.setProperty('--a',p.a);b.style.setProperty('--b',p.b);
+  b.innerHTML='<span class="th">Projeto '+(i+1)+'</span><span class="nm">'+p.n+'</span>';
+  if(p.img){var th=b.querySelector('.th');th.textContent='';th.style.backgroundImage='linear-gradient(rgba(5,6,10,.1),rgba(5,6,10,.3)),url("'+p.img+'")';th.style.backgroundSize='cover';th.style.backgroundPosition='center'}
+  b.onclick=function(){openP(i,b)};
+  world.appendChild(b);cards.push(b)});
+for(var j=START-0.6;j<N+0.4;j+=0.14){var d=document.createElement('i');d.className='dot';d.dataset.j=j;world.appendChild(d);dots.push(d)}
+function size(){
+  var w=stage.clientWidth,h=stage.clientHeight;
+  R=Math.max(90,Math.min(w*0.3,340));YS=Math.max(80,Math.min(h*0.27,150));
+  var cw=Math.min(290,w*0.56);stage.style.setProperty('--cw',cw+'px');
+  world.style.transformOrigin='0 0 '+(-R)+'px';
+}
+function place(el,dv,boost){
+  var th=dv*STEP,x=R*Math.sin(th),z=R*Math.cos(th)-R,y=-dv*YS;
+  el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,'+(z+boost).toFixed(1)+'px) rotateY('+th.toFixed(3)+'rad)';
+  return Math.abs(dv);
+}
+function frame(){
+  var r=sec.getBoundingClientRect(),top=parseFloat(getComputedStyle(st).top)||0,tot=sec.offsetHeight-st.offsetHeight;
+  var p=Math.min(1,Math.max(0,(top-r.top)/tot));tgt=START+p*span;
+  cur=reduce?tgt:cur+(tgt-cur)*0.12;
+  if(Math.abs(tgt-cur)<0.0005)cur=tgt;
+  gx+=(tx-gx)*0.08;gy+=(ty-gy)*0.08;
+  world.style.transform='rotateX('+gy.toFixed(2)+'deg) rotateY('+gx.toFixed(2)+'deg)';
+  cards.forEach(function(c,i){
+    var dv=cur-i,a=place(c,dv,Math.max(0,1-Math.abs(dv))*60);
+    var o=Math.max(0,Math.min(1,1-(a-1.3)/1.1));
+    c.style.opacity=o.toFixed(2);c.style.pointerEvents=o>0.5?'auto':'none';
+    c.style.zIndex=Math.round(1000-a*100);
+    c.style.transform+=' translate(-50%,-50%) scale('+(1+0.07*Math.max(0,1-a)).toFixed(3)+')';
+  });
+  dots.forEach(function(d){
+    var dv=cur-parseFloat(d.dataset.j),a=place(d,dv,0);
+    d.style.opacity=Math.max(0,Math.min(0.7,0.8-(a-1.2)/2.6)).toFixed(2);
+  });
+  fill.style.height=(p*100)+'%';
+  var k=Math.max(0,Math.min(N-1,Math.round(cur)));
+  if(k!==act&&cur>-0.6){act=k;show(k)}
+  requestAnimationFrame(frame);
+}
+function show(k){
+  var p=P[k];
+  document.getElementById('iname').textContent=p.n;
+  document.getElementById('idesc').textContent=p.d;
+  document.getElementById('itags').innerHTML=p.t.map(function(t){return '<li>'+t+'</li>'}).join('');
+  var il=document.getElementById('ilink');il.href=p.l||'#';il.textContent=p.ll||'Ver site';il.style.display=p.l?'':'none';
+  var il2=document.getElementById('ilink2');il2.href=p.c||'#';il2.style.display=p.c?'':'none';
+  cnt.textContent=(k+1)+' / '+N;
+}
+function go(i){
+  var tot=sec.offsetHeight-st.offsetHeight,top=parseFloat(getComputedStyle(st).top)||0;
+  var p=(i-START)/span,y=window.scrollY+sec.getBoundingClientRect().top-top+p*tot;
+  window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+}
+stage.addEventListener('pointermove',function(e){
+  if(reduce)return;var b=stage.getBoundingClientRect();
+  tx=((e.clientX-b.left)/b.width-0.5)*14;ty=-((e.clientY-b.top)/b.height-0.5)*10;
+});
+stage.addEventListener('pointerleave',function(){tx=0;ty=0});
+window.addEventListener('resize',size);
+document.addEventListener('keydown',function(e){
+  var r=sec.getBoundingClientRect();if(r.top>innerHeight*0.5||r.bottom<innerHeight*0.5)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){if(act<N-1){e.preventDefault();go(act+1)}}
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){if(act>0){e.preventDefault();go(act-1)}}
+});
+var ov=document.getElementById('ov'),ovx=document.getElementById('ovx'),lastCard=null,isOpen=false,hideT=0;
+function setRect(r,rad){ov.style.top=r.top+'px';ov.style.left=r.left+'px';ov.style.width=r.width+'px';ov.style.height=r.height+'px';ov.style.borderRadius=rad}
+function openP(i,el){
+  var p=P[i],r=el.getBoundingClientRect();clearTimeout(hideT);
+  document.getElementById('ovt').textContent=p.n;
+  document.getElementById('ovd').textContent=p.d;
+  document.getElementById('ovtags').innerHTML=p.t.map(function(t){return '<li>'+t+'</li>'}).join('');
+  var ol=document.getElementById('ovlink');ol.href=p.l||'#';ol.textContent=p.ll||'Ver site';ol.style.display=p.l?'':'none';
+  var ol2=document.getElementById('ovlink2');ol2.href=p.c||'#';ol2.style.display=p.c?'':'none';
+  ov.style.setProperty('--img',p.img?'url("'+p.img+'")':'');
+  ov.style.setProperty('--a',p.a);ov.style.setProperty('--b',p.b);
+  ov.hidden=false;ov.classList.remove('full');setRect(r,'12px');ov.offsetWidth;
+  ov.classList.add('full');setRect({top:0,left:0,width:innerWidth,height:innerHeight},'0');
+  ov.style.width='100%';ov.style.height='100%';
+  document.body.style.overflow='hidden';isOpen=true;lastCard=el;ovx.focus({preventScroll:true});
+}
+function closeP(){
+  if(!isOpen)return;isOpen=false;ov.classList.remove('full');
+  setRect(lastCard.getBoundingClientRect(),'12px');
+  hideT=setTimeout(function(){ov.hidden=true;document.body.style.overflow='';lastCard.focus({preventScroll:true})},reduce?0:620);
+}
+ovx.onclick=closeP;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeP()});
+ov.addEventListener('click',function(e){if(e.target===ov)closeP()});
+window.addEventListener('resize',function(){if(isOpen){ov.style.width='100%';ov.style.height='100%'}});
+size();show(0);act=0;requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
