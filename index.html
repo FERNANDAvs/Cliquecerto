@@ -264,6 +264,36 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
   #sobre .manifesto{min-height:560px;padding:26px;gap:32px;background-position:center}
 }
 
+
+/* CONTATO — fotografia real de escritório como pano de fundo */
+#contato.contact{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  color:#f1efe9;
+  background:
+    linear-gradient(90deg,rgba(7,11,22,.88) 0%,rgba(7,11,22,.72) 52%,rgba(7,11,22,.48) 100%),
+    linear-gradient(0deg,rgba(7,11,22,.58),rgba(7,11,22,.18)),
+    url("https://www.motova.de/assets/hero-logistics-about-VAB2BRMJ.jpg") center 52%/cover no-repeat;
+}
+#contato.contact:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 82% 20%,rgba(105,130,255,.18),transparent 48%);
+}
+#contato .kicker{color:#b8c7ff}
+#contato h2{color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+#contato h2 em{color:#c3b5ff}
+#contato .contact-bottom{border-color:rgba(255,255,255,.32)}
+#contato .contact-bottom p{color:#e2e5ef}
+#contato .contact-link{color:#fff;border-color:rgba(255,255,255,.8)}
+@media(max-width:760px){
+  #contato.contact{background-position:58% center}
+}
+
 </style>
 </head>
 <body>
