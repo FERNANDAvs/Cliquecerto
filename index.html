@@ -84,8 +84,8 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 .hero{min-height: min(900px,100svh);background:radial-gradient(ellipse at 78% 40%,rgba(65,92,255,.23),transparent 34%),radial-gradient(ellipse at 55% 88%,rgba(0,221,199,.11),transparent 38%),linear-gradient(115deg,#090a0d 0%,#101326 55%,#111a2b 100%)}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;background-image:linear-gradient(rgba(151,170,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(151,170,255,.18) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,transparent,#000 45%,#000)}
 .hero:after{background:linear-gradient(90deg,rgba(9,10,13,.92) 0%,rgba(9,10,13,.58) 43%,rgba(9,10,13,.08) 100%)}
-.hero-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.9fr);align-items:center;gap:2vw;position:relative;z-index:3;min-height:540px}
-.hero-copyblock{position:relative;z-index:5}
+.hero-layout{display:block;position:relative;z-index:3;min-height:540px;max-width:1100px}
+.hero-copyblock{position:relative;z-index:5;max-width:900px;padding-top:50px}
 .hero h1{font-size:clamp(4.2rem,9.3vw,9.2rem);max-width:760px;margin:30px 0 25px}
 .hero h1 .outline{-webkit-text-stroke:1.4px #aab9ff;color:transparent;text-shadow:0 0 34px rgba(139,167,255,.18)}
 .hero-lead{font-size:clamp(15px,1.4vw,19px);line-height:1.7;color:#c5c9da;max-width:440px;margin:0 0 30px}
@@ -115,20 +115,13 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 @keyframes artPulse{to{transform:scale(1.12);opacity:.75}}
 @media(max-width:760px){
  .hero{padding-top:112px;min-height:auto}
- .hero-layout{grid-template-columns:1fr;gap:0;min-height:0}
+ .hero-layout{display:block;min-height:0}
  .hero-copyblock{padding-top:24px}
  .hero h1{font-size:clamp(3.7rem,15vw,6.4rem);margin:24px 0 18px}
- .hero-art{height:300px;margin:0 -12px}
- .hero-art:before{width:260px;height:260px}
- .hero-orbit{width:310px;height:145px}
- .interface-card{width:min(310px,84%);min-height:210px;padding:14px}
- .interface-title{font-size:21px;margin-top:18px}
- .interface-preview{height:76px;margin-top:12px}
- .chip-one{top:20px;right:0}.chip-two{bottom:18px;left:0}
  .hero-bottom{margin-top:5px;gap:18px}
  .hero:after{background:linear-gradient(180deg,rgba(9,10,13,.3),rgba(9,10,13,.05) 55%,#090a0d 100%)}
 }
-@media(prefers-reduced-motion:reduce){.hero-art:before,.hero-orbit,.interface-card,.float-chip{animation:none!important}}
+
 
 </style>
 </head>
@@ -140,7 +133,7 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 </header>
 <main id="top">
 <section class="hero">
-<canvas id="space" aria-hidden="true"></canvas><div id="orb" aria-hidden="true"></div>
+<canvas id="space" aria-hidden="true"></canvas>
 <div class="hero-layout">
 <div class="hero-copyblock">
 <div class="eyebrow">Estúdio digital independente · São Paulo, BR</div>
@@ -148,12 +141,7 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 <p class="hero-lead">Criamos <strong>sites que impressionam e funcionam</strong> — com design, tecnologia e experiências que fazem sua marca ser lembrada.</p>
 <div class="hero-actions"><a class="hero-button" href="#projetos">Explore os projetos <span>↗</span></a><a class="hero-secondary" href="#contato">Quero um site assim</a></div>
 </div>
-<div class="hero-art" aria-label="Prévia visual de uma experiência digital moderna">
-<div class="hero-orbit"></div>
-<div class="interface-card"><div class="interface-top"><span>CC / Digital studio</span><span class="interface-dots"><i></i><i></i><i></i></span></div><div class="interface-title">Experiências<br>que conectam.</div><div class="interface-sub">DESIGN · WEB · INTERAÇÃO</div><div class="interface-preview"></div></div>
-<div class="float-chip chip-one">✳ <b>Design</b> que chama atenção</div>
-<div class="float-chip chip-two">● <b>100%</b> responsivo & interativo</div>
-</div>
+
 </div>
 <div class="hero-bottom"><div class="scroll-note"><i></i> Role para explorar</div><div class="hero-index">CC—001 / 2026</div></div>
 </section>
