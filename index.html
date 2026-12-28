@@ -156,46 +156,10 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 #progress{background:linear-gradient(90deg,#35dfff,#bd6bff)}
 @media(max-width:760px){#orb{inset:4% -47% 8% -8%;width:100%;height:100%;opacity:.78}.hero:after{background:linear-gradient(180deg,rgba(7,11,22,.45),rgba(7,11,22,.64) 54%,#070b16 100%)}}
 
-
-/* ABERTURA CINEMATOGRÁFICA DO PORTFÓLIO */
-#portfolio-intro{position:fixed;inset:0;z-index:200;background:#070a14;display:grid;place-items:center;overflow:hidden;pointer-events:auto;animation:introCurtain .8s ease 8.25s forwards}
-#portfolio-intro:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(46,112,190,.22),transparent 58%);pointer-events:none}
-.intro-scene{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.16);animation:introProject 1.85s cubic-bezier(.16,.72,.22,1) forwards;animation-delay:var(--delay)}
-.intro-window{position:relative;width:min(92vw,1320px);height:min(78vh,760px);overflow:hidden;border:1px solid rgba(197,220,255,.35);border-radius:clamp(9px,1.4vw,20px);background:#111827;box-shadow:0 35px 130px rgba(0,0,0,.65),0 0 70px rgba(61,155,255,.13)}
-.intro-window img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.78) saturate(.9)}
-.intro-window:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,19,.78),rgba(5,9,19,.06) 88%),linear-gradient(0deg,rgba(5,9,19,.48),transparent 45%)}
-.intro-browser{position:absolute;z-index:2;top:0;left:0;right:0;height:38px;padding:0 15px;display:flex;align-items:center;gap:6px;background:rgba(7,11,22,.78);border-bottom:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px)}
-.intro-browser i{width:7px;height:7px;border-radius:50%;background:#b9c8ff;opacity:.8}
-.intro-browser span{margin-left:10px;font:9px var(--mono);letter-spacing:.12em;color:#d8e4ff;opacity:.75}
-.intro-caption{position:absolute;z-index:3;left:clamp(22px,6vw,88px);bottom:clamp(28px,8vh,90px);max-width:850px;color:white}
-.intro-caption small{display:block;font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#8ceaff;margin-bottom:18px}
-.intro-caption strong{display:block;font:600 clamp(2.7rem,8vw,7.5rem)/.9 var(--sans);letter-spacing:-.085em}
-.intro-caption em{font-family:var(--serif);font-weight:400;color:#a7baff}
-.intro-scene:nth-of-type(2){--delay:1.55s}
-.intro-scene:nth-of-type(3){--delay:3.1s}
-.intro-scene:nth-of-type(4){--delay:4.65s}
-.intro-brand{position:absolute;z-index:5;inset:0;display:grid;place-items:center;text-align:center;opacity:0;transform:scale(.35);animation:introSignature 2.05s cubic-bezier(.16,.8,.2,1) 6.15s forwards;background:radial-gradient(ellipse at center,rgba(34,91,170,.23),transparent 55%)}
-.intro-brand div{font:800 clamp(3.2rem,13vw,12rem)/.9 var(--sans);letter-spacing:-.105em;color:#f5f7ff;text-shadow:0 0 55px rgba(89,183,255,.28)}
-.intro-brand span{display:block;margin-top:22px;font:11px var(--mono);letter-spacing:.35em;text-transform:uppercase;color:#82eaff}
-.intro-skip{position:absolute;z-index:10;right:22px;bottom:20px;border:1px solid rgba(255,255,255,.32);border-radius:99px;background:rgba(8,13,27,.55);color:#e5edff;padding:10px 15px;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-@keyframes introProject{0%{opacity:0;transform:scale(.16);filter:blur(9px)}12%{opacity:1;filter:blur(0)}72%{opacity:1;transform:scale(1.12)}100%{opacity:0;transform:scale(1.38);filter:blur(3px)}}
-@keyframes introSignature{0%{opacity:0;transform:scale(.35);filter:blur(12px)}35%{opacity:1;filter:blur(0)}75%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
-@keyframes introCurtain{to{opacity:0;visibility:hidden;pointer-events:none}}
-@media(max-width:760px){.intro-window{width:100vw;height:78vh;border-radius:0}.intro-caption{bottom:13vh}.intro-caption strong{font-size:clamp(2.8rem,13vw,5rem)}.intro-browser{height:32px}}
-@media(prefers-reduced-motion:reduce){#portfolio-intro{display:none}.intro-scene,.intro-brand{animation:none}}
-\n</style>
+</style>
 </head>
 <body>
 <div id="progress"></div><div id="grain"></div>
-<div id="portfolio-intro" aria-label="Apresentação dos projetos da Clique Certo">
-  <div class="intro-scene" style="--delay:0s"><div class="intro-window"><div class="intro-browser"><i></i><i></i><i></i><span>SAKURA — EXPERIÊNCIA DIGITAL</span></div><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=1800&q=90" alt=""><div class="intro-caption"><small>01 / Gastronomia</small><strong>Sakura.<br><em>Uma experiência que abre o apetite.</em></strong></div></div></div>
-  <div class="intro-scene"><div class="intro-window"><div class="intro-browser"><i></i><i></i><i></i><span>BRASA BURGER — BRAND EXPERIENCE</span></div><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=1800&q=90" alt=""><div class="intro-caption"><small>02 / Food & brand</small><strong>Brasa Burger.<br><em>Presença com personalidade.</em></strong></div></div></div>
-  <div class="intro-scene"><div class="intro-window"><div class="intro-browser"><i></i><i></i><i></i><span>DOM BIGODE — BARBEARIA</span></div><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1800&q=90" alt=""><div class="intro-caption"><small>03 / Serviços</small><strong>Dom Bigode.<br><em>Estilo em cada detalhe.</em></strong></div></div></div>
-  <div class="intro-scene"><div class="intro-window"><div class="intro-browser"><i></i><i></i><i></i><span>ORDER FLOW — FOOD TECH</span></div><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=1800&q=90" alt=""><div class="intro-caption"><small>04 / Food tech</small><strong>Sistema de pedidos.<br><em>Da escolha à experiência.</em></strong></div></div></div>
-  <div class="intro-brand"><div>CLIQUE CERTO<span>Design · Tecnologia · Experiências digitais</span></div></div>
-  <button class="intro-skip" type="button">Pular apresentação ↗</button>
-</div>
-
 <header>
 <a class="brand" href="#top" aria-label="Clique Certo — início"><img src="/favicon.svg" alt="" width="30" height="30" style="width:30px;height:30px;vertical-align:middle;margin-right:9px">Clique Certo<sup>®</sup></a>
 <nav class="nav" aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#sobre">Estúdio</a><a href="#servicos">O que fazemos</a><a class="nav-cta" href="#contato">Vamos conversar ↗</a></nav>
@@ -285,7 +249,7 @@ try{
 }catch(e){host.style.display="none";console.warn("Globo 3D indisponível",e)}
 </script>
 <script>
-(()=>{'use strict';\nconst intro=document.querySelector('#portfolio-intro');const skip=intro?.querySelector('.intro-skip');const closeIntro=()=>{if(intro){intro.style.display='none';}};skip?.addEventListener('click',closeIntro);intro?.addEventListener('click',e=>{if(e.target===intro)closeIntro()});setTimeout(closeIntro,9200);
+(()=>{'use strict';
 const progress=document.querySelector('#progress');
 const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'};
 addEventListener('scroll',update,{passive:true});update();
