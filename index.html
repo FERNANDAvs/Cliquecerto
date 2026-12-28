@@ -202,6 +202,43 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 @media(max-width:760px){.portfolio-heading{align-items:start;flex-direction:column}.portfolio-heading>p{max-width:340px}.portfolio-track{gap:14px;animation-duration:72s}.portfolio-slide{flex-basis:78vw;height:62vw;max-height:330px}}
 @media(prefers-reduced-motion:reduce){.portfolio-track{animation:none}}
 
+
+/* ESTÚDIO REAL — fotografia, projetos ao vivo e movimento de câmera */
+.studio-scene{position:relative;margin-top:clamp(58px,8vw,105px);min-height:clamp(480px,58vw,720px);overflow:hidden;border:1px solid rgba(190,205,255,.18);background:#101522;isolation:isolate}
+.studio-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2;filter:brightness(.55) saturate(.72);transform:scale(1.04);will-change:transform}
+.studio-scene:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,9,18,.86) 0%,rgba(5,9,18,.44) 42%,rgba(5,9,18,.12) 100%),linear-gradient(0deg,rgba(5,9,18,.76),transparent 52%)}
+.studio-scene-inner{position:relative;min-height:inherit;padding:clamp(26px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between}
+.studio-scene-copy{max-width:390px}
+.studio-scene-copy .kicker{color:#a9bdff}
+.studio-scene-copy h3{font-size:clamp(2.2rem,5vw,4.7rem);line-height:.95;letter-spacing:-.075em;font-weight:500;margin:20px 0}
+.studio-scene-copy h3 em{font-family:var(--serif);font-weight:400;color:#b7a5ff}
+.studio-scene-copy p{max-width:340px;color:#d0d5e2;font-size:14px;line-height:1.75;margin:0}
+.studio-signature{display:flex;align-items:center;gap:12px;color:#e5e9f5;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.studio-signature:before{content:"";width:28px;height:1px;background:#9eb5ff}
+.studio-monitor{position:absolute;right:clamp(22px,5vw,70px);bottom:clamp(35px,6vw,78px);width:min(52%,680px);z-index:3;filter:drop-shadow(0 24px 45px rgba(0,0,0,.5));transform:translateY(var(--monitor-shift,0px));will-change:transform}
+.studio-monitor-frame{padding:9px 9px 11px;background:linear-gradient(145deg,#333a49,#111722 45%,#252c39);border:1px solid rgba(255,255,255,.34);border-radius:12px;box-shadow:inset 0 1px rgba(255,255,255,.25),0 0 0 1px rgba(0,0,0,.55)}
+.studio-monitor-screen{height:clamp(190px,28vw,360px);background:#080b12;overflow:hidden;border-radius:5px;position:relative}
+.studio-monitor-screen iframe{width:100%;height:100%;border:0;background:#080b12;display:block}
+.studio-monitor-bar{height:25px;display:flex;align-items:center;gap:6px;padding:0 8px;background:#171e2b;border-bottom:1px solid rgba(255,255,255,.12)}
+.studio-monitor-bar i{width:6px;height:6px;border-radius:50%;background:#ff7777}.studio-monitor-bar i:nth-child(2){background:#f5c76b}.studio-monitor-bar i:nth-child(3){background:#76d7a2}
+.studio-monitor-url{margin-left:7px;color:#aab4ca;font:8px var(--mono);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.studio-monitor-base{height:13px;width:38%;margin:auto;background:linear-gradient(#343c4a,#171d27);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.studio-monitor-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.studio-monitor-tabs button{border:1px solid rgba(255,255,255,.3);background:rgba(9,13,24,.76);color:#d8deed;border-radius:99px;padding:8px 12px;font:9px var(--mono);letter-spacing:.05em;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.studio-monitor-tabs button[aria-pressed="true"],.studio-monitor-tabs button:hover{background:#aabaff;color:#0a1020;border-color:#aabaff}
+.studio-caption{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#d2d9eb;margin-top:10px;text-align:right}
+@media(max-width:760px){
+ .studio-scene{min-height:760px}
+ .studio-photo{object-position:42% center}
+ .studio-scene:before{background:linear-gradient(180deg,rgba(5,9,18,.78),rgba(5,9,18,.25) 48%,rgba(5,9,18,.88) 100%)}
+ .studio-scene-inner{padding:25px;min-height:760px}
+ .studio-scene-copy{max-width:100%}
+ .studio-scene-copy h3{font-size:clamp(2.5rem,11vw,4rem);max-width:330px}
+ .studio-monitor{width:calc(100% - 36px);right:18px;bottom:48px}
+ .studio-monitor-screen{height:clamp(190px,55vw,270px)}
+ .studio-monitor-tabs button{padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){.studio-photo,.studio-monitor{transform:none!important}}
 </style>
 </head>
 <body>
@@ -231,6 +268,26 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 <div class="manifesto">
 <div class="reveal"><div class="kicker">O estúdio</div><div class="pill" style="margin-top:24px"><i></i> Digital, feito com intenção</div></div>
 <div class="manifesto-copy reveal"><h2>Menos ruído.<br>Mais <em>presença.</em></h2><p style="margin-top:35px">A Clique Certo transforma ideias em experiências digitais claras, envolventes e funcionais.</p><p>Da primeira impressão ao último clique, cada detalhe tem um propósito: <strong>fazer sua marca ser vista, entendida e escolhida.</strong></p><div class="manifesto-foot">Estratégia · Design · Desenvolvimento</div></div>
+</div>
+<div class="studio-scene reveal" id="studioScene">
+<img class="studio-photo" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=90" alt="Interior de um estúdio criativo contemporâneo com estações de trabalho" loading="lazy">
+<div class="studio-scene-inner">
+<div class="studio-scene-copy"><div class="kicker">Clique Certo · Digital creative studio</div><h3>Onde boas ideias<br>viram <em>experiências.</em></h3><p>Planejamos, desenhamos e desenvolvemos sites que apresentam marcas ao mundo — com identidade, tecnologia e atenção a cada detalhe.</p></div>
+<div class="studio-signature">Design · Desenvolvimento · Experiência digital</div>
+</div>
+<div class="studio-monitor" id="studioMonitor">
+<div class="studio-monitor-frame">
+<div class="studio-monitor-bar"><i></i><i></i><i></i><span class="studio-monitor-url" id="studioMonitorUrl">cliquecerto.dev.br / projetos / brasa-burger</span></div>
+<div class="studio-monitor-screen"><iframe id="studioProjectFrame" src="/hamburguer/" title="Prévia interativa do projeto Brasa Burger" loading="lazy"></iframe></div>
+</div>
+<div class="studio-monitor-base"></div>
+<div class="studio-monitor-tabs" aria-label="Escolha um projeto para visualizar">
+<button type="button" data-src="/hamburguer/" data-label="cliquecerto.dev.br / projetos / brasa-burger" aria-pressed="true">Brasa Burger</button>
+<button type="button" data-src="https://fernandavs.github.io/Restaurante-japon-s-/" data-label="github.io / projetos / sakura" aria-pressed="false">Sakura</button>
+<button type="button" data-src="https://fernandavs.github.io/barbearia/" data-label="github.io / projetos / dom-bigode" aria-pressed="false">Dom Bigode</button>
+</div>
+<div class="studio-caption">Projetos reais · Selecione para navegar</div>
+</div>
 </div>
 </section>
 <section class="portfolio-carousel" id="portfolio" aria-label="Portfólio de projetos">
@@ -319,5 +376,37 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){resize();draw();addE
 document.querySelectorAll('.project').forEach(card=>{card.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||innerWidth<760)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.querySelector('.project-visual').style.transform='perspective(1000px) rotateX('+(-y*4)+'deg) rotateY('+(x*4)+'deg) translateY(-5px)' });card.addEventListener('pointerleave',()=>card.querySelector('.project-visual').style.transform='')});
 })();
 </script>
+
+<script>
+(()=> {
+ const scene=document.getElementById('studioScene');
+ const photo=scene?.querySelector('.studio-photo');
+ const monitor=document.getElementById('studioMonitor');
+ const frame=document.getElementById('studioProjectFrame');
+ const url=document.getElementById('studioMonitorUrl');
+ if(!scene||!photo||!monitor)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let ticking=false;
+ const move=()=>{
+   const r=scene.getBoundingClientRect(),vh=innerHeight;
+   if(r.bottom>0&&r.top<vh&&!reduced){
+     const progress=(vh-r.top)/(vh+r.height);
+     photo.style.transform='scale(1.08) translate3d(0,'+((progress-.5)*-34)+'px,0)';
+     monitor.style.setProperty('--monitor-shift',((progress-.5)*-22)+'px');
+   }
+   ticking=false;
+ };
+ addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(move);ticking=true}},{passive:true});
+ addEventListener('resize',move);move();
+ scene.querySelectorAll('.studio-monitor-tabs button').forEach(button=>{
+   button.addEventListener('click',()=>{
+     if(frame.src!==button.dataset.src)frame.src=button.dataset.src;
+     url.textContent=button.dataset.label;
+     scene.querySelectorAll('.studio-monitor-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   });
+ });
+})();
+</script>
+
 </body>
 </html>
