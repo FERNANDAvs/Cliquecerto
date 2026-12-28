@@ -437,6 +437,11 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 .brand-full img{display:block;width:100%;height:auto;max-height:58px;object-fit:contain}
 @media(max-width:760px){.brand-full{width:clamp(132px,37vw,170px)}.brand-full img{max-height:48px}}
 
+
+.lead-form{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,6vw,80px);margin-top:clamp(55px,8vw,100px);padding:clamp(24px,5vw,54px);border:1px solid rgba(255,255,255,.18);border-radius:18px;background:rgba(9,10,13,.72);backdrop-filter:blur(14px);text-align:left}
+.lead-form-heading h3{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.06em;margin:18px 0}.lead-form-heading h3 em{font-style:normal;color:var(--lime,#d6ff5f)}.lead-form-heading p{max-width:330px;color:#b7bac2;font-size:14px;line-height:1.7}
+.lead-fields{display:grid;grid-template-columns:1fr 1fr;gap:17px}.lead-fields label{display:grid;gap:8px;font-size:12px;color:#e7e8eb}.lead-fields input,.lead-fields select,.lead-fields textarea{width:100%;min-width:0;padding:14px 15px;border:1px solid rgba(255,255,255,.2);border-radius:9px;background:#111318;color:#fff;font:inherit;font-size:14px;outline:none}.lead-fields input:focus,.lead-fields select:focus,.lead-fields textarea:focus{border-color:#d6ff5f}.lead-fields select{color-scheme:dark}.lead-fields textarea{resize:vertical}.lead-message{grid-column:1/-1}.lead-submit{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:16px 19px;border:0;border-radius:9px;background:#d6ff5f;color:#090a0d;font:700 14px inherit;cursor:pointer}.lead-privacy{grid-column:1/-1;color:#a5a8b2;font-size:11px;line-height:1.5}
+@media(max-width:700px){.lead-form{grid-template-columns:1fr}.lead-fields{grid-template-columns:1fr}.lead-message,.lead-submit,.lead-privacy{grid-column:1}}
 </style>
 </head>
 <body>
@@ -454,7 +459,7 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 <div class="eyebrow">Estúdio digital independente · São Paulo, BR</div>
 <h1>Seu negócio<br><span class="outline">merece</span> destaque.</h1>
 <p class="hero-lead">Criamos <strong>sites que impressionam e funcionam</strong> — com design, tecnologia e experiências que fazem sua marca ser lembrada.</p>
-<div class="hero-actions"><a class="hero-button" href="#sobre">Conheça o estúdio <span>↗</span></a></div>
+<div class="hero-actions"><a class="hero-button" href="#contato">Conheça o estúdio <span>↗</span></a></div>
 </div>
 
 </div>
@@ -476,7 +481,7 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 <section id="sobre">
 <div class="manifesto">
 <div class="reveal"><div class="kicker">O estúdio</div><div class="pill" style="margin-top:24px"><i></i> Digital, feito com intenção</div></div>
-<div class="manifesto-copy reveal"><h2>Menos ruído.<br>Mais <em>presença.</em></h2><p style="margin-top:35px">A Clique Certo transforma ideias em experiências digitais claras, envolventes e funcionais.</p><p>Da primeira impressão ao último clique, cada detalhe tem um propósito: <strong>fazer sua marca ser vista, entendida e escolhida.</strong></p><div class="manifesto-foot">Estratégia · Design · Desenvolvimento</div><button class="presence-action" id="presenceAction" type="button" aria-pressed="false"><span>✳</span> Ativar presença</button></div>
+<div class="manifesto-copy reveal"><h2>Menos ruído.<br>Mais <em>presença.</em></h2><p style="margin-top:35px">A Clique Certo transforma ideias em experiências digitais claras, envolventes e funcionais.</p><p>Da primeira impressão ao último clique, cada detalhe tem um propósito: <strong>fazer sua marca ser vista, entendida e escolhida.</strong></p><div class="manifesto-foot">Estratégia · Design · Desenvolvimento</div></div>
 </div>
 
 <div class="studio-scene reveal" id="studioScene">
@@ -501,9 +506,35 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 <div class="kicker">Próximo projeto</div>
 <h2 class="reveal">Sua ideia<br>merece <em>espaço.</em></h2>
 <div class="contact-bottom"><p>Tem um negócio, uma ideia ou um projeto para tirar do papel? Vamos conversar.</p><span class="contact-link" style="cursor:default">WhatsApp: (11) 91246-1373</span></div>
+<form class="lead-form" id="leadForm">
+  <div class="lead-form-heading"><div class="kicker">Vamos conversar</div><h3>Conte um pouco<br>sobre sua <em>ideia.</em></h3><p>Preencha os campos e sua mensagem será preparada para enviar pelo WhatsApp.</p></div>
+  <div class="lead-fields">
+    <label>Seu nome<input name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required></label>
+    <label>Seu WhatsApp ou e-mail<input name="retorno" type="text" autocomplete="email" placeholder="Por onde podemos responder?" required></label>
+    <label>O que você precisa?<select name="projeto" required><option value="">Selecione uma opção</option><option>Quero criar um site</option><option>Quero reformular meu site</option><option>Tenho outro tipo de projeto</option><option>Quero tirar uma dúvida</option></select></label>
+    <label class="lead-message">Sua mensagem<textarea name="mensagem" rows="4" placeholder="Escreva aqui o que você está imaginando..." required></textarea></label>
+    <button class="lead-submit" type="submit">Enviar pelo WhatsApp <span>↗</span></button>
+    <small class="lead-privacy">Ao continuar, o WhatsApp será aberto com a mensagem preenchida. Você decide se deseja enviá-la.</small>
+  </div>
+</form>
 </section>
 </main>
 <footer class="site-footer"><span>© 2026 Clique Certo® · cliquecerto.dev.br · Todos os direitos reservados.</span><span>São Paulo, Brasil</span><nav aria-label="Links legais"><a href="/privacidade.html">Privacidade</a><a href="/privacidade.html#lgpd">LGPD</a><a href="#top">Voltar ao topo ↑</a></nav></footer>
+<script>
+document.getElementById("leadForm")?.addEventListener("submit",function(event){
+  event.preventDefault();
+  if(!this.reportValidity()) return;
+  const data=new FormData(this);
+  const message=[
+    "Olá! Vim pelo site da Clique Certo.",
+    "Nome: "+data.get("nome"),
+    "Contato para retorno: "+data.get("retorno"),
+    "Projeto: "+data.get("projeto"),
+    "Mensagem: "+data.get("mensagem")
+  ].join("\n");
+  window.open("https://wa.me/5511912461373?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+});
+</script>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js";
 const host=document.querySelector("#orb");
