@@ -20,7 +20,7 @@ header{height:84px;padding:0 var(--pad);display:flex;align-items:center;justify-
 .nav-cta{border:1px solid var(--line);padding:12px 17px;border-radius:99px;color:var(--paper)}
 .menu{display:none;background:none;color:var(--paper);border:0;font-size:24px}
 .hero{min-height:100svh;padding:160px var(--pad) 55px;position:relative;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;overflow:hidden}
-#space{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.85}
+#space{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.85}#orb{position:absolute;width:min(70vw,850px);height:min(70vw,850px);right:-8vw;top:7%;z-index:-1;pointer-events:none;opacity:.78;filter:drop-shadow(0 0 55px rgba(139,167,255,.16))}#orb canvas{width:100%;height:100%;display:block}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 70% 48%,transparent 0,rgba(9,10,13,.2) 34%,#090a0d 78%)}
 .eyebrow{font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acid);display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
 .hero h1{font-size:clamp(4rem,11.8vw,11.5rem);line-height:.86;letter-spacing:-.095em;font-weight:600;max-width:1100px;margin:34px 0 32px;position:relative;z-index:2}
@@ -61,7 +61,7 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 </header>
 <main id="top">
 <section class="hero">
-<canvas id="space" aria-hidden="true"></canvas>
+<canvas id="space" aria-hidden="true"></canvas><div id="orb" aria-hidden="true"></div>
 <div>
 <div class="eyebrow">Estúdio digital independente · São Paulo, BR</div>
 <h1>Ideias que<br><span class="outline">ganham</span> tela.</h1>
@@ -77,7 +77,7 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 <div class="project-grid">
 <a class="project reveal" href="https://fernandavs.github.io/Restaurante-japon-s-/" target="_blank" rel="noopener"><div class="project-visual"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=1400&q=85" alt="Composição de sushi do projeto Sakura" loading="lazy"><span class="project-number">01 — GASTRONOMIA</span><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Sakura — Restaurante Japonês</h3><span>Website / Experiência</span></div><p class="project-desc">Uma presença digital para gastronomia, com cardápio visual, galeria e jornada de pedido.</p></a>
 <a class="project reveal" href="/hamburguer/" target="_blank" rel="noopener"><div class="project-visual"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=1400&q=85" alt="Hambúrguer artesanal do projeto Brasa Burger" loading="lazy"><span class="project-number">02 — FOOD & BRAND</span><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Brasa Burger</h3><span>Website / 3D & interação</span></div><p class="project-desc">Uma experiência de hamburgueria com linguagem visual marcante e navegação imersiva.</p></a>
-<a class="project reveal" href="https://fernandavs.github.io/barbearia/" target="_blank" rel="noopener"><div class="project-visual"><img src="https://images.unsplash.com/photo-150().jpg" alt="Ambiente de barbearia" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1400&q=85'"><span class="project-number">03 — SERVIÇOS</span><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Barbearia Dom Bigode</h3><span>Website / Agendamento</span></div><p class="project-desc">Site demonstrativo com apresentação de serviços e fluxo de agendamento.</p></a>
+<a class="project reveal" href="https://fernandavs.github.io/barbearia/" target="_blank" rel="noopener"><div class="project-visual"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1400&q=85" alt="Ambiente de barbearia" loading="lazy"><span class="project-number">03 — SERVIÇOS</span><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Barbearia Dom Bigode</h3><span>Website / Agendamento</span></div><p class="project-desc">Site demonstrativo com apresentação de serviços e fluxo de agendamento.</p></a>
 <a class="project reveal" href="https://pizzaria-api-8.onrender.com/" target="_blank" rel="noopener"><div class="project-visual"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=1400&q=85" alt="Pizza artesanal do projeto de pedidos" loading="lazy"><span class="project-number">04 — FOOD TECH</span><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Sistema de pedidos</h3><span>Web app / API</span></div><p class="project-desc">Fluxo de pedidos online conectado a uma interface de acompanhamento para a cozinha.</p></a>
 </div>
 </section>
@@ -103,6 +103,23 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 </section>
 </main>
 <footer><span>© 2026 Clique Certo®</span><span>São Paulo, Brasil</span><a href="#top">Voltar ao topo ↑</a></footer>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js";
+const orbHost=document.querySelector("#orb");
+try{
+ const scene=new THREE.Scene();
+ const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.z=8;
+ const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(orbHost.clientWidth,orbHost.clientHeight);renderer.setClearColor(0x000000,0);orbHost.appendChild(renderer.domElement);
+ const group=new THREE.Group();scene.add(group);
+ const core=new THREE.Mesh(new THREE.TorusKnotGeometry(1.48,.38,180,24,2,5),new THREE.MeshPhysicalMaterial({color:0x9fb2ff,metalness:.62,roughness:.2,transmission:.18,thickness:1.2,clearcoat:1,clearcoatRoughness:.12}));group.add(core);
+ const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(2.18,2),new THREE.MeshBasicMaterial({color:0xd6ff5f,wireframe:true,transparent:true,opacity:.16}));group.add(wire);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(2.65,.012,8,180),new THREE.MeshBasicMaterial({color:0xd6ff5f,transparent:true,opacity:.5}));ring.rotation.x=1.12;ring.rotation.y=.3;group.add(ring);
+ scene.add(new THREE.AmbientLight(0xffffff,1.15));const key=new THREE.PointLight(0xd6ff5f,28);key.position.set(3,3,5);scene.add(key);const blue=new THREE.PointLight(0x718dff,24);blue.position.set(-4,-2,2);scene.add(blue);
+ const pointer={x:0,y:0};orbHost.parentElement.addEventListener("pointermove",e=>{const r=orbHost.parentElement.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width-.5;pointer.y=(e.clientY-r.top)/r.height-.5},{passive:true});
+ const resizeOrb=()=>{const w=orbHost.clientWidth,h=orbHost.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};addEventListener("resize",resizeOrb);resizeOrb();
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;let t=0;function animate(){requestAnimationFrame(animate);if(!reduced)t+=.003;group.rotation.y=t+pointer.x*.22;group.rotation.x=Math.sin(t*.8)*.13+pointer.y*.14;core.rotation.z=t*.35;wire.rotation.y=-t*.16;ring.rotation.z=t*.12;renderer.render(scene,camera)}animate();
+}catch(e){orbHost.style.display="none"}
+</script>
 <script>
 (()=>{'use strict';
 const progress=document.querySelector('#progress');
