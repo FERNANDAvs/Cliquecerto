@@ -242,6 +242,28 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
  .studio-monitor-tabs button{padding:8px 10px}
 }
 @media(prefers-reduced-motion:reduce){.studio-photo,.studio-monitor{transform:none!important}}
+
+/* FUNDO FOTOGRÁFICO NA ABERTURA DO ESTÚDIO */
+#sobre .manifesto{
+  position:relative;
+  isolation:isolate;
+  min-height:clamp(360px,42vw,540px);
+  padding:clamp(30px,5vw,68px);
+  border:1px solid rgba(190,205,255,.2);
+  background:
+    linear-gradient(90deg,rgba(5,9,18,.82) 0%,rgba(5,9,18,.68) 48%,rgba(5,9,18,.78) 100%),
+    linear-gradient(0deg,rgba(5,9,18,.48),rgba(5,9,18,.18)),
+    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=90") center 48%/cover no-repeat;
+  align-items:center;
+}
+#sobre .manifesto h2{color:#f1efe9;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+#sobre .manifesto-copy p{color:#e0e4ee}
+#sobre .manifesto-copy p strong{color:#fff}
+#sobre .manifesto-foot{color:#e0e4ee}
+@media(max-width:760px){
+  #sobre .manifesto{min-height:560px;padding:26px;gap:32px;background-position:center}
+}
+
 </style>
 </head>
 <body>
