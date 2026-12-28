@@ -306,6 +306,24 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 #space,#orb{display:none!important}
 @media(max-width:760px){.hero{background-position:62% center;background-size:cover}}
 
+
+/* MANIFESTO — presença interativa */
+#sobre .manifesto{position:relative;isolation:isolate}
+#sobre .manifesto:before{content:"";position:absolute;z-index:-1;width:min(58vw,760px);height:min(58vw,760px);right:-8%;top:-24%;border-radius:50%;background:radial-gradient(circle,rgba(58,105,255,.19) 0%,rgba(111,73,255,.11) 34%,transparent 70%);filter:blur(18px);opacity:.8;animation:presenceBreathe 7s ease-in-out infinite alternate;pointer-events:none;transition:opacity .5s,transform .7s}
+#sobre .manifesto h2 em{background:linear-gradient(105deg,#9bb8ff 8%,#c4a8ff 45%,#77d9ff 82%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:presenceGradient 8s linear infinite;position:relative}
+#sobre .manifesto h2 em:after{content:"";display:block;height:2px;width:100%;margin-top:12px;background:linear-gradient(90deg,#70a6ff,#a98bff,transparent);transform-origin:left;animation:presenceLine 2.4s cubic-bezier(.2,.8,.2,1) both}
+.presence-action{display:inline-flex;align-items:center;gap:13px;margin-top:30px;padding:12px 17px;border:1px solid rgba(150,174,255,.42);border-radius:999px;background:rgba(16,26,52,.55);color:#e8edff;font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:background .3s,border-color .3s,transform .3s,box-shadow .3s}
+.presence-action span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:linear-gradient(135deg,#548cff,#a879ff);font-size:16px;color:white;transition:transform .4s}
+.presence-action:hover{transform:translateY(-3px);border-color:#9cb7ff;box-shadow:0 12px 38px rgba(75,105,255,.2)}
+#sobre .manifesto.is-awake:before{opacity:1;transform:scale(1.2)}
+#sobre .manifesto.is-awake .presence-action{background:linear-gradient(100deg,rgba(49,91,190,.42),rgba(111,67,180,.36));border-color:#a9bfff;box-shadow:0 0 0 5px rgba(117,145,255,.08),0 18px 55px rgba(70,103,255,.2)}
+#sobre .manifesto.is-awake .presence-action span{transform:rotate(135deg)}
+@keyframes presenceBreathe{from{transform:translate3d(-2%,1%,0) scale(.9)}to{transform:translate3d(3%,-3%,0) scale(1.08)}}
+@keyframes presenceGradient{to{background-position:220% center}}
+@keyframes presenceLine{from{transform:scaleX(0);opacity:.2}to{transform:scaleX(1);opacity:1}}
+@media(max-width:760px){#sobre .manifesto:before{width:115vw;height:115vw;right:-38%;top:4%;opacity:.65}.presence-action{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){#sobre .manifesto:before,#sobre .manifesto h2 em,#sobre .manifesto h2 em:after{animation:none}}
+
 </style>
 </head>
 <body>
@@ -334,7 +352,7 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 <section id="sobre">
 <div class="manifesto">
 <div class="reveal"><div class="kicker">O estúdio</div><div class="pill" style="margin-top:24px"><i></i> Digital, feito com intenção</div></div>
-<div class="manifesto-copy reveal"><h2>Menos ruído.<br>Mais <em>presença.</em></h2><p style="margin-top:35px">A Clique Certo transforma ideias em experiências digitais claras, envolventes e funcionais.</p><p>Da primeira impressão ao último clique, cada detalhe tem um propósito: <strong>fazer sua marca ser vista, entendida e escolhida.</strong></p><div class="manifesto-foot">Estratégia · Design · Desenvolvimento</div></div>
+<div class="manifesto-copy reveal"><h2>Menos ruído.<br>Mais <em>presença.</em></h2><p style="margin-top:35px">A Clique Certo transforma ideias em experiências digitais claras, envolventes e funcionais.</p><p>Da primeira impressão ao último clique, cada detalhe tem um propósito: <strong>fazer sua marca ser vista, entendida e escolhida.</strong></p><div class="manifesto-foot">Estratégia · Design · Desenvolvimento</div><button class="presence-action" id="presenceAction" type="button" aria-pressed="false"><span>✳</span> Ativar presença</button></div>
 </div>
 <div class="studio-scene reveal" id="studioScene">
 <img class="studio-photo" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=90" alt="Interior de um estúdio criativo contemporâneo com estações de trabalho" loading="lazy">
@@ -455,6 +473,11 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
    });
  });
 })();
+</script>
+
+
+<script>
+(()=>{const button=document.getElementById('presenceAction'),section=document.querySelector('#sobre .manifesto');if(!button||!section)return;button.addEventListener('click',()=>{const active=section.classList.toggle('is-awake');button.setAttribute('aria-pressed',String(active));button.innerHTML=active?'<span>✦</span> Presença ativada':'<span>✳</span> Ativar presença';});})();
 </script>
 
 </body>
