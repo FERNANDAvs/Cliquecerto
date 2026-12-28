@@ -431,12 +431,18 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 }
 @media(prefers-reduced-motion:reduce){.office-photo{transform:none}}
 
+
+/* Cabeçalho com a assinatura oficial completa */
+.brand-full{display:inline-flex;align-items:center;flex:0 0 auto;width:clamp(155px,18vw,215px);text-decoration:none}
+.brand-full img{display:block;width:100%;height:auto;max-height:58px;object-fit:contain}
+@media(max-width:760px){.brand-full{width:clamp(132px,37vw,170px)}.brand-full img{max-height:48px}}
+
 </style>
 </head>
 <body>
 <div id="progress"></div><div id="grain"></div>
 <header>
-<a class="brand" href="#top" aria-label="Clique Certo — início"><img src="/favicon.svg" alt="" width="30" height="30" style="width:30px;height:30px;vertical-align:middle;margin-right:9px">Clique Certo<sup>®</sup></a>
+<a class="brand brand-full" href="#top" aria-label="Clique Certo — Seu negócio sempre on"><img src="/logo.svg" alt="Clique Certo — Seu negócio sempre on"></a>
 <nav class="nav" aria-label="Navegação principal"><a href="#sobre">Estúdio</a><a href="#servicos">O que fazemos</a><a class="nav-cta" href="https://wa.me/5511912461373" target="_blank" rel="noopener noreferrer">Vamos conversar ↗</a></nav>
 </header>
 <main id="top">
@@ -462,26 +468,16 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 <div class="manifesto-copy reveal"><h2>Menos ruído.<br>Mais <em>presença.</em></h2><p style="margin-top:35px">A Clique Certo transforma ideias em experiências digitais claras, envolventes e funcionais.</p><p>Da primeira impressão ao último clique, cada detalhe tem um propósito: <strong>fazer sua marca ser vista, entendida e escolhida.</strong></p><div class="manifesto-foot">Estratégia · Design · Desenvolvimento</div><button class="presence-action" id="presenceAction" type="button" aria-pressed="false"><span>✳</span> Ativar presença</button></div>
 </div>
 
-<div class="digital-stage office-stage reveal" id="digitalStage" aria-label="Estúdio tecnológico Clique Certo com logo iluminado, computadores e profundidade 3D">
-<img class="office-photo" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2400&q=90" alt="Ambiente de escritório contemporâneo" loading="lazy">
-<div class="office-atmosphere"></div><div class="office-floor"></div>
-<div class="office-topline"><span>CC® — DIGITAL EXPERIENCE STUDIO</span><i></i><span>DESIGN / CODE / FUTURE</span></div>
-<div class="office-logo-wall"><img src="/logo.svg" alt="Clique Certo — Seu negócio sempre on"></div>
-<div class="real-screen-brand real-screen-one"><img src="/favicon.svg" alt="Logo Clique Certo"></div>
-<div class="real-screen-brand real-screen-two"><img src="/favicon.svg" alt="Logo Clique Certo"></div>
-<div class="real-screen-brand real-screen-three"><img src="/favicon.svg" alt="Logo Clique Certo"></div>
-<div class="office-caption"><i></i> UM ESTÚDIO CRIATIVO. UM UNIVERSO DE POSSIBILIDADES. <b>CC / 3D</b></div>
-</div>
 <div class="studio-scene reveal" id="studioScene">
 <img class="studio-photo" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=90" alt="Interior de um estúdio criativo contemporâneo com estações de trabalho" loading="lazy">
 <div class="studio-scene-inner">
-<div class="studio-scene-copy"><div class="kicker">Clique Certo · Digital creative studio</div><h3>Onde boas ideias<br>viram <em>experiências.</em></h3><p>Planejamos, desenhamos e desenvolvemos sites que apresentam marcas ao mundo — com identidade, tecnologia e atenção a cada detalhe.</p></div>
-<div class="studio-signature">Design · Desenvolvimento · Experiência digital</div>
+<div class="studio-scene-copy"><div class="kicker">Clique Certo · Estúdio criativo</div><h3>Onde boas ideias<br>viram <em>experiências.</em></h3><p>Planejamos, desenhamos e desenvolvemos sites que apresentam marcas ao mundo — com identidade, tecnologia e atenção a cada detalhe.</p></div>
+<div class="studio-signature">Design · Desenvolvimento · Tecnologia</div>
 </div>
   <div class="message-stream" aria-label="Mensagens que convidam o cliente a conhecer a Clique Certo">
     <div class="floating-message message-one"><span class="message-icon">↗</span><div><small>CLIQUE CERTO · VISIBILIDADE</small><strong>Sua marca merece ser vista.</strong></div><i>✦</i></div>
     <div class="floating-message message-two"><span class="message-icon">✳</span><div><small>PRIMEIRA IMPRESSÃO</small><strong>Seu próximo cliente está procurando.</strong></div><i>↗</i></div>
-    <div class="floating-message message-three"><span class="message-icon">◈</span><div><small>EXPERIÊNCIA DIGITAL</small><strong>Faça cada clique valer a pena.</strong></div><i>✦</i></div>
+    <div class="floating-message message-three"><span class="message-icon">◈</span><div><small>CLIQUE CERTO · CRIATIVIDADE</small><strong>Faça cada clique valer a pena.</strong></div><i>✦</i></div>
     <div class="floating-message message-four"><span class="message-icon">⌁</span><div><small>POSICIONAMENTO</small><strong>Não seja só mais um na tela.</strong></div><i>↗</i></div>
     <div class="floating-message message-five"><span class="message-icon">✧</span><div><small>IDENTIDADE DE MARCA</small><strong>Mostre ao mundo o que você faz.</strong></div><i>✦</i></div>
     <div class="floating-message message-six"><span class="message-icon">◎</span><div><small>O PRÓXIMO PASSO</small><strong>Uma presença que fica na memória.</strong></div><i>↗</i></div>
