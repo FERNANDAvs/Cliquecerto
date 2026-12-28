@@ -324,6 +324,35 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 @media(max-width:760px){#sobre .manifesto:before{width:115vw;height:115vw;right:-38%;top:4%;opacity:.65}.presence-action{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){#sobre .manifesto:before,#sobre .manifesto h2 em,#sobre .manifesto h2 em:after{animation:none}}
 
+
+/* CENA 3D — páginas orbitando um notebook */
+.digital-stage{height:clamp(430px,58vw,690px);max-height:720px;position:relative;margin:clamp(65px,9vw,125px) calc(var(--pad)*-1) clamp(75px,10vw,140px);overflow:hidden;isolation:isolate;perspective:1400px;background:radial-gradient(ellipse at 50% 56%,rgba(48,88,190,.22),transparent 46%),linear-gradient(180deg,transparent,rgba(9,14,31,.42),transparent);--px:0px;--py:0px}
+.digital-stage:before,.digital-stage:after{content:"";position:absolute;pointer-events:none;inset:0;z-index:8}
+.digital-stage:before{background:linear-gradient(90deg,#090a0d 0%,transparent 20%,transparent 80%,#090a0d 100%)}
+.digital-stage:after{background:linear-gradient(180deg,#090a0d 0%,transparent 18%,transparent 82%,#090a0d 100%)}
+.stage-glow{position:absolute;width:55%;height:65%;left:23%;top:20%;border-radius:50%;background:radial-gradient(ellipse,rgba(55,116,255,.28),rgba(137,74,255,.13) 42%,transparent 72%);filter:blur(28px);animation:stageGlow 6s ease-in-out infinite alternate}
+.stage-grid{position:absolute;inset:20% 8% 8%;opacity:.18;background-image:linear-gradient(rgba(130,164,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(130,164,255,.28) 1px,transparent 1px);background-size:42px 42px;transform:perspective(500px) rotateX(62deg) scale(1.4);transform-origin:bottom;mask-image:linear-gradient(transparent,#000 25%,transparent)}
+.stage-label{position:absolute;top:8%;left:var(--pad);right:var(--pad);display:flex;align-items:center;gap:13px;color:#8795bb;font:9px var(--mono);letter-spacing:.17em;z-index:9}.stage-label i{height:1px;flex:1;background:linear-gradient(90deg,rgba(118,151,255,.5),transparent)}
+.stage-orbit{position:absolute;left:50%;top:52%;width:min(76vw,900px);height:44%;border:1px solid rgba(107,139,255,.22);border-radius:50%;transform:translate(-50%,-50%) rotate(-13deg);box-shadow:0 0 45px rgba(80,110,255,.08);pointer-events:none}.stage-orbit-two{width:min(65vw,760px);height:55%;transform:translate(-50%,-50%) rotate(18deg);border-color:rgba(175,115,255,.16)}
+.web-window{position:absolute;width:clamp(180px,25vw,340px);height:clamp(145px,21vw,260px);border:1px solid rgba(170,190,255,.42);border-radius:10px;overflow:hidden;background:#101729;box-shadow:0 28px 75px rgba(0,0,0,.48),0 0 30px rgba(91,126,255,.12);transform-style:preserve-3d;will-change:transform;transition:filter .4s;z-index:3}
+.window-top{height:25px;background:#0c1120;border-bottom:1px solid rgba(160,180,255,.18);display:flex;align-items:center;gap:4px;padding:0 9px;color:#7784a5;font:7px var(--mono)}.window-top b{width:5px;height:5px;border-radius:50%;background:#667da9}.window-top span{margin-left:7px;white-space:nowrap;opacity:.8}
+.window-back{left:13%;top:20%;transform:translate3d(calc(var(--px)*-.35),calc(var(--py)*-.3),-80px) rotateY(20deg) rotateZ(-7deg);animation:windowFloatA 7s ease-in-out infinite alternate}
+.window-left{left:5%;top:47%;transform:translate3d(calc(var(--px)*.5),calc(var(--py)*.35),40px) rotateY(17deg) rotateZ(-5deg);animation:windowFloatB 6s ease-in-out infinite alternate}
+.window-right{right:5%;top:22%;transform:translate3d(calc(var(--px)*-.55),calc(var(--py)*.45),70px) rotateY(-18deg) rotateZ(6deg);animation:windowFloatC 7.5s ease-in-out infinite alternate}
+.window-sakura,.window-barber,.window-burger{height:calc(100% - 25px);padding:14px;position:relative;overflow:hidden}
+.window-sakura{background:linear-gradient(120deg,#f6e9e4,#f2c9c8 65%,#d89a9d);color:#34222a}.window-sakura small,.window-barber small,.window-burger small{font:7px var(--mono);letter-spacing:.12em;position:relative;z-index:2}.window-sakura strong{display:block;font:clamp(15px,2.1vw,25px) Georgia,serif;line-height:1.05;margin-top:12px;position:relative;z-index:2}.window-sakura em{color:#a64b62}.sakura-dish{position:absolute;width:45%;aspect-ratio:1;border-radius:50%;right:8%;bottom:5%;background:radial-gradient(circle at 50% 50%,#e7d5bf 0 30%,#fff 31% 45%,#ad7a68 46% 51%,#44313a 52% 56%,transparent 57%);filter:drop-shadow(0 10px 10px #7a4b4b55)}.window-sakura i,.window-barber i,.window-burger i{position:absolute;bottom:12px;left:14px;font:7px var(--mono);letter-spacing:.1em;font-style:normal}
+.window-barber{background:linear-gradient(135deg,#151515,#3b2b25);color:#f3e6d6}.window-barber strong{display:block;font:900 clamp(20px,3vw,34px)/.88 Arial,sans-serif;letter-spacing:-.08em;margin-top:15px;position:relative;z-index:2}.barber-lines{position:absolute;right:12%;top:15%;width:40%;height:70%;border:1px solid #b48b63;transform:skew(-18deg);background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(202,159,105,.28) 10px 11px)} 
+.window-burger{background:linear-gradient(130deg,#25140f,#8e3e1f);color:#fff0dc}.window-burger strong{display:block;font:900 clamp(21px,3vw,34px)/.88 Arial,sans-serif;letter-spacing:-.08em;margin-top:12px;position:relative;z-index:2}.window-burger em{color:#ffb65c}.burger-art{position:absolute;right:9%;bottom:13%;width:42%;height:40%;filter:drop-shadow(0 8px 8px #0008)}.burger-art span{position:absolute;left:0;width:100%;height:24%;border-radius:50%;background:#e7a34c;border-bottom:5px solid #7a351b}.burger-art span:nth-child(1){top:0;background:#f1bb69}.burger-art span:nth-child(2){top:22%;background:#5b9a3f;height:13%}.burger-art span:nth-child(3){top:35%;background:#67321c;height:25%}.burger-art span:nth-child(4){top:60%;background:#e2a14a;height:27%}
+.stage-laptop{position:absolute;z-index:5;left:50%;top:50%;width:clamp(270px,42vw,570px);transform:translate3d(calc(-50% + var(--px)*.22),calc(-39% + var(--py)*.18),120px) rotateX(3deg);transform-style:preserve-3d;filter:drop-shadow(0 35px 30px rgba(0,0,0,.52));animation:laptopHover 5s ease-in-out infinite alternate}
+.laptop-screen{padding:9px 9px 11px;border-radius:12px 12px 5px 5px;background:linear-gradient(145deg,#9aa6c6,#242c45 18%,#090d19 70%);border:1px solid rgba(193,209,255,.7);box-shadow:inset 0 0 0 1px #ffffff22;aspect-ratio:1.55}
+.laptop-top{height:18px;display:flex;justify-content:space-between;color:#aab8df;font:7px var(--mono);padding:0 8px}.laptop-content{height:calc(100% - 18px);border-radius:4px;overflow:hidden;position:relative;padding:7% 8%;background:radial-gradient(circle at 80% 60%,rgba(78,95,220,.45),transparent 40%),linear-gradient(120deg,#111a32,#080d19 75%);border:1px solid #8ba5ff44}.laptop-brand{font:700 clamp(8px,1vw,12px) Arial;color:#dce6ff;letter-spacing:.08em}.laptop-headline{font:600 clamp(22px,4.5vw,54px)/.88 Arial;color:#fff;letter-spacing:-.08em;margin-top:5%}.laptop-headline em{font-family:Georgia,serif;color:#a8b8ff;font-weight:400}.laptop-sub{font:clamp(5px,.7vw,8px) var(--mono);letter-spacing:.16em;color:#9daed6;margin-top:5%}.laptop-preview{position:absolute;right:8%;bottom:12%;width:34%;height:36%;border:1px solid #8eaaff88;border-radius:5px;background:linear-gradient(140deg,#243a6b,#11182b);box-shadow:0 0 35px #557cff44}.laptop-preview span{display:block;height:3px;margin:10% 9%;width:65%;background:#b9caff;border-radius:5px}.laptop-preview span:nth-child(2){width:45%;background:#7f9fff}.laptop-preview span:nth-child(3){width:80%;background:#5d6fa2}
+.laptop-base{height:13px;margin:0 -5%;background:linear-gradient(180deg,#a8b3d0,#343d57 55%,#111827);clip-path:polygon(4% 0,96% 0,100% 70%,90% 100%,10% 100%,0 70%);border-radius:0 0 10px 10px}
+.stage-caption{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;color:#b7c5e9;font:8px var(--mono);letter-spacing:.15em;z-index:9}.stage-caption b{color:#9b8dff;font-weight:400}.caption-pulse{width:6px;height:6px;border-radius:50%;background:#78a8ff;box-shadow:0 0 14px #78a8ff;animation:captionPulse 1.7s infinite}
+.stage-crosshair{position:absolute;right:12%;bottom:24%;font-size:24px;color:#a994ff;text-shadow:0 0 24px #987aff;animation:spinCross 18s linear infinite}
+@keyframes laptopHover{from{margin-top:-5px}to{margin-top:10px}}@keyframes windowFloatA{from{margin-top:0}to{margin-top:-15px}}@keyframes windowFloatB{from{margin-top:4px}to{margin-top:-12px}}@keyframes windowFloatC{from{margin-top:-5px}to{margin-top:13px}}@keyframes stageGlow{from{opacity:.55;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}@keyframes captionPulse{50%{opacity:.3;box-shadow:0 0 2px #78a8ff}}@keyframes spinCross{to{transform:rotate(360deg)}}
+@media(max-width:760px){.digital-stage{height:480px;margin:65px calc(var(--pad)*-1) 85px;perspective:900px}.stage-label{top:6%;font-size:7px}.web-window{width:clamp(145px,47vw,220px);height:155px}.window-back{left:-3%;top:18%;transform:translate3d(calc(var(--px)*-.2),calc(var(--py)*-.2),-30px) rotateY(16deg) rotateZ(-7deg)}.window-left{left:-8%;top:58%;transform:translate3d(calc(var(--px)*.2),calc(var(--py)*.2),20px) rotateY(13deg) rotateZ(-5deg)}.window-right{right:-8%;top:17%;transform:translate3d(calc(var(--px)*-.25),calc(var(--py)*.2),30px) rotateY(-15deg) rotateZ(6deg)}.stage-laptop{width:clamp(255px,78vw,390px);top:51%;transform:translate3d(calc(-50% + var(--px)*.12),calc(-38% + var(--py)*.1),80px)}.stage-caption{bottom:7%;font-size:7px}.stage-crosshair{right:8%;bottom:28%;font-size:18px}.stage-orbit{width:110vw;height:40%}.stage-orbit-two{width:100vw;height:48%}.window-sakura,.window-barber,.window-burger{padding:10px}.window-sakura strong{font-size:17px}.window-barber strong,.window-burger strong{font-size:22px}.window-sakura i,.window-barber i,.window-burger i{left:10px;bottom:9px;font-size:6px}.stage-grid{inset:20% 0 6%}}
+@media(prefers-reduced-motion:reduce){.digital-stage *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -353,6 +382,33 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 <div class="manifesto">
 <div class="reveal"><div class="kicker">O estúdio</div><div class="pill" style="margin-top:24px"><i></i> Digital, feito com intenção</div></div>
 <div class="manifesto-copy reveal"><h2>Menos ruído.<br>Mais <em>presença.</em></h2><p style="margin-top:35px">A Clique Certo transforma ideias em experiências digitais claras, envolventes e funcionais.</p><p>Da primeira impressão ao último clique, cada detalhe tem um propósito: <strong>fazer sua marca ser vista, entendida e escolhida.</strong></p><div class="manifesto-foot">Estratégia · Design · Desenvolvimento</div><button class="presence-action" id="presenceAction" type="button" aria-pressed="false"><span>✳</span> Ativar presença</button></div>
+</div>
+
+<div class="digital-stage reveal" id="digitalStage" aria-label="Composição 3D de páginas e interfaces digitais">
+  <div class="stage-glow"></div><div class="stage-grid"></div>
+  <div class="stage-label"><span>CC / DIGITAL EXPERIENCE</span><i></i><span>IDEIAS EM MOVIMENTO</span></div>
+  <div class="stage-orbit stage-orbit-one"></div><div class="stage-orbit stage-orbit-two"></div>
+  <div class="web-window window-back" data-depth="-18">
+    <div class="window-top"><b></b><b></b><b></b><span>cliquecerto.dev.br / sakura</span></div>
+    <div class="window-sakura"><small>SAKURA · JAPANESE CUISINE</small><strong>Uma experiência<br><em>que encanta.</em></strong><div class="sakura-dish"></div><i>DESCUBRA O MENU ↗</i></div>
+  </div>
+  <div class="web-window window-left" data-depth="24">
+    <div class="window-top"><b></b><b></b><b></b><span>projeto / dom-bigode</span></div>
+    <div class="window-barber"><small>DOM BIGODE · BARBEARIA</small><strong>ESTILO<br>É ATITUDE.</strong><div class="barber-lines"></div><i>AGENDAR HORÁRIO ↗</i></div>
+  </div>
+  <div class="web-window window-right" data-depth="-30">
+    <div class="window-top"><b></b><b></b><b></b><span>projeto / brasa-burger</span></div>
+    <div class="window-burger"><small>BRASA BURGER</small><strong>FEITO NA<br><em>BRASA.</em></strong><div class="burger-art"><span></span><span></span><span></span><span></span></div><i>PEÇA AGORA ↗</i></div>
+  </div>
+  <div class="stage-laptop" data-depth="8">
+    <div class="laptop-screen">
+      <div class="laptop-top"><span>● ● ●</span><span>cliquecerto.dev.br</span><span>↗</span></div>
+      <div class="laptop-content"><div class="laptop-brand">↗ CLIQUE CERTO</div><div class="laptop-headline">Sua marca.<br><em>Em outro nível.</em></div><div class="laptop-sub">DESIGN · TECNOLOGIA · EXPERIÊNCIA</div><div class="laptop-preview"><span></span><span></span><span></span></div></div>
+    </div>
+    <div class="laptop-base"></div>
+  </div>
+  <div class="stage-caption"><span class="caption-pulse"></span> DESIGN QUE GANHA VIDA <b>3D / PARALLAX</b></div>
+  <div class="stage-crosshair">✳</div>
 </div>
 <div class="studio-scene reveal" id="studioScene">
 <img class="studio-photo" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=90" alt="Interior de um estúdio criativo contemporâneo com estações de trabalho" loading="lazy">
@@ -478,6 +534,11 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 
 <script>
 (()=>{const button=document.getElementById('presenceAction'),section=document.querySelector('#sobre .manifesto');if(!button||!section)return;button.addEventListener('click',()=>{const active=section.classList.toggle('is-awake');button.setAttribute('aria-pressed',String(active));button.innerHTML=active?'<span>✦</span> Presença ativada':'<span>✳</span> Ativar presença';});})();
+</script>
+
+
+<script>
+(()=>{const stage=document.getElementById('digitalStage');if(!stage)return;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;let frame=0;stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;if(frame)cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{stage.style.setProperty('--px',(x*58)+'px');stage.style.setProperty('--py',(y*42)+'px')})},{passive:true});stage.addEventListener('pointerleave',()=>{stage.style.setProperty('--px','0px');stage.style.setProperty('--py','0px')},{passive:true});})();
 </script>
 
 </body>
