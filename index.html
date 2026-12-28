@@ -405,6 +405,32 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 @media(max-width:760px){.office-stage{height:690px;margin:55px calc(var(--pad)*-1) 75px}.office-photo{object-position:52% center;filter:brightness(.32) saturate(.5)}.office-topline{top:4%;font-size:6px;letter-spacing:.08em;gap:7px}.office-logo-wall{top:12%;padding:10px 14px;gap:11px}.office-logo-mark{width:39px;height:39px;font-size:18px;border-radius:11px}.office-logo-type{font-size:20px}.office-logo-type small{font-size:6px}.office-screen-a{left:19%;top:35%;width:78%;transform:translate3d(calc(var(--px)*.15),calc(var(--py)*.12),80px) rotateY(-4deg)}.office-screen-b{left:-5%;top:60%;width:54%;transform:translate3d(calc(var(--px)*.1),calc(var(--py)*.1),35px) rotateY(10deg) scale(.82)}.office-screen-c{right:-7%;top:56%;width:52%;transform:translate3d(calc(var(--px)*-.1),calc(var(--py)*.1),45px) rotateY(-11deg) scale(.82)}.screen-ui{height:clamp(140px,39vw,190px);padding:8%}.screen-ui>strong{font-size:clamp(23px,7vw,36px)}.screen-work>strong{font-size:20px}.screen-lab>strong{font-size:24px}.office-chair{opacity:.65}.chair-one{left:17%;bottom:3%}.chair-two{right:14%;bottom:3%}.office-desk{left:4%;right:4%;bottom:7%;height:10%}.office-caption{bottom:2%;font-size:5px;letter-spacing:.05em;gap:6px}}
 @media(prefers-reduced-motion:reduce){.office-stage *{animation:none!important;transition:none!important}.office-photo{transform:none}}
 
+
+/* CENA DO ESTÚDIO — fotografia real + identidade oficial Clique Certo */
+.office-stage{height:clamp(560px,66vw,820px);max-height:850px;background:#090a0d;perspective:1200px}
+.office-photo{filter:brightness(.58) saturate(.72) contrast(1.08);object-position:center 52%;transform:scale(1.035) translate3d(calc(var(--px)*-.08),calc(var(--py)*-.06),0)}
+.office-atmosphere{background:linear-gradient(180deg,rgba(9,10,13,.28),rgba(9,10,13,.08) 40%,rgba(9,10,13,.64)),linear-gradient(90deg,rgba(9,10,13,.22),transparent 45%,rgba(9,10,13,.22)),radial-gradient(ellipse at 50% 30%,rgba(214,255,95,.10),transparent 55%)}
+.office-floor,.office-screen,.office-chair,.office-desk,.office-neon-line{display:none!important}
+.office-topline{color:#d6ff5f;text-shadow:0 2px 12px #090a0d}
+.office-logo-wall{left:50%;top:12%;width:min(690px,76%);padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none;transform:translate3d(calc(-50% + var(--px)*-.12),calc(var(--py)*-.08),20px)}
+.office-logo-wall img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 26px rgba(0,0,0,.7)) drop-shadow(0 0 22px rgba(214,255,95,.16))}
+.real-screen-brand{position:absolute;z-index:5;width:clamp(48px,6vw,86px);aspect-ratio:1;border-radius:8px;overflow:hidden;background:#090a0d;box-shadow:0 8px 28px #0009,0 0 20px #d6ff5f22;border:1px solid rgba(214,255,95,.55);transform:translate3d(var(--px),var(--py),30px);opacity:.94}
+.real-screen-brand img{width:100%;height:100%;display:block}
+.real-screen-one{left:28%;top:48%}
+.real-screen-two{left:58%;top:43%;width:clamp(42px,5vw,72px)}
+.real-screen-three{right:17%;top:55%;width:clamp(38px,4.5vw,64px)}
+.office-caption{color:#f1efe9;text-shadow:0 2px 12px #090a0d}
+@media(max-width:760px){
+ .office-stage{height:540px;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1)}
+ .office-photo{object-position:52% center;filter:brightness(.52) saturate(.7) contrast(1.06)}
+ .office-logo-wall{top:17%;width:88%}
+ .real-screen-one{left:19%;top:55%;width:54px}
+ .real-screen-two{left:53%;top:51%;width:46px}
+ .real-screen-three{right:12%;top:61%;width:40px}
+ .office-caption{font-size:8px;letter-spacing:.08em}
+}
+@media(prefers-reduced-motion:reduce){.office-photo{transform:none}}
+
 </style>
 </head>
 <body>
@@ -440,12 +466,10 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 <img class="office-photo" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2400&q=90" alt="Ambiente de escritório contemporâneo" loading="lazy">
 <div class="office-atmosphere"></div><div class="office-floor"></div>
 <div class="office-topline"><span>CC® — DIGITAL EXPERIENCE STUDIO</span><i></i><span>DESIGN / CODE / FUTURE</span></div>
-<div class="office-logo-wall"><div class="office-logo-mark">CC<span>↗</span></div><div class="office-logo-type">CLIQUE <b>CERTO</b><small>ESTÚDIO DIGITAL</small></div><div class="logo-light"></div></div>
-<div class="office-screen office-screen-a" data-depth="55"><div class="screen-chrome"><i></i><i></i><i></i><span>cliquecerto.dev.br</span></div><div class="screen-ui screen-main"><small>CLIQUE CERTO® / DIGITAL STUDIO</small><strong>Ideias que<br><em>ganham vida.</em></strong><label>DESIGN · TECNOLOGIA · EXPERIÊNCIA</label><div class="screen-sphere"></div><div class="screen-cta">EXPLORE ↗</div></div><div class="screen-stand"></div></div>
-<div class="office-screen office-screen-b" data-depth="32"><div class="screen-chrome"><i></i><i></i><i></i><span>projetos / portfolio</span></div><div class="screen-ui screen-work"><small>SELECTED DIGITAL WORK</small><strong>Marcas com<br>presença.</strong><div class="work-thumbs"><i></i><i></i><i></i></div><label>WEB DESIGN / 2026</label></div><div class="screen-stand"></div></div>
-<div class="office-screen office-screen-c" data-depth="45"><div class="screen-chrome"><i></i><i></i><i></i><span>creative / lab</span></div><div class="screen-ui screen-lab"><small>CC / CREATIVE LAB</small><strong>MAKE IT<br><em>MATTER.</em></strong><div class="lab-orbit"></div><label>BUILD THE UNEXPECTED</label></div><div class="screen-stand"></div></div>
-<div class="office-chair chair-one"><i></i><b></b></div><div class="office-chair chair-two"><i></i><b></b></div>
-<div class="office-desk"></div><div class="office-neon-line"></div>
+<div class="office-logo-wall"><img src="/logo.svg" alt="Clique Certo — Seu negócio sempre on"></div>
+<div class="real-screen-brand real-screen-one"><img src="/favicon.svg" alt="Logo Clique Certo"></div>
+<div class="real-screen-brand real-screen-two"><img src="/favicon.svg" alt="Logo Clique Certo"></div>
+<div class="real-screen-brand real-screen-three"><img src="/favicon.svg" alt="Logo Clique Certo"></div>
 <div class="office-caption"><i></i> UM ESTÚDIO CRIATIVO. UM UNIVERSO DE POSSIBILIDADES. <b>CC / 3D</b></div>
 </div>
 <div class="studio-scene reveal" id="studioScene">
