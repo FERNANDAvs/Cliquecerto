@@ -144,6 +144,18 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
  .hero:after{background:linear-gradient(180deg,rgba(8,10,18,.42),rgba(8,10,18,.58) 50%,#080a12 100%)}
 }
 
+
+#orb{position:absolute;inset:0 -5% 0 0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:1;filter:drop-shadow(0 0 55px rgba(45,190,255,.25))}
+#orb canvas{width:100%;height:100%;display:block}
+.hero{background:radial-gradient(ellipse at 76% 46%,rgba(20,115,190,.25),transparent 40%),radial-gradient(ellipse at 74% 68%,rgba(166,55,210,.16),transparent 34%),linear-gradient(115deg,#070b16 0%,#0b1426 58%,#080c19 100%)}
+.hero:after{background:linear-gradient(90deg,rgba(7,11,22,.98) 0%,rgba(7,11,22,.88) 36%,rgba(7,11,22,.32) 72%,rgba(7,11,22,.12) 100%)}
+.hero .eyebrow{color:#70e6ff}.hero .eyebrow:before{background:#70e6ff}
+.hero h1 .outline{-webkit-text-stroke:1.4px #9deeff;text-shadow:0 0 34px rgba(65,205,255,.32)}
+.hero .hero-button{background:linear-gradient(105deg,#51d9ff,#a68bff);color:#07101d;box-shadow:0 8px 38px rgba(65,195,255,.3)}
+.hero .hero-button:hover{box-shadow:0 12px 44px rgba(153,125,255,.42)}
+#progress{background:linear-gradient(90deg,#35dfff,#bd6bff)}
+@media(max-width:760px){#orb{inset:4% -47% 8% -8%;width:100%;height:100%;opacity:.78}.hero:after{background:linear-gradient(180deg,rgba(7,11,22,.45),rgba(7,11,22,.64) 54%,#070b16 100%)}}
+
 </style>
 </head>
 <body>
@@ -161,7 +173,7 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 <div class="eyebrow">Estúdio digital independente · São Paulo, BR</div>
 <h1>Seu negócio<br><span class="outline">merece</span> destaque.</h1>
 <p class="hero-lead">Criamos <strong>sites que impressionam e funcionam</strong> — com design, tecnologia e experiências que fazem sua marca ser lembrada.</p>
-<div class="hero-actions"><a class="hero-button" href="#projetos">Explore os projetos <span>↗</span></a><a class="hero-secondary" href="#contato">Quero um site assim</a></div>
+<div class="hero-actions"><a class="hero-button" href="#projetos">Explore os projetos <span>↗</span></a></div>
 </div>
 
 </div>
@@ -204,49 +216,37 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.m
 const host=document.querySelector("#orb");
 try{
  const scene=new THREE.Scene();
- const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,0,7.2);
+ const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,0,7.3);
  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"high-performance"});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));
- renderer.setClearColor(0x000000,0);
- host.appendChild(renderer.domElement);
- const world=new THREE.Group();world.position.set(1.55,.02,0);scene.add(world);
- const sculpture=new THREE.Group();world.add(sculpture);
- const geo=new THREE.IcosahedronGeometry(1.72,5);
- const pos=geo.attributes.position;const base=pos.array.slice();
- const material=new THREE.MeshPhysicalMaterial({color:0x8298ff,metalness:.82,roughness:.19,clearcoat:1,clearcoatRoughness:.08, iridescence:.85,iridescenceIOR:1.8,iridescenceThicknessRange:[180,650],side:THREE.DoubleSide});
- const core=new THREE.Mesh(geo,material);sculpture.add(core);
- const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.94,3),new THREE.MeshBasicMaterial({color:0xc4b5ff,wireframe:true,transparent:true,opacity:.2}));sculpture.add(wire);
- const rings=[];
- [[2.35,.014,1.08,.28],[2.7,.009,.32,1.12],[2.08,.008,1.72,-.55]].forEach((v,i)=>{
-  const m=new THREE.Mesh(new THREE.TorusGeometry(v[0],v[1],8,220),new THREE.MeshBasicMaterial({color:i===1?0x8deaff:0x9d9aff,transparent:true,opacity:.62}));
-  m.rotation.x=v[2];m.rotation.y=v[3];rings.push(m);world.add(m);
- });
- const streakGeo=new THREE.BufferGeometry();const count=1500;const points=new Float32Array(count*3);
- for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2, y=(Math.random()-.5)*4.8,r=2.15+Math.random()*1.65;points[i*3]=Math.cos(a)*r;points[i*3+1]=y;points[i*3+2]=Math.sin(a)*r}
- streakGeo.setAttribute("position",new THREE.BufferAttribute(points,3));
- const stars=new THREE.Points(streakGeo,new THREE.PointsMaterial({color:0xaabaff,size:.018,transparent:true,opacity:.75, sizeAttenuation:true}));world.add(stars);
- scene.add(new THREE.AmbientLight(0x9eabff,1.35));
- const key=new THREE.PointLight(0x9c9cff,36);key.position.set(3,3,4);scene.add(key);
- const cyan=new THREE.PointLight(0x55dfff,24);cyan.position.set(-3,-1,3);scene.add(cyan);
- const violet=new THREE.PointLight(0xb56cff,22);violet.position.set(1,-3,-2);scene.add(violet);
- const pointer={x:0,y:0};
- host.parentElement.addEventListener("pointermove",e=>{const r=host.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width-.5;pointer.y=(e.clientY-r.top)/r.height-.5},{passive:true});
- const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};
- addEventListener("resize",resize);resize();
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setClearColor(0x000000,0);host.appendChild(renderer.domElement);
+ const globe=new THREE.Group();globe.position.set(1.55,0,0);scene.add(globe);
+ const R=1.78;
+ const sphere=new THREE.Mesh(new THREE.SphereGeometry(R,72,56),new THREE.MeshPhysicalMaterial({color:0x071d3a,metalness:.48,roughness:.3,transparent:true,opacity:.82,clearcoat:1,clearcoatRoughness:.12}));
+ globe.add(sphere);
+ const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(R*1.045,64,48),new THREE.MeshBasicMaterial({color:0x36cfff,side:THREE.BackSide,transparent:true,opacity:.12}));globe.add(atmosphere);
+ const wireMat=new THREE.LineBasicMaterial({color:0x35cfff,transparent:true,opacity:.38});
+ const makeLine=(pts,mat,parent=globe)=>{const g=new THREE.BufferGeometry().setFromPoints(pts);const l=new THREE.Line(g,mat);parent.add(l);return l};
+ // Latitude and longitude network
+ for(let lat=-75;lat<=75;lat+=15){const a=lat*Math.PI/180,pts=[];for(let j=0;j<=180;j++){const lon=j/180*Math.PI*2;pts.push(new THREE.Vector3(R*1.006*Math.cos(a)*Math.cos(lon),R*1.006*Math.sin(a),R*1.006*Math.cos(a)*Math.sin(lon)))}makeLine(pts,wireMat)}
+ for(let lon=0;lon<180;lon+=15){const a=lon*Math.PI/180,pts=[];for(let j=0;j<=120;j++){const lat=(j/120-.5)*Math.PI;pts.push(new THREE.Vector3(R*1.006*Math.cos(lat)*Math.cos(a),R*1.006*Math.sin(lat),R*1.006*Math.cos(lat)*Math.sin(a)))}makeLine(pts,wireMat)}
+ const coords=[[-58,-34],[-74,40],[-3,52],[13,52],[31,30],[77,28],[103,1],[121,31],[139,36],[151,-34],[18,-34],[-46,-23],[-99,19],[-122,37],[2,48],[28,-26]];
+ const toVec=([lon,lat],r=R*1.018)=>{const a=lon*Math.PI/180,b=lat*Math.PI/180;return new THREE.Vector3(r*Math.cos(b)*Math.cos(a),r*Math.sin(b),r*Math.cos(b)*Math.sin(a))};
+ const nodes=coords.map((c,i)=>{const p=toVec(c, R*1.025);const n=new THREE.Mesh(new THREE.SphereGeometry(i%4===0?.055:.035,16,12),new THREE.MeshBasicMaterial({color:i%3===0?0xff65d5:0x67edff}));n.position.copy(p);globe.add(n);const halo=new THREE.Mesh(new THREE.SphereGeometry(i%4===0?.105:.075,12,10),new THREE.MeshBasicMaterial({color:0x48dfff,transparent:true,opacity:.13}));halo.position.copy(p);globe.add(halo);return p});
+ const arcMat=new THREE.LineBasicMaterial({color:0x8b83ff,transparent:true,opacity:.78});
+ const arcs=[];
+ const links=[[0,1],[0,11],[1,12],[12,13],[13,2],[2,14],[14,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,15],[15,4],[3,5],[2,12],[6,8],[0,10],[11,12]];
+ links.forEach(([a,b],i)=>{const p1=nodes[a],p2=nodes[b],mid=p1.clone().add(p2).multiplyScalar(.5).normalize().multiplyScalar(R*(1.22+(i%3)*.09));const curve=new THREE.QuadraticBezierCurve3(p1,mid,p2);const pts=curve.getPoints(64);makeLine(pts,arcMat);const bead=new THREE.Mesh(new THREE.SphereGeometry(.035,12,10),new THREE.MeshBasicMaterial({color:0xff71dc}));globe.add(bead);arcs.push({curve,bead,offset:(i/links.length)})});
+ const ringMat=new THREE.MeshBasicMaterial({color:0xff66d6,transparent:true,opacity:.55});
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(R*1.34,.012,8,220),ringMat);ring.rotation.set(1.18,.35,-.25);globe.add(ring);
+ const ring2=new THREE.Mesh(new THREE.TorusGeometry(R*1.48,.007,8,220),new THREE.MeshBasicMaterial({color:0x55dfff,transparent:true,opacity:.38}));ring2.rotation.set(.4,1.1,.3);globe.add(ring2);
+ const starGeo=new THREE.BufferGeometry(),starCount=1000,starPos=new Float32Array(starCount*3);for(let i=0;i<starCount;i++){const a=Math.random()*Math.PI*2,z=Math.random()*2-1,r=3+Math.random()*3.5,q=Math.sqrt(1-z*z);starPos[i*3]=r*q*Math.cos(a);starPos[i*3+1]=r*z;starPos[i*3+2]=r*q*Math.sin(a)}starGeo.setAttribute("position",new THREE.BufferAttribute(starPos,3));scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x9ebcff,size:.014,transparent:true,opacity:.72})));
+ scene.add(new THREE.AmbientLight(0x9bbcff,1.4));const key=new THREE.PointLight(0x39dfff,32);key.position.set(3,2,4);scene.add(key);const pink=new THREE.PointLight(0xd45bff,28);pink.position.set(-3,-1,3);scene.add(pink);const blue=new THREE.PointLight(0x5b78ff,22);blue.position.set(1,-3,-2);scene.add(blue);
+ const pointer={x:0,y:0};host.parentElement.addEventListener("pointermove",e=>{const r=host.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width-.5;pointer.y=(e.clientY-r.top)/r.height-.5},{passive:true});
+ const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};addEventListener("resize",resize);resize();
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;let t=0;
- function animate(){
-  requestAnimationFrame(animate);if(!reduced)t+=.012;
-  for(let i=0;i<pos.count;i++){const x=base[i*3],y=base[i*3+1],z=base[i*3+2];const wave=1+.105*Math.sin(x*3.2+t*1.35)*Math.cos(y*3.1-t)*Math.sin(z*2.7+t*.7);pos.array[i*3]=x*wave;pos.array[i*3+1]=y*wave;pos.array[i*3+2]=z*wave}
-  pos.needsUpdate=true;geo.computeVertexNormals();
-  sculpture.rotation.y=t*.19+pointer.x*.24;sculpture.rotation.x=Math.sin(t*.5)*.12+pointer.y*.2;
-  core.rotation.z=Math.sin(t*.38)*.12;wire.rotation.y=-t*.11;wire.rotation.x=t*.08;
-  rings.forEach((ring,i)=>{ring.rotation.z+=reduced?0:.0015*(i+1);ring.rotation.x+=(i===1?-.0008:.00045)});
-  stars.rotation.y=-t*.025;world.rotation.y=pointer.x*.09;world.rotation.x=pointer.y*.07;
-  world.position.z=pointer.y*-.12;
-  renderer.render(scene,camera);
- }
+ function animate(){requestAnimationFrame(animate);if(!reduced)t+=.008;globe.rotation.y=t*.16+pointer.x*.3;globe.rotation.x=pointer.y*.22+Math.sin(t*.4)*.035;ring.rotation.z+=reduced?0:.0018;ring2.rotation.y+=reduced?0:-.0011;arcs.forEach((a)=>{const u=(t*.16+a.offset)%1;a.bead.position.copy(a.curve.getPoint(u))});renderer.render(scene,camera)}
  animate();
-}catch(e){host.style.display="none";console.warn("3D hero indisponível",e)}
+}catch(e){host.style.display="none";console.warn("Globo 3D indisponível",e)}
 </script>
 <script>
 (()=>{'use strict';
