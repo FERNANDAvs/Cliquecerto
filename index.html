@@ -1177,15 +1177,47 @@ header{
  .concept-card:hover .concept-preview img,.concept-card:hover .concept-open span{transform:none}
 }
 
+
+/* ACABAMENTO FINAL — acessibilidade, leitura e uso em telas pequenas */
+.skip-link{position:fixed;left:16px;top:12px;z-index:2000;transform:translateY(-160%);padding:12px 16px;border-radius:999px;background:#c9adff;color:#171020;font:600 12px var(--mono);transition:transform .2s}
+.skip-link:focus{transform:translateY(0)}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #c9adff;outline-offset:4px}
+:where(#contato,#projeto-sakura,#servicos,#sobre,#processo,#duvidas){scroll-margin-top:92px}
+.nav-cta,.hero-button,.portfolio-cta a,.concept-open,.lead-submit{min-height:44px}
+.faq-item summary{min-height:56px}
+.lead-fields input,.lead-fields select,.lead-fields textarea{font:inherit}
+.lead-fields input,.lead-fields select,.lead-fields textarea{max-width:100%}
+.concept-card{height:100%}
+.concept-card:focus-visible{border-radius:6px}
+@media(hover:none){
+ .concept-card:hover .concept-preview img{transform:none;filter:none}
+ .concept-card:hover .concept-phrase{color:#ded4f3}
+ .concept-card:hover .concept-arrow{background:rgba(9,9,15,.62);color:#f1efe9;border-color:rgba(205,190,255,.55)}
+ .concept-card:hover .concept-open{color:#d8caff}
+ .concept-card:hover .concept-open span{transform:none}
+ .nav-cta:hover,.portfolio-cta a:hover,.hero-button:hover{transform:none}
+}
+@media(max-width:760px){
+ .skip-link{left:12px;top:10px}
+ .nav-cta{padding:11px 14px}
+ .lead-fields input,.lead-fields select,.lead-fields textarea{font-size:16px}
+ .project-detail>span{grid-template-columns:78px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ .reveal,.reveal.visible,.concept-card.reveal,.concept-card.reveal.visible{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+ .skip-link{transition:none}
+}
+
 </style>
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <div id="progress"></div><div id="grain"></div><div id="studioFixedBg" aria-hidden="true"></div>
 <header>
 <a class="brand brand-full" href="#top" aria-label="Clique Certo — Seu negócio sempre on"><img src="/logo.svg" alt="Clique Certo — Seu negócio sempre on"></a>
 <nav class="nav" aria-label="Navegação principal"><a class="nav-cta" href="#contato">Vamos conversar</a></nav>
 </header>
-<main id="top">
+<main id="top" tabindex="-1"><span id="conteudo" class="skip-target" aria-hidden="true"></span>
 <section class="hero">
 
 <div class="hero-layout">
@@ -1323,8 +1355,9 @@ document.getElementById("leadForm")?.addEventListener("submit",function(event){
 const progress=document.querySelector('#progress');
 const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'};
 addEventListener('scroll',update,{passive:true});update();
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const revealItems=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});revealItems.forEach(el=>observer.observe(el));}
+else{revealItems.forEach(el=>el.classList.add('visible'));}
 // Partículas de fundo removidas para priorizar carregamento e foco no conteúdo.
 document.querySelectorAll('.project').forEach(card=>{card.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||innerWidth<760)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.querySelector('.project-visual').style.transform='perspective(1000px) rotateX('+(-y*4)+'deg) rotateY('+(x*4)+'deg) translateY(-5px)' });card.addEventListener('pointerleave',()=>card.querySelector('.project-visual').style.transform='')});
 })();
