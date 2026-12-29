@@ -204,8 +204,8 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 
 
 /* ESTÚDIO REAL — fotografia, projetos ao vivo e movimento de câmera */
-.studio-scene{position:relative;margin-top:clamp(58px,8vw,105px);min-height:clamp(480px,58vw,720px);overflow:hidden;border:1px solid rgba(190,205,255,.18);background:#101522;isolation:isolate}
-.studio-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2;filter:brightness(.55) saturate(.72);transform:scale(1.04);will-change:transform}
+.studio-scene{position:relative;margin-top:clamp(58px,8vw,105px);min-height:clamp(480px,58vw,720px);overflow:hidden;border:1px solid rgba(190,205,255,.18);isolation:isolate;background-color:#101522;background-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=90');background-repeat:no-repeat;background-position:center center;background-size:cover;background-attachment:fixed}
+@media(max-width:760px){.studio-scene{background-attachment:scroll;background-position:center center}}
 .studio-scene:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,9,18,.86) 0%,rgba(5,9,18,.44) 42%,rgba(5,9,18,.12) 100%),linear-gradient(0deg,rgba(5,9,18,.76),transparent 52%)}
 .studio-scene-inner{position:relative;min-height:inherit;padding:clamp(26px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between}
 .studio-scene-copy{max-width:390px}
@@ -715,7 +715,6 @@ section{scroll-margin-top:84px}
 </div>
 
 <div class="studio-scene reveal" id="studioScene">
-<img class="studio-photo" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=90" alt="Interior de um estúdio criativo contemporâneo com estações de trabalho" loading="lazy">
 <div class="studio-scene-inner">
 <div class="studio-scene-copy"><div class="kicker">Clique Certo · Estúdio criativo</div><h3>Onde boas ideias<br>viram <em>experiências.</em></h3><p>Planejamos, desenhamos e desenvolvemos sites que apresentam marcas ao mundo — com identidade, tecnologia e atenção a cada detalhe.</p></div>
 <div class="studio-signature">Design · Desenvolvimento · Tecnologia</div>
@@ -811,18 +810,16 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 <script>
 (()=> {
  const scene=document.getElementById('studioScene');
- const photo=scene?.querySelector('.studio-photo');
  const monitor=document.getElementById('studioMonitor');
  const frame=document.getElementById('studioProjectFrame');
  const url=document.getElementById('studioMonitorUrl');
- if(!scene||!photo||!monitor)return;
+ if(!scene||!monitor)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let ticking=false;
  const move=()=>{
    const r=scene.getBoundingClientRect(),vh=innerHeight;
    if(r.bottom>0&&r.top<vh&&!reduced){
      const progress=(vh-r.top)/(vh+r.height);
-     photo.style.transform='scale(1.08) translate3d(0,'+((progress-.5)*-34)+'px,0)';
      monitor.style.setProperty('--monitor-shift',((progress-.5)*-22)+'px');
    }
    ticking=false;
@@ -831,13 +828,12 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
  addEventListener('resize',move);move();
  scene.querySelectorAll('.studio-monitor-tabs button').forEach(button=>{
    button.addEventListener('click',()=>{
-     if(frame.src!==button.dataset.src)frame.src=button.dataset.src;
-     url.textContent=button.dataset.label;
+     if(frame&&frame.src!==button.dataset.src)frame.src=button.dataset.src;
+     if(url)url.textContent=button.dataset.label;
      scene.querySelectorAll('.studio-monitor-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
    });
  });
 })();
-</script>
 
 
 <script>
@@ -851,73 +847,8 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 
 
 <script>
-/* PARALLAX GLOBAL — imagens e camadas visuais acompanham a rolagem suavemente */
-(()=> {
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce)return;
-  const visualImages=[...document.querySelectorAll(
-    '.project-visual img,.concept-preview img,.portfolio-slide img,.studio-photo'
-  )];
-  const heroOrb=document.querySelector('#orb');
-  const heroCanvas=document.querySelector('#space');
-  let queued=false;
-  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-  const paint=()=>{
-    const vh=innerHeight||window.innerHeight;
-    visualImages.forEach(img=>{
-      const frame=img.parentElement;
-      if(!frame)return;
-      const box=frame.getBoundingClientRect();
-      if(box.bottom< -120||box.top>vh+120)return;
-      const distance=box.top+box.height/2-vh/2;
-      const shift=clamp(distance*-.075,-42,42);
-      img.style.translate='0 '+shift.toFixed(1)+'px';
-      img.style.scale='1.08';
-    });
-    if(heroOrb){
-      const box=heroOrb.parentElement.getBoundingClientRect();
-      const distance=box.top+box.height/2-vh/2;
-      heroOrb.style.translate='0 '+clamp(distance*-.025,-18,18).toFixed(1)+'px';
-    }
-    if(heroCanvas){
-      const box=heroCanvas.getBoundingClientRect();
-      const distance=box.top+box.height/2-vh/2;
-      heroCanvas.style.translate='0 '+clamp(distance*-.018,-12,12).toFixed(1)+'px';
-    }
-    queued=false;
-  };
-  const requestPaint=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
-  addEventListener('scroll',requestPaint,{passive:true});
-  addEventListener('resize',requestPaint,{passive:true});
-  requestPaint();
-})();
+/* Parallax de fundo fixo: fotografia do estúdio presa à viewport. */
 
-<script>
-/* Ativa o avanço 3D somente nas frases grandes e fixas das seções */
-(()=> {
- const selectors=[
-  '.hero h1',
-  '.projects .section-top h2',
-  '#sobre .manifesto-copy h2',
-  '#studioScene .studio-scene-copy h3',
-  '.contact>h2',
-  '.contact h3'
- ];
- const headings=document.querySelectorAll(selectors.join(','));
- if(!headings.length)return;
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduce){headings.forEach(el=>el.classList.add('headline-depth','is-forward'));return}
- const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-   if(entry.isIntersecting){
-    entry.target.classList.add('is-forward');
-    observer.unobserve(entry.target);
-   }
-  });
- },{threshold:.25});
- headings.forEach(el=>{el.classList.add('headline-depth');observer.observe(el)});
-})();
-</script>
 
 </body>
 </html>
