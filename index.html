@@ -761,6 +761,44 @@ main{background:transparent}
 }
 .lead-fields input::placeholder,.lead-fields textarea::placeholder{color:rgba(255,255,255,.68)}
 
+
+/* FRASE EM DESTAQUE — pausa sticky com sensação de parallax */
+.studio-scene{
+  min-height:125vh!important;
+  overflow:visible!important;
+}
+.studio-scene-inner{
+  min-height:125vh!important;
+  position:relative;
+}
+.studio-scene-copy{
+  min-height:100vh;
+  max-width:520px;
+  position:relative;
+  z-index:4;
+}
+.studio-scene-copy h3{
+  position:sticky;
+  top:32vh;
+  width:fit-content;
+  max-width:100%;
+  padding:12px 0 18px;
+  text-shadow:0 8px 36px rgba(0,0,0,.42);
+  transform-origin:left center;
+}
+.studio-scene-copy h3 em{
+  text-shadow:0 0 34px rgba(183,165,255,.28);
+}
+@media(max-width:760px){
+  .studio-scene{min-height:112vh!important}
+  .studio-scene-inner{min-height:112vh!important}
+  .studio-scene-copy{min-height:88vh}
+  .studio-scene-copy h3{top:27vh;font-size:clamp(2.5rem,11vw,4.2rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  .studio-scene-copy h3{position:static}
+}
+
 </style>
 </head>
 <body>
