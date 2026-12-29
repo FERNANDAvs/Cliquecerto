@@ -354,24 +354,6 @@ footer{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20
 @media(prefers-reduced-motion:reduce){.digital-stage *{animation:none!important;transition:none!important}}
 
 
-/* Mensagens flutuantes — fluxo de ideias */
-.message-stream{position:absolute;inset:0;z-index:5;pointer-events:none;transform-style:preserve-3d}
-.floating-message{position:absolute;display:flex;align-items:center;gap:11px;min-width:235px;max-width:290px;padding:12px 14px;border:1px solid rgba(175,194,255,.28);border-radius:11px;background:linear-gradient(125deg,rgba(20,31,58,.88),rgba(15,19,39,.78));box-shadow:0 15px 45px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.08),0 0 24px rgba(76,110,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#f2f5ff;opacity:0;will-change:transform,opacity;animation:messageDrift 8s cubic-bezier(.42,0,.2,1) infinite}
-.floating-message:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,rgba(108,149,255,.1),transparent 58%);pointer-events:none}
-.message-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:9px;background:linear-gradient(140deg,rgba(77,132,255,.35),rgba(157,103,255,.27));border:1px solid rgba(154,178,255,.32);color:#c5d4ff;font-size:17px}
-.floating-message small{display:block;color:#95a9df;font:7px var(--mono);letter-spacing:.13em;margin-bottom:5px}
-.floating-message strong{display:block;font:600 11px/1.35 Arial,sans-serif;letter-spacing:.01em;color:#f4f6ff}
-.floating-message>i{margin-left:auto;color:#a8baff;font-style:normal;font-size:14px}
-.message-one{left:3%;top:16%;animation-delay:0s}
-.message-two{right:2%;top:30%;animation-delay:1.25s}
-.message-three{left:7%;top:49%;animation-delay:2.5s}
-.message-four{right:1%;top:59%;animation-delay:3.75s}
-.message-five{left:28%;top:8%;animation-delay:5s}
-.message-six{right:27%;top:76%;animation-delay:6.25s}
-@keyframes messageDrift{0%{opacity:0;transform:translate3d(0,32px,-70px) scale(.88) rotateX(9deg)}12%{opacity:1}28%{opacity:1;transform:translate3d(0,-7px,35px) scale(1) rotateX(0)}62%{opacity:.96;transform:translate3d(0,-23px,75px) scale(1.02)}83%{opacity:.88}100%{opacity:0;transform:translate3d(0,-62px,115px) scale(.92) rotateX(-7deg)}}
-@media(max-width:760px){.studio-scene .message-stream{inset:0;z-index:5}.floating-message{min-width:0;width:clamp(165px,48vw,205px);padding:8px 9px;gap:7px}.message-icon{flex-basis:25px;height:25px;font-size:13px}.floating-message small{font-size:5px}.floating-message strong{font-size:8px}.message-one{left:1%;top:12%}.message-two{right:0;top:28%}.message-three{left:1%;top:46%}.message-four{right:0;top:62%}.message-five{left:4%;top:78%}.message-six{right:1%;top:88%}}
-@media(prefers-reduced-motion:reduce){.floating-message{animation:none;opacity:.9;transform:none}.message-two,.message-four,.message-six{display:none}}
-
 
 /* CLIQUE CERTO — DIGITAL STUDIO / CENA CINEMATOGRÁFICA 3D */
 .office-stage{height:clamp(570px,69vw,850px);max-height:900px;margin:clamp(65px,9vw,125px) calc(var(--pad)*-1) clamp(75px,10vw,140px);overflow:hidden;isolation:isolate;perspective:1700px;background:#070a12;--px:0px;--py:0px}
@@ -672,19 +654,19 @@ section{scroll-margin-top:84px}
   will-change:transform,opacity,filter;
 }
 .headline-depth{
-  opacity:.18;
-  transform:translate3d(0,34px,-190px) rotateX(9deg) scale(.84);
-  filter:blur(5px);
-  transition:opacity .9s ease,transform 1.25s cubic-bezier(.16,.78,.2,1),filter .9s ease;
+  opacity:.42;
+  transform:translate3d(0,22px,-105px) rotateX(5deg) scale(.94);
+  filter:blur(2px);
+  transition:opacity 1.45s ease,transform 1.9s cubic-bezier(.2,.65,.25,1),filter 1.5s ease;
 }
 .headline-depth.is-forward{
   opacity:1;
-  transform:translate3d(0,-5px,42px) rotateX(0) scale(1.025);
+  transform:translate3d(0,-2px,24px) rotateX(0) scale(1.012);
   filter:blur(0);
 }
 @media(max-width:760px){
- .headline-depth{transform:translate3d(0,24px,-110px) rotateX(6deg) scale(.9)}
- .headline-depth.is-forward{transform:translate3d(0,-3px,20px) scale(1.015)}
+ .headline-depth{transform:translate3d(0,18px,-75px) rotateX(4deg) scale(.95)}
+ .headline-depth.is-forward{transform:translate3d(0,-2px,16px) scale(1.008)}
 }
 @media(prefers-reduced-motion:reduce){
  .headline-depth,.headline-depth.is-forward{opacity:1;transform:none;filter:none;transition:none}
@@ -738,15 +720,6 @@ section{scroll-margin-top:84px}
 <div class="studio-scene-copy"><div class="kicker">Clique Certo · Estúdio criativo</div><h3>Onde boas ideias<br>viram <em>experiências.</em></h3><p>Planejamos, desenhamos e desenvolvemos sites que apresentam marcas ao mundo — com identidade, tecnologia e atenção a cada detalhe.</p></div>
 <div class="studio-signature">Design · Desenvolvimento · Tecnologia</div>
 </div>
-  <div class="message-stream" aria-label="Mensagens que convidam o cliente a conhecer a Clique Certo">
-    <div class="floating-message message-one"><span class="message-icon">↗</span><div><small>CLIQUE CERTO · VISIBILIDADE</small><strong>Sua marca merece ser vista.</strong></div><i>✦</i></div>
-    <div class="floating-message message-two"><span class="message-icon">✳</span><div><small>PRIMEIRA IMPRESSÃO</small><strong>Seu próximo cliente está procurando.</strong></div><i>↗</i></div>
-    <div class="floating-message message-three"><span class="message-icon">◈</span><div><small>CLIQUE CERTO · CRIATIVIDADE</small><strong>Faça cada clique valer a pena.</strong></div><i>✦</i></div>
-    <div class="floating-message message-four"><span class="message-icon">⌁</span><div><small>POSICIONAMENTO</small><strong>Não seja só mais um na tela.</strong></div><i>↗</i></div>
-    <div class="floating-message message-five"><span class="message-icon">✧</span><div><small>IDENTIDADE DE MARCA</small><strong>Mostre ao mundo o que você faz.</strong></div><i>✦</i></div>
-    <div class="floating-message message-six"><span class="message-icon">◎</span><div><small>O PRÓXIMO PASSO</small><strong>Uma presença que fica na memória.</strong></div><i>↗</i></div>
-  </div>
-
 </div>
 </section>
 
@@ -878,30 +851,39 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 
 
 <script>
-/* Parallax suave: fotografia em movimento lento, conteúdo em rolagem normal */
+/* PARALLAX GLOBAL — imagens e camadas visuais acompanham a rolagem suavemente */
 (()=> {
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce)return;
-  const photos=[...document.querySelectorAll('.concept-preview img,.studio-photo')];
-  const backgrounds=[...document.querySelectorAll('.hero,#contato.contact')];
+  const visualImages=[...document.querySelectorAll(
+    '.project-visual img,.concept-preview img,.portfolio-slide img,.studio-photo'
+  )];
+  const heroOrb=document.querySelector('#orb');
+  const heroCanvas=document.querySelector('#space');
   let queued=false;
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   const paint=()=>{
     const vh=innerHeight||window.innerHeight;
-    photos.forEach(photo=>{
-      const box=photo.parentElement.getBoundingClientRect();
-      if(box.bottom< -100||box.top>vh+100)return;
-      const distance=(box.top+box.height/2-vh/2);
-      const shift=clamp(distance*-0.105,-54,54);
-      photo.style.transform='translate3d(0,'+shift.toFixed(1)+'px,0) scale(1.12)';
+    visualImages.forEach(img=>{
+      const frame=img.parentElement;
+      if(!frame)return;
+      const box=frame.getBoundingClientRect();
+      if(box.bottom< -120||box.top>vh+120)return;
+      const distance=box.top+box.height/2-vh/2;
+      const shift=clamp(distance*-.075,-42,42);
+      img.style.translate='0 '+shift.toFixed(1)+'px';
+      img.style.scale='1.08';
     });
-    backgrounds.forEach(section=>{
-      const box=section.getBoundingClientRect();
-      if(box.bottom<0||box.top>vh)return;
-      const distance=(box.top+box.height/2-vh/2);
-      const shift=clamp(distance*-0.075,-38,38);
-      section.style.backgroundPosition='center calc(52% + '+shift.toFixed(1)+'px)';
-    });
+    if(heroOrb){
+      const box=heroOrb.parentElement.getBoundingClientRect();
+      const distance=box.top+box.height/2-vh/2;
+      heroOrb.style.translate='0 '+clamp(distance*-.025,-18,18).toFixed(1)+'px';
+    }
+    if(heroCanvas){
+      const box=heroCanvas.getBoundingClientRect();
+      const distance=box.top+box.height/2-vh/2;
+      heroCanvas.style.translate='0 '+clamp(distance*-.018,-12,12).toFixed(1)+'px';
+    }
     queued=false;
   };
   const requestPaint=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
@@ -909,7 +891,6 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
   addEventListener('resize',requestPaint,{passive:true});
   requestPaint();
 })();
-</script>
 
 <script>
 /* Ativa o avanço 3D somente nas frases grandes e fixas das seções */
