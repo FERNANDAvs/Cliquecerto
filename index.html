@@ -1400,5 +1400,24 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 (()=>{const stage=document.getElementById('digitalStage');if(!stage)return;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;let frame=0;stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;if(frame)cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{stage.style.setProperty('--px',(x*58)+'px');stage.style.setProperty('--py',(y*42)+'px')})},{passive:true});stage.addEventListener('pointerleave',()=>{stage.style.setProperty('--px','0px');stage.style.setProperty('--py','0px')},{passive:true});})();
 </script>
 
+
+<style id="tipografia-unificada-estudio">
+/* Continuidade tipográfica a partir de “Onde boas ideias viram experiências” */
+#studioScene .studio-scene-copy p,
+#studioScene .workflow-heading > p,
+#studioScene .workflow-step p {
+  font-size: clamp(17px, 1.5vw, 21px) !important;
+  line-height: 1.65 !important;
+}
+@media (max-width: 760px) {
+  #studioScene .studio-scene-copy p,
+  #studioScene .workflow-heading > p,
+  #studioScene .workflow-step p {
+    font-size: 16px !important;
+    line-height: 1.65 !important;
+  }
+}
+</style>
+
 </body>
 </html>
