@@ -1183,8 +1183,7 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
    });
  });
 })();
-
-
+</script>
 <script>
 (()=>{const button=document.getElementById('presenceAction'),section=document.querySelector('#sobre .manifesto');if(!button||!section)return;button.addEventListener('click',()=>{const active=section.classList.toggle('is-awake');button.setAttribute('aria-pressed',String(active));button.innerHTML=active?'<span>✦</span> Presença ativada':'<span>✳</span> Ativar presença';});})();
 </script>
@@ -1193,10 +1192,6 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 <script>
 (()=>{const stage=document.getElementById('digitalStage');if(!stage)return;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;let frame=0;stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;if(frame)cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{stage.style.setProperty('--px',(x*58)+'px');stage.style.setProperty('--py',(y*42)+'px')})},{passive:true});stage.addEventListener('pointerleave',()=>{stage.style.setProperty('--px','0px');stage.style.setProperty('--py','0px')},{passive:true});})();
 </script>
-
-
-</script>
-
 
 </body>
 </html>
