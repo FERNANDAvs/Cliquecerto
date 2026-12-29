@@ -1230,34 +1230,23 @@ header{
 .hero-cursor-pointer svg{display:block;width:100%;height:auto;overflow:visible}
 /* Movimento com intenção: aproximação, pequena hesitação, correção fina e clique. */
 @keyframes cursorMove{
-  0%,10%{transform:translate(0,0) rotate(-5deg) scale(1)}
-  20%{transform:translate(7vw,-4.5vh) rotate(2deg) scale(1)}
-  31%{transform:translate(14vw,-9vh) rotate(-1deg) scale(1)}
-  37%{transform:translate(16.8vw,-11vh) rotate(1deg) scale(1)}
-  40%{transform:translate(16.2vw,-10.7vh) rotate(-1deg) scale(1)}
-  47%{transform:translate(22.2vw,-14.5vh) rotate(0deg) scale(1)}
-  50%,53%{transform:translate(23vw,-15vh) rotate(0deg) scale(1)}
-  55%{transform:translate(23vw,-15vh) rotate(0deg) scale(.82)}
-  58%{transform:translate(23vw,-15vh) rotate(0deg) scale(1)}
-  70%{transform:translate(23vw,-15vh) rotate(0deg) scale(1)}
-  82%{transform:translate(13vw,-8vh) rotate(-3deg) scale(1)}
-  92%,100%{transform:translate(0,0) rotate(-5deg) scale(1)}
+  0%,54%{opacity:0;transform:translate(23vw,-15vh) rotate(0deg) scale(1)}
+  58%{opacity:1;transform:translate(23vw,-15vh) rotate(0deg) scale(1)}
+  61%{opacity:1;transform:translate(23vw,-15vh) rotate(0deg) scale(.72)}
+  65%{opacity:1;transform:translate(23vw,-15vh) rotate(0deg) scale(1)}
+  82%{opacity:1;transform:translate(23vw,-15vh) rotate(0deg) scale(1)}
+  92%,100%{opacity:0;transform:translate(23vw,-15vh) rotate(0deg) scale(1)}
 }
 @keyframes targetPulse{0%,48%{transform:scale(1);opacity:.55}53%{transform:scale(1.7);opacity:1}56%{transform:scale(2.5);opacity:.95}64%,100%{transform:scale(1);opacity:.55}}
 @keyframes cursorGlow{to{transform:translate3d(-12px,13px,0) scale(1.12);opacity:.72}}
 @media(max-width:760px){.hero-cursor-scene{opacity:.7}.hero-cursor-glow{left:63%;top:42%;width:190px}.hero-cursor-target{left:77%;top:48%;width:6px;height:6px}.hero-cursor-logo{left:77%;top:48%;width:clamp(170px,54vw,280px)}.hero-cursor-pointer{left:49%;top:61%;width:28px;animation-name:cursorMoveMobile;animation-duration:5.2s;animation-timing-function:linear}}
 @keyframes cursorMoveMobile{
-  0%,10%{transform:translate(0,0) rotate(-5deg) scale(1)}
-  20%{transform:translate(8vw,-4vh) rotate(2deg) scale(1)}
-  31%{transform:translate(16vw,-8vh) rotate(-1deg) scale(1)}
-  37%{transform:translate(20vw,-10.5vh) rotate(1deg) scale(1)}
-  40%{transform:translate(19vw,-10vh) rotate(-1deg) scale(1)}
-  47%{transform:translate(27vw,-12.5vh) rotate(0deg) scale(1)}
-  50%,53%{transform:translate(28vw,-13vh) rotate(0deg) scale(1)}
-  55%{transform:translate(28vw,-13vh) rotate(0deg) scale(.82)}
-  58%,70%{transform:translate(28vw,-13vh) rotate(0deg) scale(1)}
-  82%{transform:translate(16vw,-7vh) rotate(-3deg) scale(1)}
-  92%,100%{transform:translate(0,0) rotate(-5deg) scale(1)}
+  0%,54%{opacity:0;transform:translate(28vw,-13vh) rotate(0deg) scale(1)}
+  58%{opacity:1;transform:translate(28vw,-13vh) rotate(0deg) scale(1)}
+  61%{opacity:1;transform:translate(28vw,-13vh) rotate(0deg) scale(.72)}
+  65%{opacity:1;transform:translate(28vw,-13vh) rotate(0deg) scale(1)}
+  82%{opacity:1;transform:translate(28vw,-13vh) rotate(0deg) scale(1)}
+  92%,100%{opacity:0;transform:translate(28vw,-13vh) rotate(0deg) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){.hero-cursor-pointer,.hero-cursor-target,.hero-cursor-glow,.hero-cursor-logo{animation:none}.hero-cursor-logo{opacity:.35;transform:translate(-50%,-50%) scale(1)}}
 </style>
@@ -1604,10 +1593,10 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
   filter:blur(42px);z-index:-1;animation:brandCHalo 5.2s ease-in-out infinite;
 }
 @keyframes brandCFromDepth{
-  0%,48%{opacity:0;transform:translate(-50%,-50%) scale(.34);filter:blur(20px) drop-shadow(0 0 48px rgba(174,139,255,.12))}
-  57%{opacity:.22;transform:translate(-50%,-50%) scale(.62);filter:blur(13px) drop-shadow(0 0 55px rgba(174,139,255,.2))}
-  68%{opacity:.88;transform:translate(-50%,-50%) scale(1);filter:blur(2px) drop-shadow(0 0 62px rgba(174,139,255,.34))}
-  75%{opacity:.94;transform:translate(-50%,-50%) scale(1.07);filter:blur(0) drop-shadow(0 0 68px rgba(174,139,255,.38))}
+  0%,60%{opacity:0;transform:translate(-50%,-50%) scale(.34);filter:blur(20px) drop-shadow(0 0 48px rgba(174,139,255,.12))}
+  63%{opacity:.22;transform:translate(-50%,-50%) scale(.62);filter:blur(13px) drop-shadow(0 0 55px rgba(174,139,255,.2))}
+  72%{opacity:.88;transform:translate(-50%,-50%) scale(1);filter:blur(2px) drop-shadow(0 0 62px rgba(174,139,255,.34))}
+  78%{opacity:.94;transform:translate(-50%,-50%) scale(1.07);filter:blur(0) drop-shadow(0 0 68px rgba(174,139,255,.38))}
   83%{opacity:.58;transform:translate(-50%,-50%) scale(1.13);filter:blur(5px) drop-shadow(0 0 72px rgba(174,139,255,.25))}
   93%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.22);filter:blur(22px) drop-shadow(0 0 82px rgba(174,139,255,0))}
 }
