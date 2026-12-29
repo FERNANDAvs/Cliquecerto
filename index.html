@@ -660,6 +660,38 @@ section{scroll-margin-top:84px}
  .impact-phrase{animation:none;opacity:.92;transform:none;filter:none}
 }
 
+
+/* AJUSTE REAL — frases entram em cena e avançam claramente para a câmera */
+#studioScene{position:relative;perspective:900px;transform-style:preserve-3d}
+#studioScene .phrase-cloud{
+  position:absolute;inset:0;z-index:40;overflow:visible;
+  perspective:900px;transform-style:preserve-3d;pointer-events:none;
+}
+#studioScene .impact-phrase{
+  z-index:1;opacity:0;transform-origin:center center;
+  backface-visibility:visible;will-change:transform,opacity,filter;
+  animation:phraseLeap 8.4s cubic-bezier(.18,.72,.22,1) infinite!important;
+}
+#studioScene .phrase-a{animation-delay:0s!important}
+#studioScene .phrase-b{animation-delay:1.2s!important}
+#studioScene .phrase-c{animation-delay:2.4s!important}
+#studioScene .phrase-d{animation-delay:3.6s!important}
+#studioScene .phrase-e{animation-delay:4.8s!important}
+#studioScene .phrase-f{animation-delay:6s!important}
+#studioScene .phrase-g{animation-delay:7.2s!important}
+@keyframes phraseLeap{
+  0%{opacity:0;transform:translate3d(0,34px,-320px) scale(.42) rotateY(-10deg);filter:blur(7px)}
+  12%{opacity:1;transform:translate3d(0,0,30px) scale(.92) rotateY(0);filter:blur(0)}
+  30%{opacity:1;transform:translate3d(0,-8px,310px) scale(1.48) rotateY(0);filter:blur(0)}
+  48%{opacity:1;transform:translate3d(0,-15px,235px) scale(1.32) rotateY(2deg);filter:blur(0)}
+  68%{opacity:.96;transform:translate3d(0,-28px,100px) scale(1.12) rotateY(-2deg);filter:blur(0)}
+  100%{opacity:0;transform:translate3d(0,-70px,-250px) scale(.62) rotateY(8deg);filter:blur(5px)}
+}
+@media(max-width:760px){
+  #studioScene .phrase-cloud{inset:0;overflow:visible}
+  #studioScene .impact-phrase{max-width:78%;font-size:clamp(14px,4vw,19px)}
+}
+
 </style>
 </head>
 <body>
