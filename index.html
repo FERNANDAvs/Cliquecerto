@@ -1213,17 +1213,17 @@ header{
 .hero-cursor-scene{position:absolute;z-index:4;inset:0;overflow:hidden;pointer-events:none;opacity:.94}
 .hero-cursor-glow{position:absolute;left:74%;top:43%;width:clamp(150px,23vw,330px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(191,164,255,.23) 0%,rgba(126,112,255,.12) 36%,transparent 72%);filter:blur(8px);animation:cursorGlow 5.5s ease-in-out infinite alternate}
 .hero-cursor-target{position:absolute;left:78%;top:49%;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 18px 5px rgba(201,173,255,.7);animation:targetPulse 3.8s ease-out infinite}
-.hero-cursor-logo{position:absolute;left:78%;top:49%;width:clamp(62px,7vw,94px);aspect-ratio:1;display:grid;place-items:center;opacity:0;transform:translate(-50%,-35%) scale(.25);filter:drop-shadow(0 0 22px rgba(190,160,255,.65));animation:cursorLogoRise 3.8s cubic-bezier(.2,.7,.2,1) infinite}
+.hero-cursor-logo{position:absolute;left:78%;top:49%;width:clamp(210px,30vw,430px);aspect-ratio:1;display:grid;place-items:center;opacity:0;transform:translate(-50%,-50%) translateX(24%) scaleX(.08) scaleY(.82);transform-origin:right center;filter:drop-shadow(0 0 26px rgba(190,160,255,.38));animation:cursorLogoRise 3.8s cubic-bezier(.18,.72,.22,1) infinite}
 .hero-cursor-logo svg{width:100%;height:100%;overflow:visible}
-@keyframes cursorLogoRise{0%,57%{opacity:0;transform:translate(-50%,-35%) scale(.25)}63%{opacity:1;transform:translate(-50%,-65%) scale(1.08)}70%{opacity:1;transform:translate(-50%,-78%) scale(1)}84%{opacity:0;transform:translate(-50%,-115%) scale(.82)}100%{opacity:0;transform:translate(-50%,-115%) scale(.82)}}
+@keyframes cursorLogoRise{0%,56%{opacity:0;transform:translate(-50%,-50%) translateX(24%) scaleX(.08) scaleY(.82)}62%{opacity:.92;transform:translate(-50%,-50%) translateX(8%) scaleX(.72) scaleY(.96)}70%{opacity:.78;transform:translate(-50%,-50%) translateX(0) scaleX(1) scaleY(1)}82%{opacity:.32;transform:translate(-50%,-50%) translateX(-4%) scaleX(1.04) scaleY(1.02)}90%,100%{opacity:0;transform:translate(-50%,-50%) translateX(-7%) scaleX(1.08) scaleY(1.04)}}
 .hero-cursor-pointer{position:absolute;left:53%;top:64%;width:clamp(27px,3vw,39px);height:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6));animation:cursorMove 3.8s cubic-bezier(.45,0,.25,1) infinite}
 .hero-cursor-pointer svg{display:block;width:100%;height:auto;overflow:visible}
 @keyframes cursorMove{0%,8%{transform:translate(0,0) scale(1)}48%,58%{transform:translate(23vw,-15vh) scale(1)}63%{transform:translate(23vw,-15vh) scale(.86)}70%{transform:translate(23vw,-15vh) scale(1)}92%,100%{transform:translate(0,0) scale(1)}}
 @keyframes targetPulse{0%,52%{transform:scale(1);opacity:.55}62%{transform:scale(2.4);opacity:1}82%,100%{transform:scale(1);opacity:.55}}
 @keyframes cursorGlow{to{transform:translate3d(-12px,13px,0) scale(1.12);opacity:.72}}
-@media(max-width:760px){.hero-cursor-scene{opacity:.7}.hero-cursor-glow{left:63%;top:42%;width:190px}.hero-cursor-target{left:77%;top:48%;width:6px;height:6px}.hero-cursor-logo{left:77%;top:48%;width:68px}.hero-cursor-pointer{left:49%;top:61%;width:28px;animation-name:cursorMoveMobile}}
+@media(max-width:760px){.hero-cursor-scene{opacity:.7}.hero-cursor-glow{left:63%;top:42%;width:190px}.hero-cursor-target{left:77%;top:48%;width:6px;height:6px}.hero-cursor-logo{left:77%;top:48%;width:clamp(170px,54vw,280px)}.hero-cursor-pointer{left:49%;top:61%;width:28px;animation-name:cursorMoveMobile}}
 @keyframes cursorMoveMobile{0%,8%{transform:translate(0,0) scale(1)}48%,58%{transform:translate(24vw,-12vh) scale(1)}63%{transform:translate(24vw,-12vh) scale(.86)}70%{transform:translate(24vw,-12vh) scale(1)}92%,100%{transform:translate(0,0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.hero-cursor-pointer,.hero-cursor-target,.hero-cursor-glow,.hero-cursor-logo{animation:none}.hero-cursor-logo{opacity:.9;transform:translate(-50%,-50%) scale(.72)}}
+@media(prefers-reduced-motion:reduce){.hero-cursor-pointer,.hero-cursor-target,.hero-cursor-glow,.hero-cursor-logo{animation:none}.hero-cursor-logo{opacity:.35;transform:translate(-50%,-50%) scale(1)}}
 </style>
 <style>
 /* SUPORTE CONTÍNUO — integrado ao fundo e ao parallax global */
@@ -1285,10 +1285,15 @@ header{
   <span class="hero-cursor-glow"></span>
   <span class="hero-cursor-target"></span>
   <span class="hero-cursor-logo" aria-hidden="true">
-    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="cursorLogoSilver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#aeb8ff"/></linearGradient><linearGradient id="cursorLogoColor" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8b72ff"/><stop offset=".55" stop-color="#c9adff"/><stop offset="1" stop-color="#72e2ff"/></linearGradient></defs>
-      <path d="M354 118a150 150 0 1 0 10 244l-43-43a90 90 0 1 1-10-151z" fill="url(#cursorLogoSilver)"/>
-      <path d="M215 305l78-78m-3 2h-34m34 0v34" fill="none" stroke="url(#cursorLogoColor)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+    <svg class="cursor-dotmark" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="cursorDotGradient" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8064f5"/><stop offset=".48" stop-color="#c9adff"/><stop offset="1" stop-color="#72e2ff"/></linearGradient>
+        <pattern id="cursorDotPattern" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.15" fill="url(#cursorDotGradient)"/></pattern>
+        <clipPath id="cursorCClip"><path d="M354 118a150 150 0 1 0 10 244l-43-43a90 90 0 1 1-10-151z"/></clipPath>
+        <clipPath id="cursorArrowClip"><path d="M215 305l78-78m-3 2h-34m34 0v34" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/></clipPath>
+      </defs>
+      <g clip-path="url(#cursorCClip)"><rect x="35" y="35" width="410" height="410" fill="url(#cursorDotPattern)"/></g>
+      <g clip-path="url(#cursorArrowClip)"><rect x="170" y="190" width="180" height="150" fill="url(#cursorDotPattern)"/></g>
       <circle cx="203" cy="317" r="15" fill="#c9adff" stroke="#fff" stroke-width="5"/>
     </svg>
   </span>
