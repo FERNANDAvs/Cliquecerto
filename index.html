@@ -846,37 +846,37 @@ main{background:transparent}
 }
 
 
-/* NOVAS SEÇÕES — processo e dúvidas, mantendo a identidade escura e violeta */
-.workflow-section,.faq-section{position:relative;background:linear-gradient(135deg,#0b0d17 0%,#111326 58%,#151127 100%);border-top:1px solid rgba(180,190,255,.14)}
+/* NOVAS SEÇÕES — integradas ao layout original, sem fundos ou tons roxos */
+.workflow-section,.faq-section{position:relative;background:transparent;border-top:1px solid var(--line)}
 .workflow-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
 .workflow-heading h2,.faq-heading h2{font-size:clamp(2.8rem,7vw,6.8rem);line-height:.94;letter-spacing:-.08em;font-weight:500;margin:18px 0 0}
-.workflow-heading h2 em,.faq-heading h2 em{font-family:var(--serif);font-weight:400;color:#a99cff}
-.workflow-heading>p{max-width:370px;color:#b5b9ca;font-size:14px;line-height:1.8;margin:0 0 5px}
-.workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(190,198,255,.2);border-bottom:1px solid rgba(190,198,255,.2)}
+.workflow-heading h2 em,.faq-heading h2 em{font-family:var(--serif);font-weight:400;color:#a8abb4}
+.workflow-heading>p{max-width:370px;color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 5px}
+.workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .workflow-step{padding:30px clamp(16px,2.5vw,34px) 34px 0;min-width:0}
-.workflow-step+.workflow-step{border-left:1px solid rgba(190,198,255,.16);padding-left:clamp(16px,2.5vw,34px)}
-.workflow-number{font:10px var(--mono);letter-spacing:.13em;color:#a99cff}
+.workflow-step+.workflow-step{border-left:1px solid var(--line);padding-left:clamp(16px,2.5vw,34px)}
+.workflow-number{font:10px var(--mono);letter-spacing:.13em;color:var(--acid)}
 .workflow-step h3{font-size:clamp(21px,2.5vw,30px);font-weight:500;letter-spacing:-.05em;margin:26px 0 12px}
-.workflow-step p{max-width:340px;color:#aeb2c2;font-size:13px;line-height:1.8;margin:0}
-.workflow-note{display:flex;align-items:center;gap:12px;margin-top:28px;color:#c8cbe0;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.workflow-note span{color:#b5a4ff;font-size:17px}
+.workflow-step p{max-width:340px;color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.workflow-note{display:flex;align-items:center;gap:12px;margin-top:28px;color:var(--muted);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.workflow-note span{color:var(--acid);font-size:17px}
 .faq-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw;padding-top:clamp(75px,10vw,130px);padding-bottom:clamp(85px,11vw,145px)}
 .faq-heading{align-self:start}
-.faq-list{border-top:1px solid rgba(190,198,255,.2)}
-.faq-item{border-bottom:1px solid rgba(190,198,255,.2);padding:0}
-.faq-item summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 0;cursor:pointer;color:#f1efff;font-size:clamp(15px,1.7vw,19px);font-weight:500}
+.faq-list{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line);padding:0}
+.faq-item summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 0;cursor:pointer;color:var(--paper);font-size:clamp(15px,1.7vw,19px);font-weight:500}
 .faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary span{font:22px var(--mono);color:#a99cff;transition:transform .25s}
+.faq-item summary span{font:22px var(--mono);color:var(--acid);transition:transform .25s}
 .faq-item[open] summary span{transform:rotate(45deg)}
-.faq-item p{max-width:650px;color:#adb1c2;font-size:13px;line-height:1.8;margin:0;padding:0 35px 24px 0}
-.faq-item summary:focus-visible{outline:2px solid #a99cff;outline-offset:5px}
-.lead-fields input:focus-visible,.lead-fields select:focus-visible,.lead-fields textarea:focus-visible,.lead-submit:focus-visible{outline:2px solid #a99cff;outline-offset:3px}
+.faq-item p{max-width:650px;color:var(--muted);font-size:13px;line-height:1.8;margin:0;padding:0 35px 24px 0}
+.faq-item summary:focus-visible{outline:2px solid var(--acid);outline-offset:5px}
+.lead-fields input:focus-visible,.lead-fields select:focus-visible,.lead-fields textarea:focus-visible,.lead-submit:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 @media(max-width:760px){
  .workflow-heading{align-items:start;flex-direction:column}
  .workflow-heading>p{max-width:520px}
  .workflow-grid{grid-template-columns:1fr}
  .workflow-step,.workflow-step+.workflow-step{padding:24px 0;border-left:0}
- .workflow-step+.workflow-step{border-top:1px solid rgba(190,198,255,.16)}
+ .workflow-step+.workflow-step{border-top:1px solid var(--line)}
  .workflow-step h3{margin:15px 0 8px}
  .faq-section{grid-template-columns:1fr;gap:35px}
 }
