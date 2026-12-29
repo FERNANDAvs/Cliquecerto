@@ -1225,20 +1225,29 @@ header{
 .hero-cursor-pointer svg{display:block;width:100%;height:auto;overflow:visible}
 /* Movimento com intenção: aproximação, pequena hesitação, correção fina e clique. */
 @keyframes cursorMove{
-  0%,54%{opacity:0;transform:translate(23vw,-15vh) rotate(0deg) scale(1)}
-  58%{opacity:1;transform:translate(23vw,-15vh) rotate(0deg) scale(1)}
-  61%{opacity:1;transform:translate(23vw,-15vh) rotate(0deg) scale(.72)}
-  65%{opacity:1;transform:translate(23vw,-15vh) rotate(0deg) scale(1)}
-  82%{opacity:1;transform:translate(23vw,-15vh) rotate(0deg) scale(1)}
-  92%,100%{opacity:0;transform:translate(23vw,-15vh) rotate(0deg) scale(1)}
+  0%,54%{opacity:0;transform:translate(25vw,-15vh) rotate(0deg) scale(1)}
+  58%{opacity:1;transform:translate(25vw,-15vh) rotate(0deg) scale(1)}
+  60.8%{opacity:1;transform:translate(25vw,-15vh) rotate(0deg) scale(1)}
+  62%{opacity:1;transform:translate(25vw,-15vh) rotate(0deg) scale(.68)}
+  65%{opacity:1;transform:translate(25vw,-15vh) rotate(0deg) scale(1)}
+  82%{opacity:1;transform:translate(25vw,-15vh) rotate(0deg) scale(1)}
+  92%,100%{opacity:0;transform:translate(25vw,-15vh) rotate(0deg) scale(1)}
 }
-@keyframes targetPulse{0%,48%{transform:scale(1);opacity:.55}53%{transform:scale(1.7);opacity:1}56%{transform:scale(2.5);opacity:.95}64%,100%{transform:scale(1);opacity:.55}}
+/* O ponto só acende no instante em que a ponta da seta toca: o pulso acompanha o clique. */
+@keyframes targetPulse{
+  0%,59.8%{transform:scale(.45);opacity:0}
+  61%{transform:scale(1);opacity:1}
+  64%{transform:scale(2.25);opacity:.9}
+  69%{transform:scale(3.1);opacity:0}
+  100%{transform:scale(3.1);opacity:0}
+}
 @keyframes cursorGlow{to{transform:translate3d(-12px,13px,0) scale(1.12);opacity:.72}}
 @media(max-width:760px){.hero-cursor-scene{opacity:.7}.hero-cursor-glow{left:63%;top:42%;width:190px}.hero-cursor-target{left:77%;top:48%;width:6px;height:6px}.hero-cursor-logo{left:77%;top:48%;width:clamp(170px,54vw,280px)}.hero-cursor-pointer{left:49%;top:61%;width:28px;animation-name:cursorMoveMobile;animation-duration:5.2s;animation-timing-function:linear}}
 @keyframes cursorMoveMobile{
   0%,54%{opacity:0;transform:translate(28vw,-13vh) rotate(0deg) scale(1)}
   58%{opacity:1;transform:translate(28vw,-13vh) rotate(0deg) scale(1)}
-  61%{opacity:1;transform:translate(28vw,-13vh) rotate(0deg) scale(.72)}
+  60.8%{opacity:1;transform:translate(28vw,-13vh) rotate(0deg) scale(1)}
+  62%{opacity:1;transform:translate(28vw,-13vh) rotate(0deg) scale(.68)}
   65%{opacity:1;transform:translate(28vw,-13vh) rotate(0deg) scale(1)}
   82%{opacity:1;transform:translate(28vw,-13vh) rotate(0deg) scale(1)}
   92%,100%{opacity:0;transform:translate(28vw,-13vh) rotate(0deg) scale(1)}
