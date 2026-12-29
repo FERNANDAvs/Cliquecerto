@@ -1312,18 +1312,7 @@ header{
 <div class="hero-cursor-scene" aria-hidden="true">
   <span class="hero-cursor-glow"></span>
   <span class="hero-cursor-target"></span>
-  <span class="hero-cursor-logo" aria-hidden="true">
-    <svg class="cursor-dotmark" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="doubleCOuter" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0d2ff"/><stop offset=".52" stop-color="#b99aff"/><stop offset="1" stop-color="#8066e8"/></linearGradient>
-        <linearGradient id="doubleCInner" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8066e8"/><stop offset=".58" stop-color="#c9adff"/><stop offset="1" stop-color="#e4d7ff"/></linearGradient>
-        <filter id="doubleCGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <path d="M370 112 A170 170 0 1 0 370 400" fill="none" stroke="url(#doubleCOuter)" stroke-width="34" stroke-linecap="round" filter="url(#doubleCGlow)"/>
-      <path d="M337 174 A96 96 0 1 0 337 338" fill="none" stroke="url(#doubleCInner)" stroke-width="25" stroke-linecap="round" filter="url(#doubleCGlow)"/>
-      <circle cx="383" cy="256" r="16" fill="#c9adff" stroke="#f1eaff" stroke-width="5" filter="url(#doubleCGlow)"/>
-    </svg>
-  </span>
+  
   <span class="hero-cursor-pointer">
     <svg viewBox="0 0 32 40" role="presentation" xmlns="http://www.w3.org/2000/svg">
       <path d="M3 2.5L3.2 31.2L10.4 24.3L15.6 37.2L21.1 34.9L15.9 22.1L26.2 21.2L3 2.5Z" fill="#fff" stroke="#171321" stroke-width="2" stroke-linejoin="round"/>
@@ -1571,63 +1560,6 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 @media(max-width:760px){.burger-film{width:calc(100% + 12px);margin:25px -6px 34px;transform:translate3d(32vw,35px,0) scale(.8)}.burger-film.is-arrived{transform:translate3d(0,0,0) scale(1)}.burger-film-frame{aspect-ratio:4/3;border-radius:8px}.burger-film-label{font-size:7px;letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){.burger-film,.burger-film.is-arrived{opacity:1;transform:none;filter:none;transition:none}}
 </style>
-<style id="brand-c-emergence">
-/* C duplo maior, surgindo com suavidade e desaparecendo em difusão. */
-.hero-cursor-logo{
-  z-index:1;left:78%;top:49%;width:clamp(320px,49vw,700px);aspect-ratio:1;
-  opacity:0;transform:translate(-50%,-50%) scale(.34);
-  transform-origin:center;
-  filter:blur(20px) drop-shadow(0 0 48px rgba(174,139,255,.22));
-  animation:brandCFromDepth 5.2s cubic-bezier(.16,.72,.18,1) infinite;
-  will-change:transform,opacity,filter;
-}
-.hero-cursor-logo svg{width:100%;height:100%;overflow:visible}
-.hero-cursor-logo:before{
-  content:"";position:absolute;inset:-24%;border-radius:50%;
-  background:radial-gradient(circle,rgba(139,114,255,.2),rgba(201,173,255,.1) 38%,rgba(112,132,255,.045) 58%,transparent 74%);
-  filter:blur(42px);z-index:-1;animation:brandCHalo 5.2s ease-in-out infinite;
-}
-@keyframes brandCFromDepth{
-  0%,60%{opacity:0;transform:translate(-50%,-50%) scale(.34);filter:blur(20px) drop-shadow(0 0 48px rgba(174,139,255,.12))}
-  63%{opacity:.22;transform:translate(-50%,-50%) scale(.62);filter:blur(13px) drop-shadow(0 0 55px rgba(174,139,255,.2))}
-  72%{opacity:.88;transform:translate(-50%,-50%) scale(1);filter:blur(2px) drop-shadow(0 0 62px rgba(174,139,255,.34))}
-  78%{opacity:.94;transform:translate(-50%,-50%) scale(1.07);filter:blur(0) drop-shadow(0 0 68px rgba(174,139,255,.38))}
-  83%{opacity:.58;transform:translate(-50%,-50%) scale(1.13);filter:blur(5px) drop-shadow(0 0 72px rgba(174,139,255,.25))}
-  93%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.22);filter:blur(22px) drop-shadow(0 0 82px rgba(174,139,255,0))}
-}
-@keyframes brandCHalo{
-  0%,48%{opacity:0;transform:scale(.55)}
-  65%,76%{opacity:1;transform:scale(1)}
-  94%,100%{opacity:0;transform:scale(1.2)}
-}
-.hero-cursor-pointer{z-index:3}
-.hero-cursor-pointer svg path{fill:#d7c4ff;stroke:#302044}
-.hero-cursor-target{z-index:2;background:#c9adff;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 22px 7px rgba(174,139,255,.8)}
-.hero-cursor-target{animation:targetVanish 5.2s ease-in-out infinite;transform-origin:center}
-.hero-cursor-target:before,.hero-cursor-target:after{
-  content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(214,195,255,.72) 0%,rgba(174,139,255,.38) 35%,rgba(174,139,255,0) 74%);
-  opacity:0;filter:blur(3px);transform:scale(.35);
-}
-.hero-cursor-target:before{animation:targetSmoke 5.2s ease-out infinite}
-.hero-cursor-target:after{animation:targetSmoke 5.2s .08s ease-out infinite}
-@keyframes targetVanish{
-  0%,59%{opacity:.95;transform:scale(1);filter:blur(0)}
-  63%{opacity:.72;transform:scale(.82);filter:blur(1px)}
-  72%,100%{opacity:0;transform:scale(.18);filter:blur(7px)}
-}
-@keyframes targetSmoke{
-  0%,60%{opacity:0;transform:scale(.25) translateY(0)}
-  64%{opacity:.8}
-  82%,100%{opacity:0;transform:scale(4.8) translateY(-9px);filter:blur(12px)}
-}
-@media(max-width:760px){
-  .hero-cursor-logo{left:77%;top:48%;width:clamp(260px,82vw,410px)}
-  .hero-cursor-logo:before{filter:blur(30px)}
-}
-@media(prefers-reduced-motion:reduce){
-  .hero-cursor-logo,.hero-cursor-logo:before{animation:none;opacity:.35;transform:translate(-50%,-50%) scale(1);filter:blur(0) drop-shadow(0 0 35px rgba(174,139,255,.25))}
-}
-</style>
+
 \n</body>
 </html>
