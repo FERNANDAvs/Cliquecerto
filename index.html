@@ -1547,6 +1547,24 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 .hero-cursor-pointer{z-index:3}
 .hero-cursor-pointer svg path{fill:#d7c4ff;stroke:#302044}
 .hero-cursor-target{z-index:2;background:#c9adff;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 22px 7px rgba(174,139,255,.8)}
+.hero-cursor-target{animation:targetVanish 3.8s ease-in-out infinite;transform-origin:center}
+.hero-cursor-target:before,.hero-cursor-target:after{
+  content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(214,195,255,.72) 0%,rgba(174,139,255,.38) 35%,rgba(174,139,255,0) 74%);
+  opacity:0;filter:blur(3px);transform:scale(.35);
+}
+.hero-cursor-target:before{animation:targetSmoke 3.8s ease-out infinite}
+.hero-cursor-target:after{animation:targetSmoke 3.8s .08s ease-out infinite}
+@keyframes targetVanish{
+  0%,59%{opacity:.95;transform:scale(1);filter:blur(0)}
+  63%{opacity:.72;transform:scale(.82);filter:blur(1px)}
+  72%,100%{opacity:0;transform:scale(.18);filter:blur(7px)}
+}
+@keyframes targetSmoke{
+  0%,60%{opacity:0;transform:scale(.25) translateY(0)}
+  64%{opacity:.8}
+  82%,100%{opacity:0;transform:scale(4.8) translateY(-9px);filter:blur(12px)}
+}
 @media(max-width:760px){
   .hero-cursor-logo{left:77%;top:48%;width:clamp(260px,82vw,410px)}
   .hero-cursor-logo:before{filter:blur(30px)}
