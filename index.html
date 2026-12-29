@@ -676,6 +676,23 @@ section{scroll-margin-top:84px}
  .headline-depth,.headline-depth.is-forward{opacity:1;transform:none;filter:none;transition:none}
 }
 
+
+/* TÍTULO DO TOPO PRESO NA TELA DURANTE A ROLAGEM */
+.hero-headline-pin{
+ position:fixed!important;left:var(--pad)!important;top:34vh!important;
+ width:calc(100% - (var(--pad) * 2))!important;max-width:1100px!important;
+ margin:0!important;z-index:20!important;pointer-events:none!important;
+ opacity:0;visibility:hidden;transform:translateY(12px);
+ transition:opacity .35s ease,transform .35s ease,visibility .35s ease;
+ text-shadow:0 3px 24px rgba(0,0,0,.32);
+}
+.hero-headline-pin.is-pinned{opacity:1;visibility:visible;transform:translateY(0)}
+.hero h1.is-original-hidden{visibility:hidden}
+@media(max-width:760px){
+ .hero-headline-pin{top:30vh!important;font-size:clamp(3.2rem,13.5vw,6.4rem)!important}
+}
+@media(prefers-reduced-motion:reduce){.hero-headline-pin{transition:none}}
+
 </style>
 </head>
 <body>
@@ -744,6 +761,24 @@ section{scroll-margin-top:84px}
 </section>
 </main>
 <footer class="site-footer"><span>© 2026 Clique Certo® · cliquecerto.dev.br · Todos os direitos reservados.</span><span>São Paulo, Brasil</span><nav aria-label="Links legais"><a href="/privacidade.html">Privacidade</a><a href="/privacidade.html#lgpd">LGPD</a><a href="#top">Voltar ao topo ↑</a></nav></footer>
+<script>
+/* Mantém somente a manchete do topo fixa; o restante do site continua igual. */
+(()=> {
+ const original=document.querySelector('.hero h1');
+ if(!original)return;
+ const pinned=original.cloneNode(true);
+ pinned.classList.add('hero-headline-pin');
+ pinned.removeAttribute('id');
+ document.body.appendChild(pinned);
+ const update=()=>{
+  const active=window.scrollY>90;
+  pinned.classList.toggle('is-pinned',active);
+  original.classList.toggle('is-original-hidden',active);
+ };
+ addEventListener('scroll',update,{passive:true});
+ update();
+})();
+</script>
 <script>
 document.getElementById("leadForm")?.addEventListener("submit",function(event){
   event.preventDefault();
