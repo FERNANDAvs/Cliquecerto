@@ -613,6 +613,53 @@ section{scroll-margin-top:84px}
   .floating-message{animation:none;opacity:.96;transform:none;filter:none}
 }
 
+
+/* TIPOGRAFIA CINÉTICA — frases sobrepostas que avançam em profundidade */
+#studioScene{perspective:1600px}
+.phrase-cloud{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden;perspective:1200px;transform-style:preserve-3d}
+.impact-phrase{
+ position:absolute;display:block;max-width:min(54%,620px);
+ padding:clamp(10px,1.35vw,17px) clamp(15px,2vw,25px);
+ color:#fff;background:linear-gradient(115deg,rgba(9,10,13,.82),rgba(9,10,13,.48));
+ border:1px solid rgba(214,255,95,.5);border-left:3px solid #d6ff5f;
+ border-radius:4px 13px 13px 4px;
+ font:700 clamp(17px,2.35vw,32px)/1.08 Manrope,Arial,sans-serif;
+ letter-spacing:-.045em;text-shadow:0 3px 18px rgba(0,0,0,.65);
+ box-shadow:0 20px 48px rgba(0,0,0,.4),0 0 26px rgba(214,255,95,.13),inset 0 1px rgba(255,255,255,.14);
+ backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+ opacity:0;will-change:transform,opacity;transform-style:preserve-3d;
+ animation:phraseBurst 10.5s cubic-bezier(.2,.72,.2,1) infinite;
+}
+.impact-phrase em{font-family:var(--serif);font-weight:400;color:#d6ff5f}
+.phrase-a{left:4%;top:12%;animation-delay:0s}
+.phrase-b{right:4%;top:27%;animation-delay:1.5s}
+.phrase-c{left:12%;top:43%;animation-delay:3s;max-width:48%}
+.phrase-d{right:3%;top:58%;animation-delay:4.5s;max-width:46%}
+.phrase-e{left:5%;top:70%;animation-delay:6s}
+.phrase-f{right:5%;top:12%;animation-delay:7.5s;max-width:42%}
+.phrase-g{left:32%;top:83%;animation-delay:9s}
+@keyframes phraseBurst{
+ 0%{opacity:0;transform:translate3d(0,48px,-260px) rotateY(-9deg) scale(.62);filter:blur(5px)}
+ 9%{opacity:1;filter:blur(0)}
+ 25%{opacity:1;transform:translate3d(0,-7px,145px) rotateY(0) scale(1.13);filter:blur(0)}
+ 43%{opacity:1;transform:translate3d(0,-17px,90px) rotateY(2deg) scale(1.07)}
+ 67%{opacity:.96;transform:translate3d(0,-28px,30px) rotateY(-2deg) scale(1.02)}
+ 100%{opacity:0;transform:translate3d(0,-90px,-180px) rotateY(8deg) scale(.78);filter:blur(3px)}
+}
+@media(max-width:760px){
+ .phrase-cloud{inset:5px 0 0}
+ .impact-phrase{max-width:76%;padding:8px 11px;font-size:clamp(13px,3.8vw,18px);border-radius:4px 9px 9px 4px}
+ .phrase-a{left:3%;top:10%}.phrase-b{right:2%;top:25%}
+ .phrase-c{left:3%;top:41%;max-width:76%}
+ .phrase-d{right:2%;top:57%;max-width:76%}
+ .phrase-e{left:3%;top:70%}
+ .phrase-f{right:2%;top:8%;max-width:72%}
+ .phrase-g{left:15%;top:84%}
+}
+@media(prefers-reduced-motion:reduce){
+ .impact-phrase{animation:none;opacity:.92;transform:none;filter:none}
+}
+
 </style>
 </head>
 <body>
@@ -661,6 +708,15 @@ section{scroll-margin-top:84px}
 <div class="studio-scene-copy"><div class="kicker">Clique Certo · Estúdio criativo</div><h3>Onde boas ideias<br>viram <em>experiências.</em></h3><p>Planejamos, desenhamos e desenvolvemos sites que apresentam marcas ao mundo — com identidade, tecnologia e atenção a cada detalhe.</p></div>
 <div class="studio-signature">Design · Desenvolvimento · Tecnologia</div>
 </div>
+  <div class="phrase-cloud" aria-label="Frases em destaque da Clique Certo">
+    <span class="impact-phrase phrase-a">Seu negócio merece <em>destaque.</em></span>
+    <span class="impact-phrase phrase-b">Do conceito ao <em>clique.</em></span>
+    <span class="impact-phrase phrase-c">Estilos que transformam presença em identidade.</span>
+    <span class="impact-phrase phrase-d">Da escolha ao pedido, tudo conectado.</span>
+    <span class="impact-phrase phrase-e">Menos ruído. Mais <em>presença.</em></span>
+    <span class="impact-phrase phrase-f">Onde ideias boas viram experiência.</span>
+    <span class="impact-phrase phrase-g">Sua ideia merece <em>espaço.</em></span>
+  </div>
   <div class="message-stream" aria-label="Mensagens que convidam o cliente a conhecer a Clique Certo">
     <div class="floating-message message-one"><span class="message-icon">↗</span><div><small>CLIQUE CERTO · VISIBILIDADE</small><strong>Sua marca merece ser vista.</strong></div><i>✦</i></div>
     <div class="floating-message message-two"><span class="message-icon">✳</span><div><small>PRIMEIRA IMPRESSÃO</small><strong>Seu próximo cliente está procurando.</strong></div><i>↗</i></div>
