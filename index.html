@@ -1209,15 +1209,18 @@ header{
 }
 
 
-/* SINAL DE NAVEGAÇÃO — seta que toca o ponto */
-.hero-click-cue{position:absolute;z-index:6;top:108px;right:var(--pad);width:86px;height:86px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(241,239,249,.12);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(12px);box-shadow:0 10px 35px rgba(0,0,0,.2);transition:background .25s,transform .25s,border-color .25s}
-.hero-click-cue:hover{background:rgba(201,173,255,.24);border-color:#fff;transform:scale(1.06)}
-.hero-cue-arrow{position:absolute;top:17px;font:30px/1 var(--sans);animation:cueTap 1.35s ease-in-out infinite;filter:drop-shadow(0 2px 8px rgba(0,0,0,.25))}
-.hero-cue-dot{position:absolute;bottom:17px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.13),0 0 18px rgba(255,255,255,.65)}
-.hero-cue-label{position:absolute;bottom:-25px;font:9px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#e6e8ff}
-@keyframes cueTap{0%,22%,100%{transform:translateY(0) scale(1)}34%{transform:translateY(13px) scale(.88)}48%{transform:translateY(4px) scale(1.04)}60%{transform:translateY(0) scale(1)}}
-@media(max-width:760px){.hero-click-cue{top:78px;right:var(--pad);width:64px;height:64px}.hero-cue-arrow{top:10px;font-size:25px}.hero-cue-dot{bottom:11px;width:7px;height:7px}.hero-cue-label{bottom:-21px;font-size:8px}}
-@media(prefers-reduced-motion:reduce){.hero-cue-arrow{animation:none}}
+/* CURSOR VISUAL — ponteiro de mouse sobre o degradê */
+.hero-cursor-scene{position:absolute;z-index:4;inset:0;overflow:hidden;pointer-events:none;opacity:.94}
+.hero-cursor-glow{position:absolute;left:74%;top:43%;width:clamp(150px,23vw,330px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(191,164,255,.23) 0%,rgba(126,112,255,.12) 36%,transparent 72%);filter:blur(8px);animation:cursorGlow 5.5s ease-in-out infinite alternate}
+.hero-cursor-target{position:absolute;left:78%;top:49%;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 18px 5px rgba(201,173,255,.7);animation:targetPulse 2.4s ease-out infinite}
+.hero-cursor-pointer{position:absolute;left:53%;top:64%;width:clamp(27px,3vw,39px);height:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6));animation:cursorMove 3.8s cubic-bezier(.45,0,.25,1) infinite}
+.hero-cursor-pointer svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes cursorMove{0%,8%{transform:translate(0,0) scale(1)}48%,58%{transform:translate(23vw,-15vh) scale(1)}63%{transform:translate(23vw,-15vh) scale(.86)}70%{transform:translate(23vw,-15vh) scale(1)}92%,100%{transform:translate(0,0) scale(1)}}
+@keyframes targetPulse{0%,52%{transform:scale(1);opacity:.55}62%{transform:scale(2.4);opacity:1}82%,100%{transform:scale(1);opacity:.55}}
+@keyframes cursorGlow{to{transform:translate3d(-12px,13px,0) scale(1.12);opacity:.72}}
+@media(max-width:760px){.hero-cursor-scene{opacity:.7}.hero-cursor-glow{left:63%;top:42%;width:190px}.hero-cursor-target{left:77%;top:48%;width:6px;height:6px}.hero-cursor-pointer{left:49%;top:61%;width:28px;animation-name:cursorMoveMobile}}
+@keyframes cursorMoveMobile{0%,8%{transform:translate(0,0) scale(1)}48%,58%{transform:translate(24vw,-12vh) scale(1)}63%{transform:translate(24vw,-12vh) scale(.86)}70%{transform:translate(24vw,-12vh) scale(1)}92%,100%{transform:translate(0,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.hero-cursor-pointer,.hero-cursor-target,.hero-cursor-glow{animation:none}}
 </style>
 </head>
 <body>
@@ -1239,11 +1242,15 @@ header{
 </div>
 
 </div>
-<button class="hero-click-cue" id="heroClickCue" type="button" aria-label="Explorar os projetos">
-  <span class="hero-cue-arrow" aria-hidden="true">↓</span>
-  <span class="hero-cue-dot" aria-hidden="true"></span>
-  <span class="hero-cue-label">Explore</span>
-</button>
+<div class="hero-cursor-scene" aria-hidden="true">
+  <span class="hero-cursor-glow"></span>
+  <span class="hero-cursor-target"></span>
+  <span class="hero-cursor-pointer">
+    <svg viewBox="0 0 32 40" role="presentation" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 2.5L3.2 31.2L10.4 24.3L15.6 37.2L21.1 34.9L15.9 22.1L26.2 21.2L3 2.5Z" fill="#fff" stroke="#171321" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+  </span>
+</div>
 <div class="hero-bottom"><div class="scroll-note"><i></i> Role para explorar</div><div class="hero-index">CC—001 / 2026</div></div>
 </section>
 
@@ -1435,28 +1442,6 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 </style>
 
 
-<script>
-(()=>{
- const cue=document.getElementById('heroClickCue');
- if(!cue)return;
- cue.addEventListener('click',()=>{
-   try{
-     const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-     if(AudioContextClass){
-       const ctx=new AudioContextClass();
-       const osc=ctx.createOscillator(),gain=ctx.createGain();
-       osc.type='sine';osc.frequency.setValueAtTime(1050,ctx.currentTime);
-       osc.frequency.exponentialRampToValueAtTime(520,ctx.currentTime+.045);
-       gain.gain.setValueAtTime(.0001,ctx.currentTime);
-       gain.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+.006);
-       gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.065);
-       osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.07);
-       osc.onended=()=>ctx.close();
-     }
-   }catch(error){}
-   document.querySelector('#projeto-sakura')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
- });
-})();
-</script>
+
 </body>
 </html>
