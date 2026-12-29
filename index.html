@@ -724,6 +724,43 @@ section{scroll-margin-top:84px}
   .concept-card.reveal,.concept-card.reveal.visible{animation:none!important;transform:none;opacity:1;filter:none}
 }
 
+
+/* TRANSPARÊNCIA — deixa a fotografia fixa aparecer através das seções */
+html,body{background:transparent}
+body{background-color:transparent}
+main{background:transparent}
+.hero,.services,#sobre,.contact,.marquee,.portfolio-carousel{
+  background:transparent!important;
+}
+.hero:after{
+  background:linear-gradient(90deg,rgba(9,10,13,.40) 0%,rgba(9,10,13,.20) 48%,rgba(9,10,13,.06) 100%)!important;
+}
+@media(max-width:760px){
+  .hero:after{background:linear-gradient(180deg,rgba(9,10,13,.28),rgba(9,10,13,.16) 58%,rgba(9,10,13,.08))!important}
+}
+.marquee{border-color:rgba(255,255,255,.18)}
+.concept-preview,.portfolio-slide{background:transparent}
+.studio-scene{background:rgba(9,10,13,.08)!important;border-color:rgba(255,255,255,.2)}
+.studio-scene:before{
+  background:linear-gradient(90deg,rgba(9,10,13,.28),rgba(9,10,13,.12) 48%,rgba(9,10,13,.04))!important;
+}
+.contact{color:var(--paper)!important}
+.contact .kicker{color:var(--acid)!important}
+.contact-bottom{border-top-color:rgba(255,255,255,.24)!important}
+.contact-link{border-bottom-color:rgba(255,255,255,.8)!important}
+.lead-form{
+  background:rgba(9,10,13,.16)!important;
+  border-color:rgba(255,255,255,.28)!important;
+  backdrop-filter:blur(7px);
+}
+.lead-fields label{color:#f1efe9}
+.lead-fields input,.lead-fields select,.lead-fields textarea{
+  background:rgba(9,10,13,.18)!important;
+  border-color:rgba(255,255,255,.28)!important;
+  color:#fff!important;
+}
+.lead-fields input::placeholder,.lead-fields textarea::placeholder{color:rgba(255,255,255,.68)}
+
 </style>
 </head>
 <body>
