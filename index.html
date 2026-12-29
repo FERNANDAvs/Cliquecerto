@@ -1287,13 +1287,13 @@ header{
   <span class="hero-cursor-logo" aria-hidden="true">
     <svg class="cursor-dotmark" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="brandMarkWhite" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#aeb8ff"/></linearGradient>
-        <linearGradient id="brandMarkGradient" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8b72ff"/><stop offset=".55" stop-color="#c9adff"/><stop offset="1" stop-color="#72e2ff"/></linearGradient>
-        <filter id="brandMarkGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <linearGradient id="doubleCOuter" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0d2ff"/><stop offset=".52" stop-color="#b99aff"/><stop offset="1" stop-color="#8066e8"/></linearGradient>
+        <linearGradient id="doubleCInner" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8066e8"/><stop offset=".58" stop-color="#c9adff"/><stop offset="1" stop-color="#e4d7ff"/></linearGradient>
+        <filter id="doubleCGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
-      <path d="M354 118a150 150 0 1 0 10 244l-43-43a90 90 0 1 1-10-151z" fill="url(#brandMarkWhite)"/>
-      <path d="M215 305l78-78m-3 2h-34m34 0v34" fill="none" stroke="url(#brandMarkGradient)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" filter="url(#brandMarkGlow)"/>
-      <circle cx="203" cy="317" r="15" fill="#c9adff" stroke="#fff" stroke-width="5" filter="url(#brandMarkGlow)"/>
+      <path d="M370 112 A170 170 0 1 0 370 400" fill="none" stroke="url(#doubleCOuter)" stroke-width="34" stroke-linecap="round" filter="url(#doubleCGlow)"/>
+      <path d="M337 174 A96 96 0 1 0 337 338" fill="none" stroke="url(#doubleCInner)" stroke-width="25" stroke-linecap="round" filter="url(#doubleCGlow)"/>
+      <circle cx="383" cy="256" r="16" fill="#c9adff" stroke="#f1eaff" stroke-width="5" filter="url(#doubleCGlow)"/>
     </svg>
   </span>
   <span class="hero-cursor-pointer">
@@ -1547,22 +1547,23 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 </style>
 \n
 <style id="brand-c-emergence">
-/* O símbolo é o C original do logo: mesmas curvas, seta e paleta. */
-.hero-cursor-logo{z-index:1;left:79%;top:49%;width:min(82vw,1040px);aspect-ratio:1;opacity:0;transform:translate(-50%,-50%) scale(.035);transform-origin:center;filter:drop-shadow(0 0 38px rgba(139,114,255,.18));animation:brandCFromDepth 3.8s cubic-bezier(.16,.72,.18,1) infinite}
+/* Dois C concêntricos, ponto lilás e ponteiro chegando de fora. */
+.hero-cursor-logo{z-index:1;left:78%;top:49%;width:clamp(250px,39vw,560px);aspect-ratio:1;opacity:0;transform:translate(-50%,-50%) scale(.12);transform-origin:center;filter:drop-shadow(0 0 34px rgba(174,139,255,.28));animation:brandCFromDepth 3.8s cubic-bezier(.16,.72,.18,1) infinite}
 .hero-cursor-logo svg{width:100%;height:100%;overflow:visible}
-.hero-cursor-logo:before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(139,114,255,.16),rgba(201,173,255,.07) 42%,transparent 72%);filter:blur(34px);z-index:-1}
+.hero-cursor-logo:before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(139,114,255,.18),rgba(201,173,255,.08) 43%,transparent 72%);filter:blur(30px);z-index:-1}
 @keyframes brandCFromDepth{
-  0%,59%{opacity:0;transform:translate(-50%,-50%) scale(.035)}
-  64%{opacity:.28;transform:translate(-50%,-50%) scale(.34)}
-  70%{opacity:.72;transform:translate(-50%,-50%) scale(.92)}
-  77%{opacity:.48;transform:translate(-50%,-50%) scale(1.42)}
-  86%{opacity:.16;transform:translate(-50%,-50%) scale(1.72)}
-  94%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}
+  0%,56%{opacity:0;transform:translate(-50%,-50%) scale(.12)}
+  62%{opacity:.42;transform:translate(-50%,-50%) scale(.48)}
+  68%{opacity:.9;transform:translate(-50%,-50%) scale(1)}
+  76%{opacity:.82;transform:translate(-50%,-50%) scale(1.08)}
+  86%{opacity:.3;transform:translate(-50%,-50%) scale(1.12)}
+  94%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.16)}
 }
 .hero-cursor-pointer{z-index:3}
-.hero-cursor-target{z-index:2}
-@media(max-width:760px){.hero-cursor-logo{left:77%;top:48%;width:105vw}.hero-cursor-logo:before{filter:blur(22px)}}
-@media(prefers-reduced-motion:reduce){.hero-cursor-logo{animation:none;opacity:.12;transform:translate(-50%,-50%) scale(1.1)}}
+.hero-cursor-pointer svg path{fill:#d7c4ff;stroke:#302044}
+.hero-cursor-target{z-index:2;background:#c9adff;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 22px 7px rgba(174,139,255,.8)}
+@media(max-width:760px){.hero-cursor-logo{left:77%;top:48%;width:clamp(210px,68vw,340px)}.hero-cursor-logo:before{filter:blur(22px)}}
+@media(prefers-reduced-motion:reduce){.hero-cursor-logo{animation:none;opacity:.35;transform:translate(-50%,-50%) scale(1)}}
 </style>
 \n</body>
 </html>
