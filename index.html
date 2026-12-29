@@ -1339,10 +1339,6 @@ header{
   <div class="studio-scene" id="studioScene">
     <div class="burger-film-frame">
       <iframe id="burgerFilmFrame" src="/hamburguer/" title="Apresentação completa Brasa Burger" loading="lazy" scrolling="yes"></iframe>
-      <div class="burger-film-controls">
-        <span class="burger-film-name">BRASA <b>BURGER</b></span>
-        <button type="button" id="burgerFilmPlay" aria-label="Assistir apresentação Brasa Burger">▶ Assistir apresentação</button>
-      </div>
     </div>
   </div>
 </section>
@@ -1507,13 +1503,6 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 #studioScene.studio-scene{position:relative!important;width:min(1440px,100%)!important;height:clamp(440px,56.25vw,780px)!important;min-height:0!important;margin:0 auto!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:clamp(14px,2vw,26px)!important;background:#08090d!important;box-shadow:0 28px 90px rgba(0,0,0,.28)!important}
 #studioScene .burger-film-frame{position:absolute!important;inset:0!important;overflow:hidden!important;background:#0b0a0d!important}
 #studioScene iframe{display:block;width:100%;height:100%;border:0!important;background:#0b0a0d!important;overflow:auto!important}
-.burger-film-controls{position:absolute;z-index:8;left:clamp(16px,3vw,38px);right:clamp(16px,3vw,38px);top:clamp(16px,3vw,34px);display:flex;align-items:center;justify-content:space-between;gap:14px;pointer-events:none}
-.burger-film-name{font:800 clamp(17px,2vw,26px)/1 var(--display,inherit);letter-spacing:.08em;color:#fff;text-shadow:0 2px 18px #000}
-.burger-film-name b{color:#ff7a2e}
-#burgerFilmPlay{pointer-events:auto;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:12px 19px;background:rgba(8,9,13,.78);backdrop-filter:blur(14px);color:#fff;font:600 13px inherit;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
-#burgerFilmPlay:hover{background:#ff762c;border-color:#ff762c;color:#160b05;transform:translateY(-2px)}
-@media(max-width:760px){#sobre.brasa-sequence{padding:28px 0!important}#studioScene.studio-scene{width:100%!important;height:72svh!important;min-height:480px!important;border-radius:14px!important}.burger-film-controls{align-items:flex-start;flex-direction:column;gap:10px}#burgerFilmPlay{padding:10px 15px}}
-@media(prefers-reduced-motion:reduce){#burgerFilmPlay{transition:none}}
 </style>
 
 \n
@@ -1526,19 +1515,5 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 </style>
 
 
-<script>
-(()=>{
- const frame=document.getElementById('burgerFilmFrame'),button=document.getElementById('burgerFilmPlay');
- if(!frame||!button)return;
- let doc=null,max=0,playing=false,start=0,from=0,raf=0;
- const duration=32000;
- function measure(){try{doc=frame.contentDocument;if(!doc)return;max=Math.max(0,doc.documentElement.scrollHeight-frame.clientHeight)}catch(e){}}
- function stop(){playing=false;if(raf)cancelAnimationFrame(raf);button.textContent='↻ Assistir novamente';button.setAttribute('aria-label','Reiniciar apresentação Brasa Burger')}
- function tick(now){if(!playing)return;const p=Math.min(1,(now-start)/duration);const eased=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;try{doc.defaultView.scrollTo(0,from+max*eased)}catch(e){}if(p>=1){stop();return}raf=requestAnimationFrame(tick)}
- frame.addEventListener('load',measure);
- button.addEventListener('click',()=>{measure();if(!doc)return;if(playing){stop();button.textContent='▶ Continuar apresentação';return}if(!max){measure()}from=0;try{doc.defaultView.scrollTo(0,0)}catch(e){}playing=true;start=performance.now();button.textContent='Ⅱ Pausar apresentação';button.setAttribute('aria-label','Pausar apresentação Brasa Burger');raf=requestAnimationFrame(tick)});
- addEventListener('resize',measure);
-})();
-</script>
 </body>
 </html>
