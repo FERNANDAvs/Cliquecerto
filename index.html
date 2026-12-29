@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090a0d">
 <title>Clique Certo® — Design digital & experiências web</title>
-<meta name="description" content="Clique Certo — criação de sites, experiências digitais e presença online para marcas que querem ser lembradas.">
+<meta name="description" content="A Clique Certo cria sites e experiências digitais com identidade, estratégia e tecnologia. Conheça projetos e conte sua ideia para receber uma proposta.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://cliquecerto.dev.br/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Clique Certo">
 <meta property="og:title" content="Clique Certo® — Design digital & experiências web">
-<meta property="og:description" content="Criação de sites, experiências digitais e presença online para marcas que querem ser lembradas.">
+<meta property="og:description" content="Sites e experiências digitais com identidade, estratégia e tecnologia. Conheça projetos da Clique Certo.">
 <meta property="og:url" content="https://cliquecerto.dev.br/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Clique Certo® — Design digital & experiências web">
@@ -845,6 +845,43 @@ main{background:transparent}
   .hero{min-height:100svh!important}
 }
 
+
+/* NOVAS SEÇÕES — processo e dúvidas, mantendo a identidade escura e violeta */
+.workflow-section,.faq-section{position:relative;background:linear-gradient(135deg,#0b0d17 0%,#111326 58%,#151127 100%);border-top:1px solid rgba(180,190,255,.14)}
+.workflow-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+.workflow-heading h2,.faq-heading h2{font-size:clamp(2.8rem,7vw,6.8rem);line-height:.94;letter-spacing:-.08em;font-weight:500;margin:18px 0 0}
+.workflow-heading h2 em,.faq-heading h2 em{font-family:var(--serif);font-weight:400;color:#a99cff}
+.workflow-heading>p{max-width:370px;color:#b5b9ca;font-size:14px;line-height:1.8;margin:0 0 5px}
+.workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(190,198,255,.2);border-bottom:1px solid rgba(190,198,255,.2)}
+.workflow-step{padding:30px clamp(16px,2.5vw,34px) 34px 0;min-width:0}
+.workflow-step+.workflow-step{border-left:1px solid rgba(190,198,255,.16);padding-left:clamp(16px,2.5vw,34px)}
+.workflow-number{font:10px var(--mono);letter-spacing:.13em;color:#a99cff}
+.workflow-step h3{font-size:clamp(21px,2.5vw,30px);font-weight:500;letter-spacing:-.05em;margin:26px 0 12px}
+.workflow-step p{max-width:340px;color:#aeb2c2;font-size:13px;line-height:1.8;margin:0}
+.workflow-note{display:flex;align-items:center;gap:12px;margin-top:28px;color:#c8cbe0;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.workflow-note span{color:#b5a4ff;font-size:17px}
+.faq-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw;padding-top:clamp(75px,10vw,130px);padding-bottom:clamp(85px,11vw,145px)}
+.faq-heading{align-self:start}
+.faq-list{border-top:1px solid rgba(190,198,255,.2)}
+.faq-item{border-bottom:1px solid rgba(190,198,255,.2);padding:0}
+.faq-item summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 0;cursor:pointer;color:#f1efff;font-size:clamp(15px,1.7vw,19px);font-weight:500}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary span{font:22px var(--mono);color:#a99cff;transition:transform .25s}
+.faq-item[open] summary span{transform:rotate(45deg)}
+.faq-item p{max-width:650px;color:#adb1c2;font-size:13px;line-height:1.8;margin:0;padding:0 35px 24px 0}
+.faq-item summary:focus-visible{outline:2px solid #a99cff;outline-offset:5px}
+.lead-fields input:focus-visible,.lead-fields select:focus-visible,.lead-fields textarea:focus-visible,.lead-submit:focus-visible{outline:2px solid #a99cff;outline-offset:3px}
+@media(max-width:760px){
+ .workflow-heading{align-items:start;flex-direction:column}
+ .workflow-heading>p{max-width:520px}
+ .workflow-grid{grid-template-columns:1fr}
+ .workflow-step,.workflow-step+.workflow-step{padding:24px 0;border-left:0}
+ .workflow-step+.workflow-step{border-top:1px solid rgba(190,198,255,.16)}
+ .workflow-step h3{margin:15px 0 8px}
+ .faq-section{grid-template-columns:1fr;gap:35px}
+}
+@media(prefers-reduced-motion:reduce){.faq-item summary span{transition:none}}
+
 </style>
 </head>
 <body>
@@ -893,6 +930,60 @@ main{background:transparent}
 <div class="studio-signature">Design · Desenvolvimento · Tecnologia</div>
 </div>
 </div>
+</section>
+
+
+<section class="workflow-section" id="processo">
+  <div class="workflow-heading reveal">
+    <div>
+      <div class="kicker">Do primeiro papo à publicação</div>
+      <h2>Um processo claro.<br><em>Sem complicação.</em></h2>
+    </div>
+    <p>Cada projeto tem seu ritmo e suas necessidades. O caminho começa entendendo o que sua marca precisa — e evolui com decisões alinhadas em cada etapa.</p>
+  </div>
+  <div class="workflow-grid">
+    <article class="workflow-step reveal">
+      <span class="workflow-number">01 / CONVERSA</span>
+      <h3>Entender a ideia</h3>
+      <p>Alinhamos o objetivo do site, o público, as referências e as informações que precisam estar em destaque.</p>
+    </article>
+    <article class="workflow-step reveal">
+      <span class="workflow-number">02 / DIREÇÃO</span>
+      <h3>Definir a experiência</h3>
+      <p>Organizamos o conteúdo e a direção visual para que identidade, navegação e mensagem trabalhem juntas.</p>
+    </article>
+    <article class="workflow-step reveal">
+      <span class="workflow-number">03 / CONSTRUÇÃO</span>
+      <h3>Desenvolver e revisar</h3>
+      <p>O site ganha forma. Revisamos os detalhes com você e alinhamos os próximos passos para colocar o projeto no ar.</p>
+    </article>
+  </div>
+  <div class="workflow-note"><span>✳</span> Clareza em cada etapa. Intenção em cada detalhe.</div>
+</section>
+
+<section class="faq-section" id="duvidas">
+  <div class="faq-heading reveal">
+    <div class="kicker">Antes de começar</div>
+    <h2>Dúvidas que<br><em>podem surgir.</em></h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item reveal">
+      <summary>Que tipo de projeto posso solicitar?<span>＋</span></summary>
+      <p>Sites institucionais, landing pages, reformulações e experiências web sob medida. Sistemas e funcionalidades específicas são avaliados conforme o escopo.</p>
+    </details>
+    <details class="faq-item reveal">
+      <summary>O site pode ser adaptado para celular?<span>＋</span></summary>
+      <p>Sim. A experiência responsiva faz parte do planejamento, considerando diferentes tamanhos de tela e a facilidade de navegação.</p>
+    </details>
+    <details class="faq-item reveal">
+      <summary>Preciso ter tudo pronto para conversar?<span>＋</span></summary>
+      <p>Não. Você pode começar com uma ideia, uma necessidade ou uma referência. A conversa inicial ajuda a organizar o que será necessário para o projeto.</p>
+    </details>
+    <details class="faq-item reveal">
+      <summary>Como recebo uma proposta?<span>＋</span></summary>
+      <p>Conte um pouco sobre seu projeto no formulário. A partir dessas informações, podemos entender melhor o escopo e conversar sobre os próximos passos.</p>
+    </details>
+  </div>
 </section>
 
 <section class="contact" id="contato">
