@@ -563,6 +563,56 @@ section{scroll-margin-top:84px}
 @media(prefers-reduced-motion:reduce){
   .concept-preview img,.studio-photo{transform:none!important}
 }
+
+/* MENSAGENS EM DESTAQUE — profundidade 3D e chamadas que avançam para o cliente */
+#studioScene{perspective:1500px;transform-style:preserve-3d}
+.message-stream{perspective:1100px;transform-style:preserve-3d;overflow:visible}
+.floating-message{
+  border:1px solid rgba(214,255,95,.48);
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(24,28,24,.96),rgba(9,11,13,.91));
+  box-shadow:0 24px 55px rgba(0,0,0,.48),0 8px 22px rgba(0,0,0,.3),0 0 28px rgba(214,255,95,.12),inset 0 1px rgba(255,255,255,.13);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  transform-style:preserve-3d;
+  animation:messagePopForward 7.6s cubic-bezier(.2,.75,.2,1) infinite;
+}
+.floating-message:before{
+  background:linear-gradient(110deg,rgba(214,255,95,.16),transparent 62%);
+  box-shadow:inset 3px 0 0 rgba(214,255,95,.75);
+}
+.message-icon{
+  background:linear-gradient(145deg,rgba(214,255,95,.24),rgba(214,255,95,.06));
+  border:1px solid rgba(214,255,95,.42);color:#d6ff5f;
+  box-shadow:0 0 18px rgba(214,255,95,.12);
+  transform:translateZ(22px);
+}
+.floating-message small{color:#d6ff5f;font-size:8px;letter-spacing:.15em}
+.floating-message strong{font:700 12px/1.35 Manrope,Arial,sans-serif;color:#fff;letter-spacing:-.015em;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.floating-message>i{color:#d6ff5f;text-shadow:0 0 14px rgba(214,255,95,.45)}
+.message-one{animation-delay:0s}
+.message-two{animation-delay:1.25s}
+.message-three{animation-delay:2.5s}
+.message-four{animation-delay:3.75s}
+.message-five{animation-delay:5s}
+.message-six{animation-delay:6.25s}
+@keyframes messagePopForward{
+  0%{opacity:0;transform:translate3d(0,42px,-180px) scale(.72) rotateX(13deg);filter:blur(3px)}
+  13%{opacity:1;filter:blur(0)}
+  30%{opacity:1;transform:translate3d(0,-5px,95px) scale(1.13) rotateX(0);filter:blur(0)}
+  48%{opacity:1;transform:translate3d(0,-13px,65px) scale(1.07) rotateY(-2deg)}
+  72%{opacity:.96;transform:translate3d(0,-30px,28px) scale(1.02) rotateY(1deg)}
+  100%{opacity:0;transform:translate3d(0,-75px,-90px) scale(.86) rotateX(-8deg);filter:blur(1px)}
+}
+@media(max-width:760px){
+  .message-stream{perspective:850px}
+  .floating-message{border-radius:11px;box-shadow:0 16px 32px rgba(0,0,0,.48),0 0 18px rgba(214,255,95,.1)}
+  .floating-message strong{font-size:9px}
+  .floating-message small{font-size:5.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .floating-message{animation:none;opacity:.96;transform:none;filter:none}
+}
+
 </style>
 </head>
 <body>
