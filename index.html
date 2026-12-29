@@ -661,35 +661,33 @@ section{scroll-margin-top:84px}
 }
 
 
-/* AJUSTE REAL — frases entram em cena e avançam claramente para a câmera */
-#studioScene{position:relative;perspective:900px;transform-style:preserve-3d}
-#studioScene .phrase-cloud{
-  position:absolute;inset:0;z-index:40;overflow:visible;
-  perspective:900px;transform-style:preserve-3d;pointer-events:none;
+
+/* FRASES PRINCIPAIS DO SITE — profundidade 3D ao entrar na tela.
+   Os cartões flutuantes permanecem com a animação anterior. */
+.hero,.projects,#sobre,.contact{perspective:1200px}
+.hero h1,.projects .section-top h2,#sobre .manifesto-copy h2,
+#studioScene .studio-scene-copy h3,.contact>h2,.contact h3{
+  transform-style:preserve-3d;
+  transform-origin:50% 60%;
+  will-change:transform,opacity,filter;
 }
-#studioScene .impact-phrase{
-  z-index:1;opacity:0;transform-origin:center center;
-  backface-visibility:visible;will-change:transform,opacity,filter;
-  animation:phraseLeap 8.4s cubic-bezier(.18,.72,.22,1) infinite!important;
+.headline-depth{
+  opacity:.18;
+  transform:translate3d(0,34px,-190px) rotateX(9deg) scale(.84);
+  filter:blur(5px);
+  transition:opacity .9s ease,transform 1.25s cubic-bezier(.16,.78,.2,1),filter .9s ease;
 }
-#studioScene .phrase-a{animation-delay:0s!important}
-#studioScene .phrase-b{animation-delay:1.2s!important}
-#studioScene .phrase-c{animation-delay:2.4s!important}
-#studioScene .phrase-d{animation-delay:3.6s!important}
-#studioScene .phrase-e{animation-delay:4.8s!important}
-#studioScene .phrase-f{animation-delay:6s!important}
-#studioScene .phrase-g{animation-delay:7.2s!important}
-@keyframes phraseLeap{
-  0%{opacity:0;transform:translate3d(0,34px,-320px) scale(.42) rotateY(-10deg);filter:blur(7px)}
-  12%{opacity:1;transform:translate3d(0,0,30px) scale(.92) rotateY(0);filter:blur(0)}
-  30%{opacity:1;transform:translate3d(0,-8px,310px) scale(1.48) rotateY(0);filter:blur(0)}
-  48%{opacity:1;transform:translate3d(0,-15px,235px) scale(1.32) rotateY(2deg);filter:blur(0)}
-  68%{opacity:.96;transform:translate3d(0,-28px,100px) scale(1.12) rotateY(-2deg);filter:blur(0)}
-  100%{opacity:0;transform:translate3d(0,-70px,-250px) scale(.62) rotateY(8deg);filter:blur(5px)}
+.headline-depth.is-forward{
+  opacity:1;
+  transform:translate3d(0,-5px,42px) rotateX(0) scale(1.025);
+  filter:blur(0);
 }
 @media(max-width:760px){
-  #studioScene .phrase-cloud{inset:0;overflow:visible}
-  #studioScene .impact-phrase{max-width:78%;font-size:clamp(14px,4vw,19px)}
+ .headline-depth{transform:translate3d(0,24px,-110px) rotateX(6deg) scale(.9)}
+ .headline-depth.is-forward{transform:translate3d(0,-3px,20px) scale(1.015)}
+}
+@media(prefers-reduced-motion:reduce){
+ .headline-depth,.headline-depth.is-forward{opacity:1;transform:none;filter:none;transition:none}
 }
 
 </style>
@@ -740,15 +738,6 @@ section{scroll-margin-top:84px}
 <div class="studio-scene-copy"><div class="kicker">Clique Certo · Estúdio criativo</div><h3>Onde boas ideias<br>viram <em>experiências.</em></h3><p>Planejamos, desenhamos e desenvolvemos sites que apresentam marcas ao mundo — com identidade, tecnologia e atenção a cada detalhe.</p></div>
 <div class="studio-signature">Design · Desenvolvimento · Tecnologia</div>
 </div>
-  <div class="phrase-cloud" aria-label="Frases em destaque da Clique Certo">
-    <span class="impact-phrase phrase-a">Seu negócio merece <em>destaque.</em></span>
-    <span class="impact-phrase phrase-b">Do conceito ao <em>clique.</em></span>
-    <span class="impact-phrase phrase-c">Estilos que transformam presença em identidade.</span>
-    <span class="impact-phrase phrase-d">Da escolha ao pedido, tudo conectado.</span>
-    <span class="impact-phrase phrase-e">Menos ruído. Mais <em>presença.</em></span>
-    <span class="impact-phrase phrase-f">Onde ideias boas viram experiência.</span>
-    <span class="impact-phrase phrase-g">Sua ideia merece <em>espaço.</em></span>
-  </div>
   <div class="message-stream" aria-label="Mensagens que convidam o cliente a conhecer a Clique Certo">
     <div class="floating-message message-one"><span class="message-icon">↗</span><div><small>CLIQUE CERTO · VISIBILIDADE</small><strong>Sua marca merece ser vista.</strong></div><i>✦</i></div>
     <div class="floating-message message-two"><span class="message-icon">✳</span><div><small>PRIMEIRA IMPRESSÃO</small><strong>Seu próximo cliente está procurando.</strong></div><i>↗</i></div>
@@ -921,5 +910,33 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
   requestPaint();
 })();
 </script>
+
+<script>
+/* Ativa o avanço 3D somente nas frases grandes e fixas das seções */
+(()=> {
+ const selectors=[
+  '.hero h1',
+  '.projects .section-top h2',
+  '#sobre .manifesto-copy h2',
+  '#studioScene .studio-scene-copy h3',
+  '.contact>h2',
+  '.contact h3'
+ ];
+ const headings=document.querySelectorAll(selectors.join(','));
+ if(!headings.length)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){headings.forEach(el=>el.classList.add('headline-depth','is-forward'));return}
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add('is-forward');
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.25});
+ headings.forEach(el=>{el.classList.add('headline-depth');observer.observe(el)});
+})();
+</script>
+
 </body>
 </html>
