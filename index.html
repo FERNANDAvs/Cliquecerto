@@ -896,6 +896,44 @@ main{background:transparent}
 }
 @media(prefers-reduced-motion:reduce){.faq-item summary span{transition:none}}
 
+
+/* FRASES DE IMPACTO — parallax alinhado e palavra-chave em lilás claro */
+:root{--impact-lilac:#c9adff;--impact-lilac-light:#e0d0ff}
+.pin-title-wrap{position:relative;min-height:96vh;width:100%;isolation:isolate}
+.pin-title-wrap>h1,.pin-title-wrap>h2,.pin-title-wrap>h3{
+  position:sticky;top:30vh;width:fit-content;max-width:100%;
+  transform-origin:left center;z-index:4;
+  text-shadow:0 9px 38px rgba(0,0,0,.34);
+}
+.pin-title-wrap>h1 .outline{
+  color:var(--impact-lilac)!important;-webkit-text-stroke:0!important;
+  text-shadow:0 0 34px rgba(201,173,255,.24)!important;
+}
+.pin-title-wrap>h1 em,.pin-title-wrap>h2 em,.pin-title-wrap>h3 em,
+.workflow-heading h2 em,.faq-heading h2 em,.lead-form-heading h3 em,
+.contact h2 em{
+  color:var(--impact-lilac)!important;
+  background:none!important;-webkit-text-fill-color:var(--impact-lilac)!important;
+  text-shadow:0 0 30px rgba(201,173,255,.24);
+}
+.workflow-heading .pin-title-wrap,.faq-heading .pin-title-wrap,
+.lead-form-heading .pin-title-wrap{min-height:88vh}
+.workflow-heading .pin-title-wrap>h2,.faq-heading .pin-title-wrap>h2,
+.lead-form-heading .pin-title-wrap>h3{top:30vh}
+.brand-full img{filter:drop-shadow(0 0 13px rgba(201,173,255,.22))}
+@media(max-width:760px){
+  .pin-title-wrap{min-height:88vh}
+  .pin-title-wrap>h1,.pin-title-wrap>h2,.pin-title-wrap>h3{top:25vh}
+  .workflow-heading .pin-title-wrap,.faq-heading .pin-title-wrap,
+  .lead-form-heading .pin-title-wrap{min-height:78vh}
+  .workflow-heading .pin-title-wrap>h2,.faq-heading .pin-title-wrap>h2,
+  .lead-form-heading .pin-title-wrap>h3{top:25vh}
+}
+@media(prefers-reduced-motion:reduce){
+  .pin-title-wrap{min-height:0!important}
+  .pin-title-wrap>h1,.pin-title-wrap>h2,.pin-title-wrap>h3{position:static!important}
+}
+
 </style>
 </head>
 <body>
@@ -945,7 +983,7 @@ main{background:transparent}
   <div class="workflow-heading reveal">
     <div>
       <div class="kicker">Do primeiro papo à publicação</div>
-      <h2>Um processo claro.<br><em>Sem complicação.</em></h2>
+      <div class="pin-title-wrap"><h2>Um processo claro.<br><em>Sem complicação.</em></h2></div>
     </div>
     <p>Cada projeto tem seu ritmo e suas necessidades. O caminho começa entendendo o que sua marca precisa — e evolui com decisões alinhadas em cada etapa.</p>
   </div>
@@ -979,7 +1017,7 @@ main{background:transparent}
 <section class="faq-section" id="duvidas">
   <div class="faq-heading reveal">
     <div class="kicker">Antes de começar</div>
-    <h2>Dúvidas que<br><em>podem surgir.</em></h2>
+    <div class="pin-title-wrap"><h2>Dúvidas que<br><em>podem surgir.</em></h2></div>
   </div>
   <div class="faq-list">
     <details class="faq-item reveal">
@@ -1006,7 +1044,7 @@ main{background:transparent}
 <div class="pin-title-wrap pin-contact"><h2 class="reveal">Sua ideia<br>merece <em>espaço.</em></h2></div>
 <div class="contact-bottom"><p>Tem um negócio, uma ideia ou um projeto para tirar do papel? Conte pra gente no formulário abaixo.</p></div>
 <form class="lead-form" id="leadForm">
-  <div class="lead-form-heading"><div class="kicker">Vamos conversar</div><h3>Conte um pouco<br>sobre sua <em>ideia.</em></h3><p>Preencha os campos e sua mensagem será preparada para enviar pelo WhatsApp.</p></div>
+  <div class="lead-form-heading"><div class="kicker">Vamos conversar</div><div class="pin-title-wrap"><h3>Conte um pouco<br>sobre sua <em>ideia.</em></h3></div><p>Preencha os campos e sua mensagem será preparada para enviar pelo WhatsApp.</p></div>
   <div class="lead-fields">
     <label>Seu nome<input name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required></label>
     <label>Seu WhatsApp ou e-mail<input name="retorno" type="text" autocomplete="email" placeholder="Por onde podemos responder?" required></label>
