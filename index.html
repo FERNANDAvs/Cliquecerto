@@ -1406,20 +1406,7 @@ header{
 </section>
 
 
-<section class="contracts-section" id="contratos">
-  <div class="contracts-heading reveal">
-    <div class="kicker">Biblioteca · Tecnologia e negócios digitais</div>
-    <div class="pin-title-wrap"><h2>Relações claras.<br><em>Projetos protegidos.</em></h2></div>
-    <p>Uma área dedicada a documentos e orientações para organizar contratações de serviços digitais, desenvolvimento e tecnologia.</p>
-  </div>
-  <div class="contracts-grid">
-    <a class="contract-card reveal" href="/contratos.html#prestacao"><span>01 / SERVIÇOS</span><h3>Prestação de serviços de TI</h3><p>Escopo, entregas, prazos, pagamentos, responsabilidades e encerramento.</p><b>Conhecer a categoria ↗</b></a>
-    <a class="contract-card reveal" href="/contratos.html#desenvolvimento"><span>02 / SOFTWARE</span><h3>Desenvolvimento de software</h3><p>Projetos sob medida, manutenção, evolução, aceite e propriedade intelectual.</p><b>Conhecer a categoria ↗</b></a>
-    <a class="contract-card reveal" href="/contratos.html#licenciamento"><span>03 / LICENÇAS</span><h3>Licenciamento e SaaS</h3><p>Licença de uso, assinaturas, hospedagem, disponibilidade e suporte.</p><b>Conhecer a categoria ↗</b></a>
-    <a class="contract-card reveal" href="/contratos.html#dados"><span>04 / DADOS</span><h3>Privacidade e confidencialidade</h3><p>Sigilo, tratamento de dados pessoais, segurança e responsabilidades.</p><b>Conhecer a categoria ↗</b></a>
-  </div>
-  <div class="contracts-bottom"><p>Modelos e materiais informativos serão disponibilizados com indicação de finalidade e necessidade de adaptação ao caso concreto.</p><a href="/contratos.html">Explorar biblioteca de contratos <span aria-hidden="true">↗</span></a></div>
-</section>
+
 \n<section class="contact" id="contato">
 <div class="kicker">Próximo projeto</div>
 <div class="pin-title-wrap pin-contact"><h2 class="reveal">Sua ideia<br>merece <em>espaço.</em></h2></div>
@@ -1429,7 +1416,7 @@ header{
   <div class="lead-fields">
     <label>Seu nome<input name="nome" type="text" autocomplete="name" placeholder="Seu nome" required></label>
     <label>Seu WhatsApp ou e-mail<input name="retorno" type="text" autocomplete="email" placeholder="Seu telefone ou e-mail" required></label>
-    <label>O que você precisa?<select name="projeto" required><option value="">Selecione uma opção</option><option>Quero criar um site</option><option>Quero reformular meu site</option><option>Tenho outro tipo de projeto</option><option>Quero informações sobre contratos e documentos</option><option>Quero tirar uma dúvida</option></select></label>
+    <label>O que você precisa?<select name="projeto" required><option value="">Selecione uma opção</option><option>Quero criar um site</option><option>Quero reformular meu site</option><option>Tenho outro tipo de projeto</option><option>Quero tirar uma dúvida</option></select></label>
     <label class="lead-message">Sua mensagem<textarea name="mensagem" rows="4" placeholder="Conte brevemente sobre seu projeto..." required></textarea></label>
     <button class="lead-submit" type="submit">Enviar pelo WhatsApp <span>↗</span></button>
     <small class="lead-privacy">Ao continuar, o WhatsApp será aberto com a mensagem preenchida para sua revisão. O envio só acontece quando você confirmar.</small>
@@ -1437,7 +1424,7 @@ header{
 </form>
 </section>
 </main>
-<footer class="site-footer"><span>© 2026 Clique Certo® · cliquecerto.dev.br · Todos os direitos reservados.</span><span>São Paulo, Brasil</span><nav aria-label="Links legais"><a href="/privacidade.html">Privacidade</a><a href="/privacidade.html#lgpd">LGPD</a><a href="/contratos.html">Contratos</a><a href="#top">Voltar ao topo ↑</a></nav></footer>
+<footer class="site-footer"><span>© 2026 Clique Certo® · cliquecerto.dev.br · Todos os direitos reservados.</span><span>São Paulo, Brasil</span><nav aria-label="Links legais"><a href="/privacidade.html">Privacidade</a><a href="/privacidade.html#lgpd">LGPD</a><a href="#top">Voltar ao topo ↑</a></nav></footer>
 
 <script>
 document.getElementById("leadForm")?.addEventListener("submit",function(event){
@@ -1527,24 +1514,7 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 
 
 
-<style id="contracts-section-style">
-.contracts-section{border-top:1px solid var(--line);background:linear-gradient(135deg,rgba(201,173,255,.045),transparent 55%)}
-.contracts-heading{max-width:900px;margin-bottom:54px}
-.contracts-heading h2{font-size:clamp(2.8rem,7vw,7rem);line-height:.94;letter-spacing:-.08em;font-weight:500;margin:20px 0}
-.contracts-heading h2 em{font-family:var(--serif);font-weight:400;color:var(--acid)}
-.contracts-heading>p{max-width:620px;color:#aeb0b9;font-size:clamp(16px,1.5vw,20px);line-height:1.65;margin-top:28px}
-.contracts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.contract-card{display:flex;flex-direction:column;min-height:230px;padding:26px;border:1px solid var(--line);background:rgba(255,255,255,.018);transition:transform .3s,border-color .3s,background .3s}
-.contract-card:hover{transform:translateY(-5px);border-color:rgba(201,173,255,.55);background:rgba(201,173,255,.045)}
-.contract-card>span{font:10px var(--mono);letter-spacing:.12em;color:var(--acid)}
-.contract-card h3{font-size:clamp(20px,2.5vw,29px);letter-spacing:-.05em;font-weight:500;margin:28px 0 9px}
-.contract-card p{color:#a5a7b0;font-size:14px;line-height:1.6;margin:0 0 22px;max-width:480px}
-.contract-card b{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d8caff;margin-top:auto}
-.contracts-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--line);padding-top:24px;margin-top:28px}
-.contracts-bottom p{max-width:480px;color:#9699a3;font-size:13px;line-height:1.6;margin:0}
-.contracts-bottom a{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--acid);padding-bottom:8px;color:var(--paper)}
-@media(max-width:760px){.contracts-grid{grid-template-columns:1fr}.contract-card{min-height:190px}.contracts-bottom{align-items:flex-start;flex-direction:column}}
-</style>
+
 \n
 <style id="brand-c-emergence">
 /* Dois C concêntricos, ponto lilás e ponteiro chegando de fora. */
