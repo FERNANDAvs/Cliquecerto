@@ -1005,6 +1005,146 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .concept-card:hover .concept-preview img{transform:none}
 }
 
+
+/* REFINAMENTO REVERSÍVEL — preserva a identidade original do Clique Certo */
+:root{
+  --bg:#09090f;
+  --panel:#11101a;
+  --acid:#b69aff;
+  --blue:#b69aff;
+  --line:rgba(205,190,255,.16);
+  --impact-lilac:#c9adff;
+}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{background:#09090f;color:#f1efe9}
+header{
+  height:78px;
+  background:linear-gradient(180deg,rgba(9,9,15,.88),rgba(9,9,15,.34));
+  border-bottom-color:rgba(205,190,255,.12);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.brand-full{width:clamp(155px,18vw,215px)}
+.brand-full img{max-height:52px;filter:drop-shadow(0 0 12px rgba(182,154,255,.18))}
+.nav-cta{border-color:rgba(205,190,255,.42);transition:background .25s,border-color .25s,transform .25s}
+.nav-cta:hover{background:rgba(182,154,255,.12);transform:translateY(-2px)}
+/* Hero minimalista: mantém a frase e o parallax, sem esculturas ou enfeites 3D */
+#orb,#space,.hero-art,.hero-orbit,.interface-card,.float-chip{display:none!important}
+.hero{
+  min-height:100svh!important;
+  padding:clamp(132px,17vh,178px) var(--pad) 42px!important;
+  background:radial-gradient(ellipse at 78% 44%,rgba(137,103,220,.17),transparent 42%),linear-gradient(115deg,#09090f 0%,#11101a 62%,#0b0a12 100%)!important;
+  overflow:clip!important;
+}
+.hero:before{opacity:.07!important}
+.hero:after{background:linear-gradient(90deg,rgba(9,9,15,.97),rgba(9,9,15,.68) 68%,rgba(9,9,15,.3))!important}
+.hero-layout{min-height:0!important;max-width:1220px}
+.hero-copyblock{max-width:980px!important;padding-top:0!important}
+.hero h1{font-size:clamp(3.8rem,10.4vw,9.4rem)!important;line-height:.91!important;max-width:1000px!important}
+.hero h1 .outline{
+  color:var(--impact-lilac)!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 0 32px rgba(201,173,255,.2)!important;
+}
+.hero .eyebrow,.kicker,.section-top .kicker{color:#c9adff!important}
+.hero .eyebrow:before{background:#c9adff!important}
+.hero-lead{max-width:490px;color:#c8c3d2}
+.hero-button{background:linear-gradient(105deg,#b69aff,#d4c2ff)!important;color:#171020!important;box-shadow:0 8px 30px rgba(182,154,255,.19)!important}
+.hero-button:hover{box-shadow:0 12px 38px rgba(182,154,255,.3)!important}
+.hero-bottom{margin-top:42px!important}
+/* Parallax mais curto e elegante: as frases continuam acompanhando a rolagem */
+.pin-title-wrap{min-height:72vh!important}
+.pin-title-wrap>h1,.pin-title-wrap>h2,.pin-title-wrap>h3{top:27vh!important}
+.pin-hero{min-height:66vh!important}
+.services .section-top{min-height:72vh!important}
+.manifesto-copy .pin-title-wrap,.studio-scene-copy .pin-title-wrap{min-height:70vh!important}
+.studio-scene-copy .pin-title-wrap>h3{top:27vh!important}
+.pin-contact{min-height:72vh!important}
+.workflow-heading .pin-title-wrap,.faq-heading .pin-title-wrap,.lead-form-heading .pin-title-wrap{min-height:68vh!important}
+/* Portfólio: destaque para os trabalhos, com entrada lateral suave e sem rotação 3D */
+.services{background:linear-gradient(180deg,#0c0b13 0%,#100e18 100%)!important}
+.concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(22px,3.5vw,52px);row-gap:64px}
+.concept-card{display:block;min-width:0;color:#f1efe9}
+.concept-phrase{display:block;margin:0 0 14px;color:#ded4f3;font-size:clamp(15px,1.4vw,19px);line-height:1.45;transition:color .25s}
+.concept-preview{
+  aspect-ratio:1.48/1;
+  min-height:0;
+  border:1px solid rgba(190,168,255,.2);
+  border-radius:8px;
+  background:#171321;
+  box-shadow:0 18px 42px rgba(0,0,0,.22);
+  isolation:isolate;
+}
+.concept-preview img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}
+.concept-card:hover .concept-preview img{transform:scale(1.035);filter:saturate(1.04) brightness(.96)}
+.concept-card:hover .concept-phrase{color:#c9adff}
+.concept-label{z-index:2}
+.concept-arrow{background:rgba(9,9,15,.62);border-color:rgba(205,190,255,.55);color:#f1efe9;transition:background .25s,color .25s,transform .25s}
+.concept-card:hover .concept-arrow{background:#b69aff;color:#171020;border-color:#b69aff}
+.concept-caption{display:block;margin-top:14px;color:#b5aec3;font-size:12px;line-height:1.6}
+.project-detail{margin-top:12px;padding-top:4px}
+.project-detail>span{grid-template-columns:90px minmax(0,1fr);border-top-color:rgba(190,168,255,.14);color:#c5bfd0;font-size:12px}
+.project-detail b{color:#c9adff}
+.concept-card.reveal{opacity:0;transform:translateX(-34px);filter:none;backface-visibility:visible;will-change:transform,opacity}
+.concept-card.reveal.visible{animation:cc-project-in .78s cubic-bezier(.2,.7,.2,1) both!important}
+.concept-card.reveal:nth-child(1){animation-delay:.02s!important}
+.concept-card.reveal:nth-child(2){animation-delay:.16s!important}
+.concept-card.reveal:nth-child(3){animation-delay:.30s!important}
+.concept-card.reveal:nth-child(4){animation-delay:.44s!important}
+@keyframes cc-project-in{
+  from{opacity:0;transform:translateX(-34px)}
+  to{opacity:1;transform:translateX(0)}
+}
+/* Estúdio e contato: fundos discretos, leitura clara e continuidade visual */
+.studio-scene{min-height:100vh!important;max-height:none}
+.studio-scene-inner{min-height:100vh!important}
+.studio-scene-copy{min-height:76vh!important}
+.studio-scene-copy .pin-title-wrap{min-height:68vh!important}
+.studio-scene-copy .pin-title-wrap>h3{top:27vh!important}
+.contact{
+  background:radial-gradient(ellipse at 82% 18%,rgba(182,154,255,.14),transparent 42%),#11101a!important;
+  color:#f1efe9!important;
+}
+.contact h2 em,.lead-form-heading h3 em{color:#c9adff!important;-webkit-text-fill-color:#c9adff!important}
+.lead-form{background:rgba(9,9,15,.48)!important;border-color:rgba(205,190,255,.2)!important}
+.lead-fields input:focus,.lead-fields select:focus,.lead-fields textarea:focus{border-color:#b69aff!important}
+.lead-submit{background:#b69aff!important;color:#171020!important}
+.lead-submit:hover{background:#d4c2ff!important}
+.site-footer{border-top:1px solid rgba(205,190,255,.12)}
+/* Responsivo: conteúdo primeiro, animação mais leve e botões confortáveis */
+@media(max-width:760px){
+  header{height:70px}
+  .brand-full{width:clamp(128px,37vw,164px)}
+  .hero{min-height:88svh!important;padding:118px var(--pad) 32px!important}
+  .hero h1{font-size:clamp(3.1rem,13.5vw,5.7rem)!important;line-height:.94!important}
+  .hero-lead{max-width:35ch}
+  .pin-title-wrap{min-height:62vh!important}
+  .pin-title-wrap>h1,.pin-title-wrap>h2,.pin-title-wrap>h3{top:23vh!important}
+  .pin-hero{min-height:60vh!important}
+  .services .section-top{min-height:62vh!important}
+  .manifesto-copy .pin-title-wrap,.studio-scene-copy .pin-title-wrap{min-height:60vh!important}
+  .studio-scene-copy .pin-title-wrap>h3{top:23vh!important}
+  .pin-contact{min-height:62vh!important}
+  .workflow-heading .pin-title-wrap,.faq-heading .pin-title-wrap,.lead-form-heading .pin-title-wrap{min-height:58vh!important}
+  .concept-grid{grid-template-columns:minmax(0,1fr);row-gap:42px}
+  .concept-preview{aspect-ratio:1.18/1}
+  .concept-card.reveal{transform:translateX(-22px)}
+  .concept-card.reveal.visible{animation-duration:.65s!important}
+  .concept-card.reveal:nth-child(n){animation-delay:0s!important}
+  .project-detail>span{grid-template-columns:82px minmax(0,1fr)}
+  .studio-scene,.studio-scene-inner{min-height:0!important}
+  .studio-scene-copy{min-height:62vh!important}
+  .contact{padding-top:78px;padding-bottom:78px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .concept-card.reveal,.concept-card.reveal.visible{opacity:1!important;transform:none!important;animation:none!important}
+  .concept-preview img{transition:none!important}
+  .pin-title-wrap{min-height:0!important}
+  .pin-title-wrap>h1,.pin-title-wrap>h2,.pin-title-wrap>h3{position:static!important}
+  .hero{min-height:100svh!important}
+}
+
 </style>
 </head>
 <body>
