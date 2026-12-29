@@ -941,6 +941,70 @@ main{background:transparent}
 .project-detail b{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#aebcff}
 .concept-card:hover .project-detail>span{border-top-color:rgba(174,188,255,.28)}
 @media(max-width:760px){.project-detail{margin-top:16px}.project-detail>span{grid-template-columns:82px 1fr;gap:10px;font-size:12px}}
+
+/* Refinamento Clique Certo — identidade violeta, foco no portfólio e performance */
+:root{--acid:#b69aff;--blue:#b69aff;--line:rgba(205,190,255,.16)}
+html{scroll-padding-top:96px}
+header{position:absolute}
+.brand img{max-height:38px;width:auto}
+.hero{min-height:100svh;padding-top:clamp(145px,18vh,190px);background:radial-gradient(ellipse at 78% 42%,rgba(137,103,220,.19),transparent 42%),linear-gradient(115deg,#090a0f 0%,#11101b 62%,#0b0a12 100%)}
+.hero:before{opacity:.1;background-image:linear-gradient(rgba(190,168,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(190,168,255,.12) 1px,transparent 1px)}
+.hero:after{background:linear-gradient(90deg,rgba(9,10,15,.96),rgba(9,10,15,.62) 65%,rgba(9,10,15,.3))}
+.hero-layout{min-height:0}
+.hero-copyblock{max-width:960px;padding-top:0}
+.hero h1{max-width:1000px;font-size:clamp(4rem,11vw,10rem);line-height:.9}
+.hero h1 .outline{-webkit-text-stroke:1.5px #c2aaff;text-shadow:0 0 30px rgba(182,154,255,.16)}
+.hero .eyebrow,.kicker,.section-top .kicker{color:#c2aaff}
+.hero .eyebrow:before{background:#c2aaff}
+.hero-lead{max-width:510px;color:#c4c0d0}
+.hero-lead strong{color:#fff}
+.hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px}
+.hero-button{background:linear-gradient(105deg,#b69aff,#d2bdff)!important;color:#171020!important;box-shadow:0 8px 34px rgba(182,154,255,.2)!important}
+.hero-button:hover{box-shadow:0 12px 42px rgba(182,154,255,.34)!important}
+.hero-secondary{color:#e3dcf5;border-color:rgba(205,190,255,.55)}
+.hero-bottom{margin-top:64px}
+.nav-cta{border-color:rgba(205,190,255,.4)}
+.nav-cta:hover{border-color:#b69aff;color:#d8c9ff}
+.services{background:#0c0c12}
+.services .section-top h2 em{color:#b69aff}
+.concept-grid{column-gap:clamp(22px,3.5vw,52px);row-gap:76px}
+.concept-card{outline-offset:8px}
+.concept-phrase{color:#d9cfff;max-width:560px}
+.concept-preview{border:1px solid rgba(190,168,255,.22);border-radius:5px;background:#171321}
+.concept-preview img{will-change:transform}
+.concept-card:hover .concept-phrase{color:#b69aff}
+.concept-card:hover .concept-arrow{background:#b69aff;color:#171020;border-color:#b69aff}
+.concept-caption{color:#aaa3ba}
+.project-detail{border-top-color:rgba(190,168,255,.17)}
+.project-detail b{color:#c2aaff}
+.manifesto h2 em,.studio-scene-copy h3 em,.workflow-heading h2 em,.faq-heading h2 em{color:#b69aff}
+.contact{background:#171321;color:#f2edf9}
+.contact .kicker{color:#c2aaff}
+.contact h2 em{color:#c2aaff}
+.contact-bottom{border-color:rgba(205,190,255,.25)}
+.contact-bottom p{color:#c9c2d5}
+.lead-form{border-color:rgba(205,190,255,.22)}
+.lead-form .kicker{color:#c2aaff}
+.lead-submit{background:#b69aff;color:#171020}
+.lead-submit:hover{background:#d2bdff}
+.lead-privacy{color:#aaa3ba}
+.site-footer nav a:hover,footer a:hover{color:#c2aaff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #b69aff;outline-offset:4px}
+@media(max-width:760px){
+ .hero{min-height:88svh;padding:128px var(--pad) 38px}
+ .hero h1{font-size:clamp(3.7rem,15vw,6.8rem);max-width:100%}
+ .hero-copyblock{padding-top:12px}
+ .hero-bottom{margin-top:44px}
+ .hero-actions{gap:16px;margin-top:24px}
+ .hero-button{padding:14px 17px}
+ .concept-grid{row-gap:48px}
+ .contact{padding-top:86px;padding-bottom:86px}
+}
+@media(prefers-reduced-motion:reduce){
+ .concept-preview img{transition:none}
+ .concept-card:hover .concept-preview img{transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -951,14 +1015,13 @@ main{background:transparent}
 </header>
 <main id="top">
 <section class="hero">
-<canvas id="space" aria-hidden="true"></canvas>
-<div id="orb" aria-hidden="true"></div>
+
 <div class="hero-layout">
 <div class="hero-copyblock">
 <div class="eyebrow">Estúdio digital independente · São Paulo, BR</div>
 <div class="pin-title-wrap pin-hero"><h1>Seu negócio<br><span class="outline">merece</span> destaque.</h1></div>
 <p class="hero-lead">Criamos <strong>sites que impressionam e funcionam</strong> — com design, tecnologia e experiências que fazem sua marca ser lembrada.</p>
-
+<div class="hero-actions"><a class="hero-button" href="#servicos">Explore os projetos <span aria-hidden="true">↘</span></a><a class="hero-secondary" href="#contato">Vamos conversar</a></div>
 </div>
 
 </div>
@@ -969,7 +1032,7 @@ main{background:transparent}
 <div class="section-top reveal"><div class="pin-title-wrap"><h2>Do conceito<br>ao <em>clique.</em></h2></div></div>
 <div class="concept-grid">
 
-<a class="concept-card reveal" href="https://fernandavs.github.io/Restaurante-japon-s-/" target="_blank" rel="noopener noreferrer"><span class="concept-phrase">“Uma experiência que abre o apetite.”</span><div class="concept-preview"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=1200&q=85" alt="Prévia do site Sakura, restaurante japonês" loading="lazy"><span class="concept-label">Sakura — Restaurante Japonês</span><span class="concept-arrow">↗</span></div><span class="concept-caption">Gastronomia · Cardápio visual e experiência de pedido</span><span class="project-detail"><span><b>Objetivo</b>Apresentar o restaurante e deixar o cardápio mais convidativo.</span><span><b>Direção</b>Fotografia em destaque, leitura organizada e navegação visual.</span><span><b>Experiência</b>Uma jornada simples para conhecer opções e avançar ao pedido.</span></span></a>
+<a class="concept-card reveal" href="https://fernandavs.github.io/Restaurante-japon-s-/" target="_blank" rel="noopener noreferrer"><span class="concept-phrase">“Uma experiência que abre o apetite.”</span><div class="concept-preview"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=1200&q=85" alt="Prévia do site Sakura, restaurante japonês" loading="eager" fetchpriority="high" decoding="async"><span class="concept-label">Sakura — Restaurante Japonês</span><span class="concept-arrow">↗</span></div><span class="concept-caption">Gastronomia · Cardápio visual e experiência de pedido</span><span class="project-detail"><span><b>Objetivo</b>Apresentar o restaurante e deixar o cardápio mais convidativo.</span><span><b>Direção</b>Fotografia em destaque, leitura organizada e navegação visual.</span><span><b>Experiência</b>Uma jornada simples para conhecer opções e avançar ao pedido.</span></span></a>
 <a class="concept-card reveal" href="/hamburguer/" target="_blank" rel="noopener noreferrer"><span class="concept-phrase">“Impacto visual que dá vontade de clicar.”</span><div class="concept-preview"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=1200&q=85" alt="Prévia do site Brasa Burger" loading="lazy"><span class="concept-label">Brasa Burger</span><span class="concept-arrow">↗</span></div><span class="concept-caption">Food & brand · Movimento, 3D e interação</span><span class="project-detail"><span><b>Objetivo</b>Dar personalidade à marca e destacar seus produtos.</span><span><b>Direção</b>Visual expressivo, contraste e elementos de movimento.</span><span><b>Experiência</b>Apresentação direta, com foco no desejo de explorar o cardápio.</span></span></a>
 <a class="concept-card reveal" href="https://fernandavs.github.io/barbearia/" target="_blank" rel="noopener noreferrer"><span class="concept-phrase">“Estilo que transforma presença em identidade.”</span><div class="concept-preview"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=85" alt="Prévia do site Barbearia Dom Bigode" loading="lazy"><span class="concept-label">Barbearia Dom Bigode</span><span class="concept-arrow">↗</span></div><span class="concept-caption">Serviços · Apresentação e agendamento</span><span class="project-detail"><span><b>Objetivo</b>Comunicar estilo, serviços e identidade da barbearia.</span><span><b>Direção</b>Atmosfera visual própria e hierarquia clara de informações.</span><span><b>Experiência</b>Conteúdo organizado para facilitar a descoberta dos serviços.</span></span></a>
 <a class="concept-card reveal" href="https://pizzaria-api-8.onrender.com/" target="_blank" rel="noopener noreferrer"><span class="concept-phrase">“Da escolha ao pedido, tudo conectado.”</span><div class="concept-preview"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=1200&q=85" alt="Prévia do sistema de pedidos online" loading="lazy"><span class="concept-label">Sistema de pedidos</span><span class="concept-arrow">↗</span></div><span class="concept-caption">Food tech · Aplicação web e fluxo de pedidos</span><span class="project-detail"><span><b>Objetivo</b>Organizar a escolha de produtos em uma experiência digital.</span><span><b>Direção</b>Interface funcional, com etapas e informações bem distribuídas.</span><span><b>Experiência</b>Fluxo de navegação pensado para acompanhar a jornada do pedido.</span></span></a>
@@ -1080,43 +1143,7 @@ document.getElementById("leadForm")?.addEventListener("submit",function(event){
   window.open("https://wa.me/5511912461373?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
 });
 </script>
-<script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js";
-const host=document.querySelector("#orb");
-try{
- const scene=new THREE.Scene();
- const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,0,7.3);
- const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"high-performance"});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setClearColor(0x000000,0);host.appendChild(renderer.domElement);
- const globe=new THREE.Group();globe.position.set(1.55,0,0);scene.add(globe);
- const R=1.78;
- const sphere=new THREE.Mesh(new THREE.SphereGeometry(R,72,56),new THREE.MeshPhysicalMaterial({color:0x071d3a,metalness:.48,roughness:.3,transparent:true,opacity:.82,clearcoat:1,clearcoatRoughness:.12}));
- globe.add(sphere);
- const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(R*1.045,64,48),new THREE.MeshBasicMaterial({color:0x36cfff,side:THREE.BackSide,transparent:true,opacity:.12}));globe.add(atmosphere);
- const wireMat=new THREE.LineBasicMaterial({color:0x35cfff,transparent:true,opacity:.38});
- const makeLine=(pts,mat,parent=globe)=>{const g=new THREE.BufferGeometry().setFromPoints(pts);const l=new THREE.Line(g,mat);parent.add(l);return l};
- // Latitude and longitude network
- for(let lat=-75;lat<=75;lat+=15){const a=lat*Math.PI/180,pts=[];for(let j=0;j<=180;j++){const lon=j/180*Math.PI*2;pts.push(new THREE.Vector3(R*1.006*Math.cos(a)*Math.cos(lon),R*1.006*Math.sin(a),R*1.006*Math.cos(a)*Math.sin(lon)))}makeLine(pts,wireMat)}
- for(let lon=0;lon<180;lon+=15){const a=lon*Math.PI/180,pts=[];for(let j=0;j<=120;j++){const lat=(j/120-.5)*Math.PI;pts.push(new THREE.Vector3(R*1.006*Math.cos(lat)*Math.cos(a),R*1.006*Math.sin(lat),R*1.006*Math.cos(lat)*Math.sin(a)))}makeLine(pts,wireMat)}
- const coords=[[-58,-34],[-74,40],[-3,52],[13,52],[31,30],[77,28],[103,1],[121,31],[139,36],[151,-34],[18,-34],[-46,-23],[-99,19],[-122,37],[2,48],[28,-26]];
- const toVec=([lon,lat],r=R*1.018)=>{const a=lon*Math.PI/180,b=lat*Math.PI/180;return new THREE.Vector3(r*Math.cos(b)*Math.cos(a),r*Math.sin(b),r*Math.cos(b)*Math.sin(a))};
- const nodes=coords.map((c,i)=>{const p=toVec(c, R*1.025);const n=new THREE.Mesh(new THREE.SphereGeometry(i%4===0?.055:.035,16,12),new THREE.MeshBasicMaterial({color:i%3===0?0xff65d5:0x67edff}));n.position.copy(p);globe.add(n);const halo=new THREE.Mesh(new THREE.SphereGeometry(i%4===0?.105:.075,12,10),new THREE.MeshBasicMaterial({color:0x48dfff,transparent:true,opacity:.13}));halo.position.copy(p);globe.add(halo);return p});
- const arcMat=new THREE.LineBasicMaterial({color:0x8b83ff,transparent:true,opacity:.78});
- const arcs=[];
- const links=[[0,1],[0,11],[1,12],[12,13],[13,2],[2,14],[14,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,15],[15,4],[3,5],[2,12],[6,8],[0,10],[11,12]];
- links.forEach(([a,b],i)=>{const p1=nodes[a],p2=nodes[b],mid=p1.clone().add(p2).multiplyScalar(.5).normalize().multiplyScalar(R*(1.22+(i%3)*.09));const curve=new THREE.QuadraticBezierCurve3(p1,mid,p2);const pts=curve.getPoints(64);makeLine(pts,arcMat);const bead=new THREE.Mesh(new THREE.SphereGeometry(.035,12,10),new THREE.MeshBasicMaterial({color:0xff71dc}));globe.add(bead);arcs.push({curve,bead,offset:(i/links.length)})});
- const ringMat=new THREE.MeshBasicMaterial({color:0xff66d6,transparent:true,opacity:.55});
- const ring=new THREE.Mesh(new THREE.TorusGeometry(R*1.34,.012,8,220),ringMat);ring.rotation.set(1.18,.35,-.25);globe.add(ring);
- const ring2=new THREE.Mesh(new THREE.TorusGeometry(R*1.48,.007,8,220),new THREE.MeshBasicMaterial({color:0x55dfff,transparent:true,opacity:.38}));ring2.rotation.set(.4,1.1,.3);globe.add(ring2);
- const starGeo=new THREE.BufferGeometry(),starCount=1000,starPos=new Float32Array(starCount*3);for(let i=0;i<starCount;i++){const a=Math.random()*Math.PI*2,z=Math.random()*2-1,r=3+Math.random()*3.5,q=Math.sqrt(1-z*z);starPos[i*3]=r*q*Math.cos(a);starPos[i*3+1]=r*z;starPos[i*3+2]=r*q*Math.sin(a)}starGeo.setAttribute("position",new THREE.BufferAttribute(starPos,3));scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x9ebcff,size:.014,transparent:true,opacity:.72})));
- scene.add(new THREE.AmbientLight(0x9bbcff,1.4));const key=new THREE.PointLight(0x39dfff,32);key.position.set(3,2,4);scene.add(key);const pink=new THREE.PointLight(0xd45bff,28);pink.position.set(-3,-1,3);scene.add(pink);const blue=new THREE.PointLight(0x5b78ff,22);blue.position.set(1,-3,-2);scene.add(blue);
- const pointer={x:0,y:0};host.parentElement.addEventListener("pointermove",e=>{const r=host.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width-.5;pointer.y=(e.clientY-r.top)/r.height-.5},{passive:true});
- const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};addEventListener("resize",resize);resize();
- const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;let t=0;
- function animate(){requestAnimationFrame(animate);if(!reduced)t+=.008;globe.rotation.y=t*.16+pointer.x*.3;globe.rotation.x=pointer.y*.22+Math.sin(t*.4)*.035;ring.rotation.z+=reduced?0:.0018;ring2.rotation.y+=reduced?0:-.0011;arcs.forEach((a)=>{const u=(t*.16+a.offset)%1;a.bead.position.copy(a.curve.getPoint(u))});renderer.render(scene,camera)}
- animate();
-}catch(e){host.style.display="none";console.warn("Globo 3D indisponível",e)}
-</script>
+
 <script>
 (()=>{'use strict';
 const progress=document.querySelector('#progress');
@@ -1124,10 +1151,7 @@ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;pr
 addEventListener('scroll',update,{passive:true});update();
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-const canvas=document.querySelector('#space'),ctx=canvas.getContext('2d');let w,h,pts=[],raf,mouse={x:.5,y:.5};
-function resize(){const d=Math.min(devicePixelRatio||1,1.7);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);pts=Array.from({length:Math.min(105,Math.floor(w*h/10500))},()=>({x:Math.random()*w,y:Math.random()*h,z:Math.random()*.8+.2,r:Math.random()*1.3+.25,a:Math.random()*.5+.12}))}
-function draw(){ctx.clearRect(0,0,w,h);const mx=(mouse.x-.5)*22,my=(mouse.y-.5)*18;for(const p of pts){p.y-=.08*p.z;if(p.y<0)p.y=h;const x=p.x+mx*p.z,y=p.y+my*p.z;ctx.beginPath();ctx.arc(x,y,p.r*p.z,0,Math.PI*2);ctx.fillStyle='rgba(214,255,95,'+p.a+')';ctx.fill()}raf=requestAnimationFrame(draw)}
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){resize();draw();addEventListener('resize',resize);canvas.parentElement.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width;mouse.y=(e.clientY-r.top)/r.height},{passive:true})}
+// Partículas de fundo removidas para priorizar carregamento e foco no conteúdo.
 document.querySelectorAll('.project').forEach(card=>{card.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||innerWidth<760)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.querySelector('.project-visual').style.transform='perspective(1000px) rotateX('+(-y*4)+'deg) rotateY('+(x*4)+'deg) translateY(-5px)' });card.addEventListener('pointerleave',()=>card.querySelector('.project-visual').style.transform='')});
 })();
 </script>
