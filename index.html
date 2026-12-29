@@ -1226,8 +1226,8 @@ header{
 @media(prefers-reduced-motion:reduce){.hero-cursor-pointer,.hero-cursor-target,.hero-cursor-glow,.hero-cursor-logo{animation:none}.hero-cursor-logo{opacity:.9;transform:translate(-50%,-50%) scale(.72)}}
 </style>
 <style>
-/* SUPORTE CONTÍNUO — continuidade depois da publicação */
-.support-section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 48%,rgba(182,154,255,.12),transparent 34%),linear-gradient(125deg,#0b0a11 0%,#11101b 58%,#0b0a12 100%);border-top:1px solid rgba(201,173,255,.14);border-bottom:1px solid rgba(201,173,255,.14)}
+/* SUPORTE CONTÍNUO — integrado ao fundo e ao parallax global */
+.support-section{position:relative;overflow:visible;background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .support-section:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(201,173,255,.035) 52%,transparent 78%);transform:translateX(-35%);animation:supportSheen 12s ease-in-out infinite alternate}
 .support-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(36px,8vw,120px);max-width:1440px;margin:0 auto}
 .support-heading .kicker{color:#c9adff}
@@ -1242,6 +1242,24 @@ header{
 @keyframes supportSheen{to{transform:translateX(35%);opacity:.55}}
 @media(max-width:760px){.support-inner{grid-template-columns:1fr;gap:25px}.support-heading h2{font-size:clamp(2.8rem,12vw,4.5rem)}.support-content{padding-top:0}.support-copy{font-size:16px;margin-bottom:25px}.support-signoff{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.support-section:before{animation:none}}
+/* CONTINUIDADE VISUAL — suporte no mesmo sistema do site */
+.support-section:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 78% 42%,rgba(201,173,255,.055),transparent 42%);opacity:.8}
+.support-inner{align-items:start;position:relative}
+.support-heading .pin-title-wrap{min-height:100vh}
+.support-heading .pin-title-wrap>h2{position:sticky;top:30vh;width:fit-content;max-width:100%;z-index:4}
+.support-heading h2 em{color:var(--impact-lilac)!important;-webkit-text-fill-color:var(--impact-lilac)!important;text-shadow:0 0 30px rgba(201,173,255,.24)}
+.support-content{padding-top:30vh}
+.support-foot{border-color:var(--line)}
+.support-mark{border-color:rgba(201,173,255,.3);color:var(--impact-lilac)}
+.support-foot p{color:#d5d6dc}
+.support-signoff{color:var(--impact-lilac)}
+@media(max-width:760px){
+ .support-inner{grid-template-columns:1fr;gap:0}
+ .support-heading .pin-title-wrap{min-height:82vh}
+ .support-heading .pin-title-wrap>h2{top:25vh}
+ .support-content{padding-top:0}
+}
+@media(prefers-reduced-motion:reduce){.support-heading .pin-title-wrap{min-height:0}.support-heading .pin-title-wrap>h2{position:static}}
 </style>
 </head>
 <body>
@@ -1370,7 +1388,7 @@ header{
   <div class="support-inner">
     <div class="support-heading reveal">
       <div class="kicker">SUPORTE CONTÍNUO · CLIQUE CERTO</div>
-      <div class="pin-title-wrap"><h2>Precisou?<br>A gente continua <em>por perto.</em></h2></div>
+      <div class="pin-title-wrap"><h2>Precisou?<br>Continuamos <em>por perto.</em></h2></div>
     </div>
     <div class="support-content reveal">
       <p class="support-copy">Seu projeto merece atenção mesmo depois de publicado. Conte com nosso suporte para solicitar ajuda, esclarecer dúvidas e manter tudo funcionando como deve.</p>
