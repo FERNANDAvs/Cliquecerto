@@ -1374,6 +1374,81 @@ footer{border-top:1px solid rgba(205,153,255,.16);background:#08050d}
 }
 </style>
 
+
+<style id="clique-certo-portfolio-3d">
+/* PORTFÓLIO EM VITRINE 3D — continuidade da campanha Clique Certo */
+.services{
+ position:relative!important;isolation:isolate;
+ background:
+ radial-gradient(ellipse at 82% 18%,rgba(157,65,255,.20),transparent 34%),
+ radial-gradient(ellipse at 12% 74%,rgba(105,42,175,.13),transparent 32%),
+ linear-gradient(155deg,#08050d 0%,#13091d 48%,#09060f 100%)!important;
+ color:#f7f2ff!important;
+}
+.services:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.28;
+ background-image:linear-gradient(rgba(207,160,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(207,160,255,.055) 1px,transparent 1px);
+ background-size:54px 54px;mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+}
+.services .section-top{align-items:flex-start}
+.services .section-top h2{color:#fbf7ff;text-shadow:0 8px 38px rgba(0,0,0,.45)}
+.services .section-count{border:1px solid rgba(204,145,255,.35);border-radius:999px;padding:10px 14px;background:rgba(42,17,62,.48);color:#d7a7ff!important}
+.services .portfolio-intro{max-width:720px;color:#c8bbd4;font-size:clamp(15px,1.35vw,18px);line-height:1.85}
+.services .portfolio-origin{color:#bbaecb}
+.services .concept-grid{perspective:1400px;column-gap:clamp(28px,4vw,64px);row-gap:clamp(58px,7vw,100px)}
+.services .concept-card{
+ position:relative;padding:clamp(12px,1.3vw,18px);border:1px solid rgba(203,145,255,.22)!important;border-radius:18px;
+ background:linear-gradient(145deg,rgba(35,17,49,.92),rgba(10,7,16,.96) 58%)!important;
+ box-shadow:0 24px 70px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.055)!important;
+ transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s;
+}
+.services .concept-card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(203,145,255,.12),transparent 27%,transparent 72%,rgba(133,53,211,.1));opacity:.7}
+.services .concept-card:hover{transform:translateY(-9px) rotateX(1.2deg);border-color:rgba(211,157,255,.62)!important;box-shadow:0 36px 90px rgba(96,31,145,.27),0 18px 45px rgba(0,0,0,.4)!important}
+.services .concept-phrase{color:#eadbfa;font-size:clamp(16px,1.5vw,20px);font-style:italic}
+.services .concept-preview{
+ position:relative;overflow:visible!important;aspect-ratio:1.52/1;min-height:0;margin:0 auto 16px;
+ padding:7px 7px 10px;border:1px solid rgba(216,174,255,.6)!important;border-radius:13px 13px 8px 8px!important;
+ background:linear-gradient(145deg,#39234b,#100a17 45%,#24132f)!important;
+ box-shadow:0 16px 34px rgba(0,0,0,.42),0 0 28px rgba(165,73,255,.13)!important;
+ transform:translateZ(18px);isolation:isolate;
+}
+.services .concept-preview:after{
+ content:"";position:absolute;left:-4%;right:-4%;bottom:-13px;height:13px;border-radius:0 0 9px 9px;
+ background:linear-gradient(180deg,#b58acb,#4b315d 45%,#170e20);
+ border:1px solid rgba(220,181,255,.48);box-shadow:0 10px 18px rgba(0,0,0,.4);
+}
+.services .concept-preview img{width:100%;height:100%;object-fit:cover;border-radius:7px!important;filter:brightness(.88) saturate(.92);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}
+.services .concept-card:hover .concept-preview img{transform:scale(1.025);filter:brightness(1.04) saturate(1.08)}
+.services .concept-label{left:18px;bottom:17px;padding:8px 11px;border:1px solid rgba(220,178,255,.35);border-radius:7px;background:rgba(9,5,14,.76);backdrop-filter:blur(12px);color:#fff}
+.services .concept-arrow{right:14px;top:14px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(9,5,14,.72)!important;border:1px solid rgba(219,176,255,.65)!important;color:#f4e7ff!important}
+.services .concept-caption{color:#c4b5d2;font-size:12px}
+.services .project-detail>span{border-top-color:rgba(201,145,255,.18);color:#c9bed4}
+.services .project-detail b{color:#d6a3ff}
+.services .concept-open{color:#e2c4ff}
+.services .concept-open span{display:inline-grid;place-items:center;width:27px;height:27px;margin-left:8px;border:1px solid rgba(205,145,255,.48);border-radius:50%;transition:transform .3s,background .3s}
+.services .concept-card:hover .concept-open span{transform:translate(3px,-3px);background:#a84bed}
+.brasa-sequence{background:radial-gradient(ellipse at 50% 50%,rgba(137,51,207,.16),transparent 55%)!important}
+#studioScene.studio-scene{border:1px solid rgba(202,145,255,.4)!important;box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 48px rgba(139,47,206,.16)!important}
+.faq-section{background:linear-gradient(145deg,#0d0713,#140a1e 55%,#09060f)!important;border-top:1px solid rgba(205,153,255,.16)}
+.faq-item{border-color:rgba(202,145,255,.22)!important;background:rgba(30,14,43,.35);border-radius:12px;padding:0 16px;transition:border-color .25s,background .25s}
+.faq-item:hover{border-color:rgba(211,158,255,.55)!important;background:rgba(48,21,67,.48)}
+.support-section{background:radial-gradient(ellipse at 82% 42%,rgba(156,61,225,.14),transparent 40%),#0a0610!important}
+#contato.contact{border-top:1px solid rgba(205,153,255,.22)!important;box-shadow:inset 0 30px 80px rgba(0,0,0,.22)}
+#contato .contact-link,#contato .lead-submit{box-shadow:0 10px 30px rgba(143,54,209,.16)}
+@media(max-width:760px){
+ .services .section-count{margin-top:8px}
+ .services .concept-grid{grid-template-columns:1fr;row-gap:48px}
+ .services .concept-card{padding:12px;border-radius:15px}
+ .services .concept-preview{aspect-ratio:1.38/1}
+ .services .concept-card:hover{transform:none}
+ .services .concept-label{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .services .concept-card,.services .concept-preview img,.services .concept-open span{transition:none!important}
+ .services .concept-card:hover{transform:none}
+}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
