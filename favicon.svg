@@ -1,7 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title"><title>Clique Certo</title><defs>
-<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#aeb8ff"/></linearGradient>
-<linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8b72ff"/><stop offset=".55" stop-color="#c9adff"/><stop offset="1" stop-color="#72e2ff"/></linearGradient>
-<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs><rect width="512" height="512" rx="112" fill="#090a0d"/><path d="M354 118a150 150 0 1 0 10 244l-43-43a90 90 0 1 1-10-151z" fill="url(#s)"/>
-<path d="M215 305l78-78m-3 2h-34m34 0v34" fill="none" stroke="url(#g)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
-<circle cx="203" cy="317" r="15" fill="#c9adff" stroke="#fff" stroke-width="5" filter="url(#glow)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title>Clique Certo</title>
+<defs>
+<linearGradient id="violet" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#7042e8"/><stop offset=".55" stop-color="#bd83ff"/><stop offset="1" stop-color="#f0caff"/></linearGradient>
+<linearGradient id="white" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9adff"/></linearGradient>
+<filter id="glow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="#090a0d"/>
+<path d="M365 54a104 104 0 1 0 0 174l-28-31a65 65 0 1 1 0-112z" fill="url(#violet)" filter="url(#glow)"/>
+<path d="M327 91a66 66 0 1 0 0 100l-19-21a39 39 0 1 1 0-58z" fill="none" stroke="#e5c8ff" stroke-width="12" stroke-linejoin="round"/>
+<path d="M250 172l94-94m-3 3h-40m40 0v40" fill="none" stroke="url(#white)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+<circle cx="248" cy="174" r="12" fill="#fff" filter="url(#glow)"/>
+</svg>
