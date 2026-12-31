@@ -2051,5 +2051,18 @@ body .hero .hero-copyblock{position:relative!important;z-index:2!important}
  addEventListener('scroll',request,{passive:true});addEventListener('resize',request);update();
 })();
 </script>
+
+<style id="hero-single-image-no-flash">
+/* O topo usa apenas a imagem real do HTML. Remove qualquer camada antiga por trás dela. */
+html body #studioFixedBg,
+html body #orb,
+html body #space,
+html body .hero-cursor-scene { display:none!important; visibility:hidden!important; opacity:0!important; }
+html body .hero::before,
+html body .hero::after { content:none!important; display:none!important; background:none!important; animation:none!important; transition:none!important; }
+html body .hero,
+html body .hero>.hero-bg-image { animation:none!important; transition:none!important; }
+html body .hero>.hero-bg-image { opacity:1!important; visibility:visible!important; }
+</style>
 </body>
 </html>
