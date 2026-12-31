@@ -1906,5 +1906,61 @@ body .hero .hero-actions{left:22px!important;right:auto!important;bottom:28px!im
 }
 </style>
 
+
+<style id="hero-image-final-fix">
+/* Imagem enviada: fundo integral do primeiro bloco, sem recorte do símbolo ou da mão. */
+body .hero{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:100svh!important;
+  min-height:620px!important;
+  max-height:none!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  background:#080510!important;
+}
+body .hero>.hero-bg-image{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  transform:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+body .hero:before{
+  display:none!important;
+  content:none!important;
+}
+body .hero:after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(5,2,12,.08) 0%,rgba(5,2,12,.02) 55%,rgba(5,2,12,.5) 100%)!important;
+}
+body .hero>#space,body .hero>#orb,body .hero>.hero-cursor-scene{display:none!important}
+body .hero>.hero-layout{position:relative!important;z-index:2!important}
+@media(max-width:760px){
+  body .hero{height:100svh!important;min-height:560px!important}
+  body .hero>.hero-bg-image{
+    object-fit:contain!important;
+    object-position:center center!important;
+    background:#080510!important;
+  }
+}
+</style>
+
 </body>
 </html>
