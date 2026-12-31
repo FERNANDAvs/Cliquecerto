@@ -1808,70 +1808,28 @@ body .hero{
 }
 </style>
 
-<style id="impact-headings-parallax-final">
-/* Frases de impacto: cada título acompanha a rolagem com profundidade e pausa sticky. */
-.pin-title-wrap{
+<style id="impact-parallax-first-three-off">
+/* Primeiras três chamadas de impacto sem efeito sticky/parallax. */
+.hero .pin-hero,
+.services .section-top .pin-title-wrap,
+.faq-section .pin-title-wrap{
   position:relative!important;
-  min-height:112vh!important;
-  overflow:visible!important;
-  isolation:isolate;
+  min-height:0!important;
+  height:auto!important;
 }
-.pin-title-wrap>h1,
-.pin-title-wrap>h2,
-.pin-title-wrap>h3{
-  position:sticky!important;
-  top:28vh!important;
-  transform:translate3d(0,var(--impact-shift,0px),0)!important;
-  will-change:transform;
+.hero .pin-hero>h1,
+.services .section-top .pin-title-wrap>h2,
+.faq-section .pin-title-wrap>h2{
+  position:static!important;
+  top:auto!important;
+  transform:none!important;
+  will-change:auto!important;
 }
-.hero .pin-hero{min-height:125vh!important}
-.services .section-top{min-height:112vh!important}
-.pin-contact{min-height:112vh!important}
-.workflow-heading .pin-title-wrap,
-.faq-heading .pin-title-wrap,
-.lead-form-heading .pin-title-wrap{min-height:100vh!important}
+.hero{min-height:100svh!important}
 @media(max-width:760px){
-  .pin-title-wrap{min-height:94vh!important}
-  .pin-title-wrap>h1,.pin-title-wrap>h2,.pin-title-wrap>h3{top:24vh!important}
-  .hero .pin-hero{min-height:105vh!important}
-  .services .section-top{min-height:94vh!important}
-  .pin-contact{min-height:94vh!important}
-  .workflow-heading .pin-title-wrap,
-  .faq-heading .pin-title-wrap,
-  .lead-form-heading .pin-title-wrap{min-height:86vh!important}
-}
-@media(prefers-reduced-motion:reduce){
-  .pin-title-wrap{min-height:0!important}
-  .pin-title-wrap>h1,.pin-title-wrap>h2,.pin-title-wrap>h3{
-    position:static!important;transform:none!important;
-  }
+  .hero{min-height:100svh!important}
 }
 </style>
-<script id="impact-headings-parallax-motion">
-(()=> {
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce)return;
-  const wrappers=[...document.querySelectorAll('.pin-title-wrap')];
-  if(!wrappers.length)return;
-  let scheduled=false;
-  const update=()=>{
-    const vh=innerHeight||800;
-    wrappers.forEach(w=>{
-      const title=w.querySelector(':scope > h1,:scope > h2,:scope > h3');
-      if(!title)return;
-      const r=w.getBoundingClientRect();
-      const span=Math.max(1,r.height+vh);
-      const progress=Math.max(0,Math.min(1,(vh-r.top)/span));
-      const shift=(.5-progress)*54;
-      title.style.setProperty('--impact-shift',shift.toFixed(1)+'px');
-    });
-    scheduled=false;
-  };
-  const request=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}};
-  addEventListener('scroll',request,{passive:true});
-  addEventListener('resize',request,{passive:true});
-  update();
-})();
-</script>
+
 </body>
 </html>
