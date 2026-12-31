@@ -1364,6 +1364,12 @@ body .hero>.hero-bg-image{
 }
 </style>
 
+
+<style id="parallax-impact-texts">
+/* Parallax sutil nos três textos de impacto */
+.parallax-impact{will-change:transform;transform:translate3d(0,var(--impact-shift,0px),0);transition:transform .08s linear}
+@media(prefers-reduced-motion:reduce){.parallax-impact{transform:none!important;transition:none!important;will-change:auto}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -1378,7 +1384,7 @@ body .hero>.hero-bg-image{
 <div class="hero-layout">
 <div class="hero-copyblock">
 <div class="eyebrow">Estúdio digital independente · São Paulo, BR</div>
-<div class="pin-title-wrap pin-hero"><h1>Seu negócio<br><span class="outline">merece</span> destaque.</h1></div>
+<div class="pin-title-wrap pin-hero"><h1 class="parallax-impact" data-parallax="0.12">Seu negócio<br><span class="outline">merece</span> destaque.</h1></div>
 <p class="hero-lead">O estúdio Clique Certo cria <strong>sites com identidade, estratégia e funcionalidade</strong> — experiências digitais pensadas para apresentar sua marca com clareza e personalidade.</p>
 <div class="hero-actions"><a class="hero-button" href="#projeto-sakura">Conheça os projetos <span aria-hidden="true">↘</span></a></div>
 </div>
@@ -1398,7 +1404,7 @@ body .hero>.hero-bg-image{
 </section>
 
 <section class="services" id="servicos">
-<div class="section-top reveal"><div class="pin-title-wrap"><h2>Projetos que<br><em>ganham vida.</em></h2></div><span class="section-count">01 — PORTFÓLIO AUTORAL</span></div>
+<div class="section-top reveal"><div class="pin-title-wrap"><h2 class="parallax-impact" data-parallax="0.09">Projetos que<br><em>ganham vida.</em></h2></div><span class="section-count">01 — PORTFÓLIO AUTORAL</span></div>
 <p class="portfolio-intro reveal">Uma seleção de projetos autorais criados pela Clique Certo para explorar ideias, identidades e experiências digitais. Cada conceito demonstra uma direção visual e uma solução desenvolvida do zero.</p>
 <div class="portfolio-origin reveal"><span class="portfolio-origin-mark">✳</span><span><b>PROJETOS AUTORAIS</b> · Conceito e desenvolvimento Clique Certo</span></div>
 <div class="concept-grid">
@@ -1410,7 +1416,7 @@ body .hero>.hero-bg-image{
 
 <a class="concept-card reveal" href="/cafe/" target="_blank" rel="noopener noreferrer"><span class="concept-phrase">“Do grão à xícara, uma experiência sensorial.”</span><div class="concept-preview"><video src="https://raw.githubusercontent.com/FERNANDAvs/cafe/main/mixkit-coffee-beans-falling-on-a-layer-of-more-beans-4982-hd-ready.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de grãos de café caindo"></video><span class="concept-label">Grão &amp; Brasa — Café e Torrefação</span><span class="concept-arrow">↗</span></div><span class="concept-caption">Projeto autoral · Gastronomia · Identidade visual, narrativa e experiência digital</span><span class="project-detail"><span><b>Objetivo</b>Apresentar uma marca de café e sua jornada, da origem ao preparo.</span><span><b>Direção</b>Paleta quente, tipografia editorial e vídeos em destaque.</span><span><b>Experiência</b>Conteúdo imersivo para explorar grãos, torra e café pronto.</span></span><span class="concept-open">Explorar projeto <span aria-hidden="true">↗</span></span></a>
 </div>
-<div class="portfolio-cta reveal"><div class="portfolio-cta-pin"><h2 class="portfolio-cta-title">Seu projeto pode ser o <em>próximo destaque.</em></h2></div></div>
+<div class="portfolio-cta reveal"><div class="portfolio-cta-pin"><h2 class="portfolio-cta-title parallax-impact" data-parallax="0.07">Seu projeto pode ser o <em>próximo destaque.</em></h2></div></div>
 </section>
 <section id="sobre" class="brasa-sequence">
   <div class="studio-scene" id="studioScene">
@@ -2020,5 +2026,26 @@ body .hero .hero-copyblock{position:relative!important;z-index:2!important}
 
 </style>
 
+
+<script id="parallax-impact-motion">
+(()=>{
+ const items=[...document.querySelectorAll('.parallax-impact[data-parallax]')];
+ if(!items.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let queued=false;
+ const update=()=>{
+  const vh=innerHeight;
+  for(const el of items){
+   const r=el.getBoundingClientRect();
+   if(r.bottom<0||r.top>vh)continue;
+   const center=r.top+r.height/2;
+   const shift=(vh/2-center)*Number(el.dataset.parallax||0.08);
+   el.style.setProperty('--impact-shift',Math.max(-42,Math.min(42,shift)).toFixed(1)+'px');
+  }
+  queued=false;
+ };
+ const request=()=>{if(!queued){requestAnimationFrame(update);queued=true}};
+ addEventListener('scroll',request,{passive:true});addEventListener('resize',request);update();
+})();
+</script>
 </body>
 </html>
