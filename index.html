@@ -1754,5 +1754,58 @@ body .hero>.hero-bottom{
 body .hero>.hero-cursor-scene{display:none!important}
 </style>
 
+
+<style id="impact-parallax-restore">
+/* Restaura o parallax das frases de impacto em todas as seções, sem alterar a arte nem os textos. */
+.pin-title-wrap{
+  position:relative!important;
+  min-height:100vh!important;
+  width:100%;
+}
+.pin-title-wrap>h1,
+.pin-title-wrap>h2,
+.pin-title-wrap>h3{
+  position:sticky!important;
+  top:28vh!important;
+  width:fit-content;
+  max-width:100%;
+  transform-origin:left center;
+  will-change:transform;
+}
+.pin-hero{min-height:112vh!important}
+.services .section-top{min-height:100vh!important}
+.manifesto-copy .pin-title-wrap,
+.studio-scene-copy .pin-title-wrap{min-height:90vh!important}
+.pin-contact{min-height:100vh!important}
+.workflow-heading .pin-title-wrap,
+.faq-heading .pin-title-wrap,
+.lead-form-heading .pin-title-wrap{min-height:90vh!important}
+body .hero{
+  height:auto!important;
+  min-height:150vh!important;
+}
+@media(max-width:760px){
+  .pin-title-wrap{min-height:88vh!important}
+  .pin-title-wrap>h1,
+  .pin-title-wrap>h2,
+  .pin-title-wrap>h3{top:25vh!important}
+  .pin-hero{min-height:94vh!important}
+  .services .section-top{min-height:88vh!important}
+  .manifesto-copy .pin-title-wrap,
+  .studio-scene-copy .pin-title-wrap{min-height:78vh!important}
+  .pin-contact{min-height:88vh!important}
+  .workflow-heading .pin-title-wrap,
+  .faq-heading .pin-title-wrap,
+  .lead-form-heading .pin-title-wrap{min-height:78vh!important}
+  body .hero{min-height:132vh!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .pin-title-wrap{min-height:0!important}
+  .pin-title-wrap>h1,
+  .pin-title-wrap>h2,
+  .pin-title-wrap>h3{position:static!important}
+  body .hero{min-height:100svh!important}
+}
+</style>
 </body>
 </html>
