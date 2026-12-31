@@ -1532,5 +1532,75 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 </style>
 
 
+
+<style id="portfolio-cursor-spotlight">
+/* SPOTLIGHT INTERATIVO — profundidade nas prévias do portfólio */
+#servicos .concept-preview{
+  --spot-x:50%;
+  --spot-y:50%;
+  position:relative;
+  isolation:isolate;
+}
+#servicos .concept-preview:after{
+  z-index:1;
+}
+#servicos .concept-preview:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(
+    circle 190px at var(--spot-x) var(--spot-y),
+    rgba(210,190,255,.32) 0%,
+    rgba(182,154,255,.15) 24%,
+    rgba(182,154,255,.045) 48%,
+    transparent 72%
+  );
+  mix-blend-mode:screen;
+  transition:opacity .28s ease;
+}
+#servicos .concept-label,
+#servicos .concept-arrow{z-index:3}
+@media(hover:hover) and (pointer:fine){
+  #servicos .concept-card:hover .concept-preview:before{opacity:1}
+  #servicos .concept-preview{transition:box-shadow .35s ease,border-color .35s ease}
+  #servicos .concept-card:hover .concept-preview{
+    border-color:rgba(205,180,255,.55);
+    box-shadow:0 20px 55px rgba(0,0,0,.32),0 0 34px rgba(182,154,255,.12);
+  }
+}
+@media(hover:none){
+  #servicos .concept-preview:before{
+    opacity:.48;
+    background:radial-gradient(circle at 50% 42%,rgba(182,154,255,.14),transparent 65%);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #servicos .concept-preview:before{transition:none}
+}
+</style>
+<script id="portfolio-cursor-spotlight-motion">
+(()=>{
+  const previews=document.querySelectorAll('#servicos .concept-preview');
+  if(!previews.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  previews.forEach(preview=>{
+    preview.addEventListener('pointermove',event=>{
+      if(event.pointerType==='touch')return;
+      const rect=preview.getBoundingClientRect();
+      const x=Math.max(0,Math.min(100,(event.clientX-rect.left)/rect.width*100));
+      const y=Math.max(0,Math.min(100,(event.clientY-rect.top)/rect.height*100));
+      preview.style.setProperty('--spot-x',x+'%');
+      preview.style.setProperty('--spot-y',y+'%');
+    },{passive:true});
+    preview.addEventListener('pointerleave',()=>{
+      preview.style.setProperty('--spot-x','50%');
+      preview.style.setProperty('--spot-y','50%');
+    },{passive:true});
+  });
+})();
+</script>
+
 </body>
 </html>
