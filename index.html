@@ -1323,6 +1323,23 @@ body .hero:before,body .hero:after{display:none!important;content:none!important
 @media(max-width:760px){body .hero>.hero-bg-image{object-position:61% center!important}}
 </style>
 
+
+<style id="hero-image-full-logo">
+/* Enquadramento integral da arte: mantém o símbolo completo e centralizado. */
+body .hero>.hero-bg-image{
+  object-fit:contain!important;
+  object-position:center center!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  background:#080510!important;
+}
+@media(max-width:760px){
+  body .hero>.hero-bg-image{object-fit:contain!important;object-position:center center!important}
+}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
