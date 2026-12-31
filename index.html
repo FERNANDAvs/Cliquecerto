@@ -1325,18 +1325,41 @@ body .hero:before,body .hero:after{display:none!important;content:none!important
 
 
 <style id="hero-image-full-logo">
-/* Enquadramento integral da arte: mantém o símbolo completo e centralizado. */
+/* A arte ocupa todo o hero; o símbolo permanece grande e centralizado. */
+body .hero{min-height:100svh!important;height:100svh!important;padding:0!important;background:#080510!important}
 body .hero>.hero-bg-image{
-  object-fit:contain!important;
-  object-position:center center!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:100%!important;
-  max-height:100%!important;
-  background:#080510!important;
+  display:block!important;position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center center!important;
+  max-width:none!important;max-height:none!important;
+  opacity:1!important;visibility:visible!important;
 }
+/* Segunda área: atmosfera cósmica violeta, sem marca ou símbolo. */
+#servicos{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background-color:#090511!important;
+  background-image:
+    radial-gradient(ellipse at 18% 18%,rgba(115,25,255,.46),transparent 36%),
+    radial-gradient(ellipse at 82% 42%,rgba(74,18,160,.38),transparent 40%),
+    radial-gradient(ellipse at 52% 100%,rgba(150,35,255,.28),transparent 48%),
+    linear-gradient(135deg,#090511 0%,#16072d 48%,#080510 100%)!important;
+}
+#servicos:before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+  pointer-events:none!important;opacity:.6!important;
+  background-image:
+    radial-gradient(2px 2px at 8% 16%,#d8baff 98%,transparent),
+    radial-gradient(1px 1px at 19% 62%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 34% 28%,#b77cff 98%,transparent),
+    radial-gradient(1px 1px at 49% 78%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 66% 17%,#d8baff 98%,transparent),
+    radial-gradient(1px 1px at 81% 58%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 93% 31%,#b77cff 98%,transparent);
+  background-size:100% 100%;
+}
+#servicos>*{position:relative;z-index:1}
 @media(max-width:760px){
-  body .hero>.hero-bg-image{object-fit:contain!important;object-position:center center!important}
+  body .hero>.hero-bg-image{object-position:center center!important}
 }
 </style>
 
