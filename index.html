@@ -1880,75 +1880,91 @@ main>section:not(.hero){
 
 
 <style id="hero-image-headline-layout">
-/* Chamada integrada à arte principal, sem faixa vazia antes do portfólio. */
+/* Título permanece sobre a arte; apresentação e botão ficam na faixa preta. */
 body .hero{
-  min-height: min(900px,100svh)!important;
-  height:100svh!important;
-  padding:110px var(--pad) 28px!important;
-  justify-content:center!important;
+  position:relative!important;
+  display:block!important;
+  height: min(940px,100svh)!important;
+  min-height:760px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#080510!important;
+  isolation:isolate!important;
 }
 body .hero>.hero-bg-image{
-  width:116%!important;
-  height:116%!important;
-  max-width:none!important;
-  max-height:none!important;
-  inset:-8% auto auto -8%!important;
+  position:absolute!important;
+  z-index:0!important;
+  top:0!important;left:0!important;right:0!important;
+  width:100%!important;height:76%!important;
+  max-width:none!important;max-height:none!important;
   object-fit:contain!important;
-  object-position:center!important;
+  object-position:center center!important;
+}
+body .hero:after{
+  content:""!important;display:block!important;
+  position:absolute!important;z-index:1!important;
+  left:0!important;right:0!important;bottom:0!important;
+  height:27%!important;
+  background:linear-gradient(180deg,rgba(8,5,16,0),#080510 18%,#080510)!important;
+  pointer-events:none!important;
 }
 body .hero .hero-layout{
-  width:100%!important;
-  min-height:0!important;
-  max-width:none!important;
-  display:flex!important;
-  align-items:center!important;
+  position:relative!important;z-index:2!important;
+  display:block!important;width:100%!important;max-width:none!important;
+  min-height:0!important;height:100%!important;
 }
 body .hero .hero-copyblock{
-  width:min(58%,900px)!important;
-  max-width:900px!important;
-  padding-top:0!important;
-  margin-top:0!important;
-  text-shadow:0 3px 28px rgba(0,0,0,.48);
+  display:contents!important;
 }
-body .hero h1{
-  margin:0 0 22px!important;
-  font-size:clamp(4.2rem,9.3vw,9.2rem)!important;
+body .hero .pin-title-wrap{
+  position:absolute!important;z-index:3!important;
+  top:20%!important;left:clamp(24px,8vw,130px)!important;
+  width:min(72%,980px)!important;min-height:0!important;height:auto!important;
 }
-body .hero .hero-lead{max-width:440px!important}
-body .hero .hero-bottom{margin-top:24px!important}
-body main>.services#servicos{
-  padding-top:clamp(24px,3.5vw,42px)!important;
+body .hero .pin-title-wrap>h1{
+  position:static!important;transform:none!important;
+  margin:0!important;
+  font-size:clamp(4.8rem,10.4vw,10rem)!important;
+  line-height:.88!important;
+  text-shadow:0 5px 34px rgba(0,0,0,.48)!important;
 }
+body .hero .hero-lead{
+  position:absolute!important;z-index:3!important;
+  left:clamp(24px,8vw,130px)!important;
+  bottom:clamp(72px,9vh,110px)!important;
+  width:min(650px,72%)!important;max-width:650px!important;
+  margin:0!important;
+  font-size:clamp(17px,1.65vw,22px)!important;
+  line-height:1.65!important;
+}
+body .hero .hero-actions{
+  position:absolute!important;z-index:3!important;
+  right:clamp(24px,8vw,130px)!important;
+  bottom:clamp(82px,10vh,120px)!important;
+}
+body .hero>.hero-bottom{display:none!important}
 @media(max-width:760px){
-  body .hero{
-    height:100svh!important;
-    min-height:100svh!important;
-    padding:100px 22px 24px!important;
-    justify-content:center!important;
-  }
+  body .hero{height:100svh!important;min-height:700px!important}
   body .hero>.hero-bg-image{
-    width:142%!important;
-    height:112%!important;
-    top:-6%!important;
-    left:-21%!important;
-    right:auto!important;
-    bottom:auto!important;
-    transform:none!important;
-    object-fit:contain!important;
+    top:4%!important;left:-8%!important;width:116%!important;height:61%!important;
+    object-fit:contain!important;object-position:center top!important;
   }
-  body .hero .hero-layout{display:block!important}
-  body .hero .hero-copyblock{
-    width:100%!important;
-    max-width:100%!important;
-    padding:0!important;
+  body .hero:after{height:42%!important}
+  body .hero .pin-title-wrap{
+    top:24%!important;left:22px!important;width:90%!important;
   }
-  body .hero h1{
-    font-size:clamp(3.4rem,14.5vw,6.1rem)!important;
-    margin:0 0 18px!important;
+  body .hero .pin-title-wrap>h1{
+    font-size:clamp(3.6rem,15vw,6.2rem)!important;
+    line-height:.9!important;
   }
-  body .hero .hero-lead{max-width:340px!important;font-size:14px!important}
-  body .hero .hero-bottom{margin-top:16px!important}
-  body main>.services#servicos{padding-top:22px!important}
+  body .hero .hero-lead{
+    left:22px!important;right:22px!important;bottom:94px!important;
+    width:auto!important;max-width: none!important;
+    font-size:17px!important;line-height:1.55!important;
+  }
+  body .hero .hero-actions{
+    left:22px!important;right:auto!important;bottom:28px!important;
+  }
 }
 </style>
 
