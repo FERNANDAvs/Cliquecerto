@@ -1735,5 +1735,24 @@ body .hero>.hero-layout,body .hero>.hero-bottom,body .hero>.hero-cursor-scene{di
 }
 </style>
 
+
+<style id="hero-restore-main-copy">
+/* Mantém o conteúdo principal do topo; remove somente a pequena linha superior. */
+body .hero>.hero-layout{
+  display:block!important;
+  position:relative!important;
+  z-index:4!important;
+  width:100%!important;
+}
+body .hero .hero-copyblock{position:relative!important;z-index:4!important}
+body .hero .hero-copyblock>.eyebrow{display:none!important}
+body .hero>.hero-bottom{
+  display:flex!important;
+  position:absolute!important;
+  z-index:4!important;
+}
+body .hero>.hero-cursor-scene{display:none!important}
+</style>
+
 </body>
 </html>
