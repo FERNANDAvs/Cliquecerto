@@ -1370,6 +1370,21 @@ body .hero>.hero-bg-image{
 .parallax-impact{will-change:transform;transform:translate3d(0,var(--impact-shift,0px),0);transition:transform .08s linear}
 @media(prefers-reduced-motion:reduce){.parallax-impact{transform:none!important;transition:none!important;will-change:auto}}
 </style>
+
+<style id="hero-cleanup-final">
+/* Remove o antigo fundo fixo/arte 3D que deixava o símbolo residual piscando. */
+html body #studioFixedBg{display:none!important;opacity:0!important;background:none!important;}
+html body #orb,html body #space{display:none!important;visibility:hidden!important;opacity:0!important;}
+/* Reposiciona o título do topo um pouco mais alto, acima da imagem principal. */
+@media(min-width:761px){
+  body .hero .pin-hero{min-height:54vh!important;}
+  body .hero .pin-hero>h1{top:16vh!important;}
+}
+@media(max-width:760px){
+  body .hero .pin-hero{min-height:49vh!important;}
+  body .hero .pin-hero>h1{top:12vh!important;}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
