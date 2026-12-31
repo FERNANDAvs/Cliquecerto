@@ -1878,5 +1878,79 @@ main>section:not(.hero){
 }
 </style>
 
+
+<style id="hero-image-headline-layout">
+/* Chamada integrada à arte principal, sem faixa vazia antes do portfólio. */
+body .hero{
+  min-height: min(900px,100svh)!important;
+  height:100svh!important;
+  padding:110px var(--pad) 28px!important;
+  justify-content:center!important;
+}
+body .hero>.hero-bg-image{
+  width:116%!important;
+  height:116%!important;
+  max-width:none!important;
+  max-height:none!important;
+  inset:-8% auto auto -8%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+body .hero .hero-layout{
+  width:100%!important;
+  min-height:0!important;
+  max-width:none!important;
+  display:flex!important;
+  align-items:center!important;
+}
+body .hero .hero-copyblock{
+  width:min(58%,900px)!important;
+  max-width:900px!important;
+  padding-top:0!important;
+  margin-top:0!important;
+  text-shadow:0 3px 28px rgba(0,0,0,.48);
+}
+body .hero h1{
+  margin:0 0 22px!important;
+  font-size:clamp(4.2rem,9.3vw,9.2rem)!important;
+}
+body .hero .hero-lead{max-width:440px!important}
+body .hero .hero-bottom{margin-top:24px!important}
+body main>.services#servicos{
+  padding-top:clamp(24px,3.5vw,42px)!important;
+}
+@media(max-width:760px){
+  body .hero{
+    height:100svh!important;
+    min-height:100svh!important;
+    padding:100px 22px 24px!important;
+    justify-content:center!important;
+  }
+  body .hero>.hero-bg-image{
+    width:142%!important;
+    height:112%!important;
+    top:-6%!important;
+    left:-21%!important;
+    right:auto!important;
+    bottom:auto!important;
+    transform:none!important;
+    object-fit:contain!important;
+  }
+  body .hero .hero-layout{display:block!important}
+  body .hero .hero-copyblock{
+    width:100%!important;
+    max-width:100%!important;
+    padding:0!important;
+  }
+  body .hero h1{
+    font-size:clamp(3.4rem,14.5vw,6.1rem)!important;
+    margin:0 0 18px!important;
+  }
+  body .hero .hero-lead{max-width:340px!important;font-size:14px!important}
+  body .hero .hero-bottom{margin-top:16px!important}
+  body main>.services#servicos{padding-top:22px!important}
+}
+</style>
+
 </body>
 </html>
