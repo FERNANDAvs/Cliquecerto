@@ -1300,11 +1300,18 @@ header{
 </style>
 
 <style id="clique-certo-hero-brand-v4">
-body .hero{background-image:linear-gradient(90deg,rgba(7,5,14,.88) 0%,rgba(7,5,14,.62) 34%,rgba(7,5,14,.12) 72%,rgba(7,5,14,.08) 100%),url("/file_000000008660920ebf6cdae9d6ef512d.png");background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
+/* Fundo principal com a arte enviada — imagem real no HTML para não depender do shorthand antigo. */
+body .hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#08050f!important}
+body .hero>.hero-bg-image{position:absolute!important;inset:0!important;z-index:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;opacity:1!important;pointer-events:none!important}
 body .hero:before{display:none!important}
-body .hero:after{background:linear-gradient(90deg,rgba(7,5,14,.18),rgba(7,5,14,.03) 72%,rgba(7,5,14,.02))!important}
+body .hero:after{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(90deg,rgba(7,5,14,.72) 0%,rgba(7,5,14,.42) 34%,rgba(7,5,14,.06) 72%,rgba(7,5,14,.02) 100%)!important}
+body .hero>.hero-layout,body .hero>.hero-bottom{position:relative!important;z-index:2!important}
+body .hero>.hero-cursor-scene{z-index:3!important}
 #orb,#space{display:none!important}
-@media(max-width:760px){body .hero{background-position:58% center!important;background-size:cover!important;background-image:linear-gradient(180deg,rgba(7,5,14,.76) 0%,rgba(7,5,14,.34) 55%,rgba(7,5,14,.45) 100%),url("/file_000000008660920ebf6cdae9d6ef512d.png")}}
+@media(max-width:760px){
+ body .hero>.hero-bg-image{object-position:61% center!important}
+ body .hero:after{background:linear-gradient(180deg,rgba(7,5,14,.55) 0%,rgba(7,5,14,.16) 48%,rgba(7,5,14,.38) 100%)!important}
+}
 </style>
 </head>
 <body>
@@ -1316,6 +1323,7 @@ body .hero:after{background:linear-gradient(90deg,rgba(7,5,14,.18),rgba(7,5,14,.
 </header>
 <main id="top" tabindex="-1"><span id="conteudo" class="skip-target" aria-hidden="true"></span>
 <section class="hero">
+<img class="hero-bg-image" src="/file_000000008660920ebf6cdae9d6ef512d.png" alt="" aria-hidden="true" fetchpriority="high">
 <div class="hero-layout">
 <div class="hero-copyblock">
 <div class="eyebrow">Estúdio digital independente · São Paulo, BR</div>
