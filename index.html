@@ -1717,18 +1717,7 @@ body .hero{
   isolation:isolate!important;
   background:#080510!important;
 }
-body .hero:before{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  inset:-24px!important;
-  z-index:0!important;
-  background-image:url("/file_000000008660920ebf6cdae9d6ef512d.png")!important;
-  background-size:cover!important;
-  background-position:center!important;
-  filter:blur(18px) brightness(.42)!important;
-  transform:scale(1.05)!important;
-}
+/* Removida a camada duplicada e desfocada da imagem do hero: ela causava um flash antes da regra de ocultação posterior. */
 body .hero:after{display:block!important;content:""!important;position:absolute!important;inset:0!important;z-index:1!important;background:radial-gradient(ellipse at center,rgba(8,5,16,.02),rgba(8,5,16,.28))!important;pointer-events:none!important}
 body .hero>.hero-bg-image{
   display:block!important;
