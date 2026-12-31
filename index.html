@@ -1341,8 +1341,8 @@ header{
 
 <section class="services" id="servicos">
 <div class="section-top reveal"><div class="pin-title-wrap"><h2>Projetos que<br><em>ganham vida.</em></h2></div><span class="section-count">01 — PORTFÓLIO AUTORAL</span></div>
-<p class="portfolio-intro">Uma seleção de projetos autorais criados pela Clique Certo para explorar ideias, identidades e experiências digitais. Cada conceito demonstra uma direção visual e uma solução desenvolvida do zero.</p>
-<div class="portfolio-origin"><span class="portfolio-origin-mark">✳</span><span><b>PROJETOS AUTORAIS</b> · Conceito e desenvolvimento Clique Certo</span></div>
+<p class="portfolio-intro reveal">Uma seleção de projetos autorais criados pela Clique Certo para explorar ideias, identidades e experiências digitais. Cada conceito demonstra uma direção visual e uma solução desenvolvida do zero.</p>
+<div class="portfolio-origin reveal"><span class="portfolio-origin-mark">✳</span><span><b>PROJETOS AUTORAIS</b> · Conceito e desenvolvimento Clique Certo</span></div>
 <div class="concept-grid">
 
 <a id="projeto-sakura" class="concept-card reveal" href="https://fernandavs.github.io/Restaurante-japon-s-/" target="_blank" rel="noopener noreferrer"><span class="concept-phrase">“Uma experiência que desperta o apetite.”</span><div class="concept-preview"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=1200&q=85" alt="Prévia do site Sakura, restaurante japonês" loading="eager" fetchpriority="high" decoding="async"><span class="concept-label">Sakura — Restaurante Japonês</span><span class="concept-arrow">↗</span></div><span class="concept-caption">Projeto autoral · Gastronomia · Cardápio digital e jornada de pedido</span><span class="project-detail"><span><b>Objetivo</b>Apresentar o restaurante e valorizar seu cardápio.</span><span><b>Direção</b>Fotografia em destaque, conteúdo organizado e navegação intuitiva.</span><span><b>Experiência</b>Uma jornada intuitiva para explorar o cardápio e seguir para o pedido.</span></span><span class="concept-open">Explorar projeto <span aria-hidden="true">↗</span></span></a>
@@ -1580,6 +1580,28 @@ document.querySelectorAll('.project').forEach(card=>{card.addEventListener('poin
 @media(prefers-reduced-motion:reduce){
   #servicos .concept-preview:before{transition:none}
 }
+
+/* SCROLL REVEAL — entrada suave e sequencial do portfólio */
+#servicos .concept-card.reveal:nth-child(1){transition-delay:.04s}
+#servicos .concept-card.reveal:nth-child(2){transition-delay:.14s}
+#servicos .concept-card.reveal:nth-child(3){transition-delay:.24s}
+#servicos .concept-card.reveal:nth-child(4){transition-delay:.34s}
+#servicos .portfolio-intro.reveal,
+#servicos .portfolio-origin.reveal{
+  transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1);
+}
+@media(max-width:760px){
+  #servicos .concept-card.reveal:nth-child(n){transition-delay:.04s}
+}
+@media(prefers-reduced-motion:reduce){
+  #servicos .concept-card.reveal,
+  #servicos .portfolio-intro.reveal,
+  #servicos .portfolio-origin.reveal{transition:none}
+}
+</style>
+<script id="portfolio-scroll-reveal-refinement">
+/* O observador global de .reveal já existente controla a entrada ao rolar. */
+</script>
 </style>
 <script id="portfolio-cursor-spotlight-motion">
 (()=>{
