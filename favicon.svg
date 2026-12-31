@@ -3,11 +3,15 @@
 <defs>
  <linearGradient id="purple" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#4811b5"/><stop offset=".48" stop-color="#941cff"/><stop offset="1" stop-color="#f09aff"/></linearGradient>
  <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7dfff"/><stop offset=".5" stop-color="#bd65ff"/><stop offset="1" stop-color="#6c20dc"/></linearGradient>
+ <linearGradient id="cursor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#e9c7ff"/><stop offset="1" stop-color="#a64dff"/></linearGradient>
  <filter id="glow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="cursorGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <rect width="512" height="512" rx="112" fill="#080510"/>
 <g filter="url(#glow)">
  <path d="M365 55 A202 202 0 1 0 365 457 L318 409 A135 135 0 1 1 318 103 Z" fill="url(#purple)" stroke="#e8a0ff" stroke-width="3" stroke-linejoin="round"/>
  <path d="M343 143 A112 112 0 1 0 343 369 L311 336 A66 66 0 1 1 311 176 Z" fill="url(#shine)" stroke="#f2caff" stroke-width="3" stroke-linejoin="round"/>
 </g>
+<path d="M286 151 L382 207 L343 215 L367 257 L341 272 L318 230 L292 257 Z" fill="url(#cursor)" stroke="#281044" stroke-width="8" stroke-linejoin="round" filter="url(#cursorGlow)"/>
+<path d="M286 151 L318 230 L343 215 Z" fill="#fff" opacity=".38"/>
 </svg>
