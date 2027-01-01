@@ -1491,14 +1491,14 @@ html body #orb,html body #space{display:none!important;visibility:hidden!importa
 <div class="pin-title-wrap pin-contact"><h2 class="reveal">Uma relação<br>que continua do<br><em>primeiro ao último clique.</em></h2></div>
 <div class="contact-bottom"><p>Tem uma marca ou ideia para desenvolver? Conte um pouco sobre o que precisa e vamos conversar sobre a melhor direção para o seu projeto.</p></div>
 <form class="lead-form" id="leadForm">
-  <div class="lead-form-heading"><div class="kicker">Vamos conversar</div><div class="pin-title-wrap"><h3>Conte um pouco<br>sobre sua <em>ideia.</em></h3></div><p>Preencha os campos. Sua mensagem será organizada e aberta no WhatsApp para você revisar e enviar.</p></div>
+  <div class="lead-form-heading"><div class="kicker">Vamos conversar</div><div class="pin-title-wrap"><h3>Conte um pouco<br>sobre sua <em>ideia.</em></h3></div><p>Preencha os campos. Primeiro registramos sua solicitação no banco de dados; depois abrimos o WhatsApp para você revisar e enviar.</p></div>
   <div class="lead-fields">
     <label>Seu nome<input name="nome" type="text" autocomplete="name" placeholder="Seu nome" required></label>
     <label>Seu WhatsApp ou e-mail<input name="retorno" type="text" autocomplete="email" placeholder="Seu telefone ou e-mail" required></label>
     <label>O que você precisa?<select name="projeto" required><option value="">Selecione uma opção</option><option>Quero criar um site</option><option>Quero reformular meu site</option><option>Tenho outro tipo de projeto</option><option>Quero tirar uma dúvida</option></select></label>
     <label class="lead-message">Sua mensagem<textarea name="mensagem" rows="4" placeholder="Conte brevemente sobre seu projeto..." required></textarea></label>
     <button class="lead-submit" type="submit">Enviar pelo WhatsApp <span>↗</span></button>
-    <small class="lead-privacy">Ao continuar, o WhatsApp será aberto com a mensagem preenchida para sua revisão. O envio só acontece quando você confirmar.</small>
+    <small class="lead-privacy">Sua solicitação será salva no banco de dados antes de abrir o WhatsApp. A mensagem só será enviada quando você confirmar por lá.</small>
   </div>
 </form>
 </section>
@@ -1514,39 +1514,64 @@ html body #orb,html body #space{display:none!important;visibility:hidden!importa
   const client=(window.supabase&&window.CLIQUECERTO_SUPABASE_URL&&window.CLIQUECERTO_SUPABASE_ANON_KEY)
     ? window.supabase.createClient(window.CLIQUECERTO_SUPABASE_URL,window.CLIQUECERTO_SUPABASE_ANON_KEY)
     : null;
+
   form.addEventListener("submit",async function(event){
     event.preventDefault();
     if(!this.reportValidity()) return;
+
+    const button=this.querySelector('button[type="submit"]');
+    const originalButtonText=button ? button.innerHTML : "";
     const data=new FormData(this);
     const name=String(data.get("nome")||"").trim();
     const contact=String(data.get("retorno")||"").trim();
     const project=String(data.get("projeto")||"").trim();
     const messageText=String(data.get("mensagem")||"").trim();
-    const message=[
+    const whatsappMessage=[
       "Olá! Vim pelo site da Clique Certo.",
       "Nome: "+name,
       "Contato para retorno: "+contact,
       "Projeto: "+project,
       "Mensagem: "+messageText
     ].join("\n");
-    // Abre o WhatsApp imediatamente para evitar bloqueio de pop-up pelo navegador.
-    window.open("https://wa.me/5511912461373?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
-    if(client){
-      const isEmail=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contact);
-      const {error}=await client.from("leads").insert({
-        name,
-        email:isEmail?contact:null,
-        contact,
-        phone:isEmail?null:contact,
-        service_interest:project,
-        message:messageText,
-        status:"novo",
-        source:"site"
-      });
-      if(error) console.error("Não foi possível registrar o contato no Supabase:",error.message);
-    } else {
+    const whatsappUrl="https://wa.me/5511912461373?text="+encodeURIComponent(whatsappMessage);
+
+    if(!client){
+      alert("Não foi possível conectar ao banco de dados. Sua solicitação não foi enviada. Tente novamente em instantes.");
       console.error("Supabase não inicializado: confira supabase-config.js e o carregamento da biblioteca.");
+      return;
     }
+
+    // Reserva a nova aba no clique para evitar bloqueio do navegador; só navega após salvar no banco.
+    const whatsappTab=window.open("about:blank","_blank");
+    if(button){button.disabled=true;button.textContent="Registrando solicitação...";}
+
+    const isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+    const {error}=await client.from("leads").insert({
+      name,
+      email:isEmail?contact:null,
+      contact,
+      phone:isEmail?null:contact,
+      service_interest:project,
+      message:messageText,
+      status:"novo",
+      source:"site"
+    });
+
+    if(error){
+      if(whatsappTab) whatsappTab.close();
+      console.error("Não foi possível registrar o contato no Supabase:",error.message);
+      alert("Sua solicitação não foi registrada no banco de dados. Por segurança, o WhatsApp não será aberto. Tente novamente.");
+      if(button){button.disabled=false;button.innerHTML=originalButtonText;}
+      return;
+    }
+
+    if(button){button.textContent="Solicitação registrada! Abrindo WhatsApp...";}
+    if(whatsappTab){
+      whatsappTab.location.href=whatsappUrl;
+    }else{
+      window.location.href=whatsappUrl;
+    }
+    if(button){button.disabled=false;button.innerHTML=originalButtonText;}
   });
 })();
 </script>
