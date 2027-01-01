@@ -1505,20 +1505,50 @@ html body #orb,html body #space{display:none!important;visibility:hidden!importa
 </main>
 <footer class="site-footer"><span>© 2026 Clique Certo® · cliquecerto.dev.br · Todos os direitos reservados.</span><span>São Paulo, Brasil</span><nav aria-label="Links legais"><a href="/privacidade.html">Privacidade</a><a href="/privacidade.html#lgpd">LGPD</a><a href="#top">Voltar ao topo ↑</a></nav></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase-config.js"></script>
 <script>
-document.getElementById("leadForm")?.addEventListener("submit",function(event){
-  event.preventDefault();
-  if(!this.reportValidity()) return;
-  const data=new FormData(this);
-  const message=[
-    "Olá! Vim pelo site da Clique Certo.",
-    "Nome: "+data.get("nome"),
-    "Contato para retorno: "+data.get("retorno"),
-    "Projeto: "+data.get("projeto"),
-    "Mensagem: "+data.get("mensagem")
-  ].join("\n");
-  window.open("https://wa.me/5511912461373?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
-});
+(()=>{
+  const form=document.getElementById("leadForm");
+  if(!form) return;
+  const client=(window.supabase&&window.CLIQUECERTO_SUPABASE_URL&&window.CLIQUECERTO_SUPABASE_ANON_KEY)
+    ? window.supabase.createClient(window.CLIQUECERTO_SUPABASE_URL,window.CLIQUECERTO_SUPABASE_ANON_KEY)
+    : null;
+  form.addEventListener("submit",async function(event){
+    event.preventDefault();
+    if(!this.reportValidity()) return;
+    const data=new FormData(this);
+    const name=String(data.get("nome")||"").trim();
+    const contact=String(data.get("retorno")||"").trim();
+    const project=String(data.get("projeto")||"").trim();
+    const messageText=String(data.get("mensagem")||"").trim();
+    const message=[
+      "Olá! Vim pelo site da Clique Certo.",
+      "Nome: "+name,
+      "Contato para retorno: "+contact,
+      "Projeto: "+project,
+      "Mensagem: "+messageText
+    ].join("\n");
+    // Abre o WhatsApp imediatamente para evitar bloqueio de pop-up pelo navegador.
+    window.open("https://wa.me/5511912461373?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+    if(client){
+      const isEmail=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contact);
+      const {error}=await client.from("leads").insert({
+        name,
+        email:isEmail?contact:null,
+        contact,
+        phone:isEmail?null:contact,
+        service_interest:project,
+        message:messageText,
+        status:"novo",
+        source:"site"
+      });
+      if(error) console.error("Não foi possível registrar o contato no Supabase:",error.message);
+    } else {
+      console.error("Supabase não inicializado: confira supabase-config.js e o carregamento da biblioteca.");
+    }
+  });
+})();
 </script>
 
 <script>
