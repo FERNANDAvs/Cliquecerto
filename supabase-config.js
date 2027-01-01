@@ -1,4 +1,4 @@
-// Preencha com os dados do seu projeto Supabase.
-// Use a Project URL e a chave publishable/anon (NUNCA use service_role no navegador).
-window.CLIQUECERTO_SUPABASE_URL = "COLE_AQUI_A_PROJECT_URL";
+// Configuração pública do projeto Supabase Clique Certo.
+// A chave abaixo deve ser a publishable/anon. Nunca use service_role no navegador.
+window.CLIQUECERTO_SUPABASE_URL = "https://iyhxavpsyxrjjknyzptd.supabase.co";
 window.CLIQUECERTO_SUPABASE_ANON_KEY = "COLE_AQUI_A_CHAVE_PUBLICA";
