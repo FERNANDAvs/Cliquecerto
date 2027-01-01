@@ -1,4 +1,4 @@
 // Configuração pública do projeto Supabase Clique Certo.
-// A chave abaixo deve ser a publishable/anon. Nunca use service_role no navegador.
+// Publishable key: destinada ao uso no navegador; proteja os dados com RLS.
 window.CLIQUECERTO_SUPABASE_URL = "https://iyhxavpsyxrjjknyzptd.supabase.co";
-window.CLIQUECERTO_SUPABASE_ANON_KEY = "COLE_AQUI_A_CHAVE_PUBLICA";
+window.CLIQUECERTO_SUPABASE_ANON_KEY = "sb_publishable_tiS-mo4Ijlg6yL5GNrBTeg_gr6D64ph";
