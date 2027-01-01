@@ -1532,7 +1532,7 @@ html body #orb,html body #space{display:none!important;visibility:hidden!importa
     // Abre o WhatsApp imediatamente para evitar bloqueio de pop-up pelo navegador.
     window.open("https://wa.me/5511912461373?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
     if(client){
-      const isEmail=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contact);
+      const isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
       const {error}=await client.from("leads").insert({
         name,
         email:isEmail?contact:null,
